@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#101020">
-    <title>失落银河战纪</title>
+    <title>Echoes of a Fallen Galaxy</title>
 <!--
 Embedded font: Star Dodge Pixel 16, a web subset of ZhengGeDianHei-16 by yzdnn.
 https://github.com/yzdnn/ZhengGeDianHei-16/tree/ac81e4b58c34fd38ad1ab7ffe3cae9e0cd3ccd5f
@@ -188,7 +188,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             place-items: center;
             color: #d9e2ff;
             text-align: center;
-            font-size: calc(clamp(22px, 5vw, 40px) * var(--game-font-scale, 1));
+            font-size: calc(clamp(18px, 3.4vw, 34px) * var(--game-font-scale, 1)); text-transform: uppercase; text-wrap: balance; padding-inline: 12px;
             font-weight: 900;
             line-height: 1;
             text-shadow: 4px 4px 0 #131027, -2px -2px 0 #6477d3;
@@ -557,7 +557,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .attract-content { flex: 1; min-height: 0; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; background: radial-gradient(ellipse at center, #202d80 0, #101442 48%, #090b1c 78%); }
         .attract-game { display: grid; justify-items: center; gap: 8px; animation: cabinet-blink .8s steps(2, end) infinite; }
         .attract-game canvas { width: min(160px, 30vw); height: auto; aspect-ratio: 1; border: 4px solid #e9f5ff; box-shadow: 0 0 0 4px #7898ff, 0 0 28px #fff; image-rendering: pixelated; }
-        .attract-game .pixel-title { margin: 0; font-size: calc(clamp(26px, 4vw, 36px) * var(--game-font-scale, 1)); line-height: .95; }
+        .attract-game .pixel-title { margin: 0; font-size: calc(clamp(17px, min(3.4vw, 7dvh), 34px) * var(--game-font-scale, 1)); line-height: 1; }
+        .attract-english-title { text-transform: uppercase; letter-spacing: normal; }
+        .attract-chinese-title { display: block; margin-top: 7px; font-size: .55em; }
+        html:lang(en) .attract-chinese-title { display: none; }
         .click-callout { max-width: 76%; color: #fff; font-size: calc(clamp(16px, 3vw, 28px) * var(--game-font-scale, 1)); font-weight: 900; line-height: 1.12; text-wrap: balance; text-shadow: 3px 3px #ef4385; }
         .coin-station { position: absolute; right: 12%; bottom: 35%; width: clamp(32px, 7vw, 67px); }
         .coin-slot { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; cursor: pointer; touch-action: none; }
@@ -994,7 +997,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <section class="arcade-cabinet" id="arcadeCabinet" data-label="cabinet">
     <div class="cabinet-body">
-        <header class="cabinet-marquee"><div><span lang="zh-Hans">失落银河战纪</span><small data-text="marquee">PIXEL ARCADE / 198X</small></div></header>
+        <header class="cabinet-marquee" lang="en"><div><span>Echoes of a Fallen Galaxy</span><small>PIXEL ARCADE / 198X</small></div></header>
         <div class="mobile-bank">
             <button type="button" class="mobile-back" id="mobileBack" data-label="mobileBack">BACK</button>
             <div class="mobile-joystick" id="mobileJoystick" data-label="mobileMove" hidden></div>
@@ -1006,9 +1009,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         <div class="pixel-subtitle" data-text="insertCoin">ONE PLAYER / INSERT COIN</div>
                         <div class="attract-game">
                             <canvas id="attractPreview" width="96" height="96"></canvas>
-                            <h1 class="pixel-title" lang="zh-Hans">失落银河<br>战纪</h1>
+                            <h1 class="pixel-title"><span class="attract-english-title" lang="en">Echoes of a<br>Fallen Galaxy</span><span class="attract-chinese-title" lang="zh-Hans">失落银河战纪</span></h1>
                         </div>
-                        <div class="click-callout" id="coinPrompt" lang="en"></div>
+                        <div class="click-callout" data-text="coinPrompt">點擊任意位置或長按 R 鍵投幣</div>
                         <div class="coin-station" id="coinStation">
                             <canvas class="insert-coin" id="insertCoin" width="12" height="12" aria-hidden="true"></canvas>
                             <button class="coin-slot" id="attractStart" type="button" data-label="coinSlot">
@@ -1313,8 +1316,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             mobileTutorialDodgeShot: ['快躲開！向左或向右推搖桿。', 'DODGE! PUSH THE STICK LEFT OR RIGHT.'],
             mobileTutorialDodgeIce: ['用搖桿左右移動，躲開冰凍光束。', 'MOVE THE STICK LEFT OR RIGHT TO DODGE THE FREEZE BEAM.'],
             mobileTutorialFreezeRetry: ['機體正在重組。重試時，用搖桿左右躲開光束。', 'YOUR SHIP IS REBUILDING. DODGE LEFT OR RIGHT ON THE NEXT ATTEMPT.'],
-            cabinet: ['街機遊戲機', 'Arcade cabinet'], marquee: ['像素街機 / 198X', 'PIXEL ARCADE / 198X'],
+            cabinet: ['街機遊戲機', 'Arcade cabinet'],
             insertCoin: ['單人遊戲 / 請投幣', 'ONE PLAYER / INSERT COIN'],
+            coinPrompt: ['點擊任意位置或長按 R 鍵投幣', 'CLICK ANYWHERE OR HOLD R TO INSERT COIN'],
             coinSlot: ['按住 R 或投幣口一秒投幣', 'Hold R or the coin slot for one second to insert a coin'],
             mainMenu: ['主選單', 'MAIN MENU'], selectRoute: ['選擇你的航線', 'SELECT YOUR ROUTE'],
             startGame: ['開始遊戲', 'START GAME'], testMode: ['測試模式', 'TEST MODE'],
@@ -6050,7 +6054,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function drawCoinStation() {
             coinStation.style.setProperty('--coin-hold', `${COIN_HOLD_MS}ms`);
-            document.getElementById('coinPrompt').textContent = 'CLICK ANYWHERE OR HOLD R TO INSERT COIN';
             const plate = document.getElementById('coinSlotArt').getContext('2d');
             plate.fillStyle = '#090e24';
             plate.fillRect(4, 1, 16, 22);
