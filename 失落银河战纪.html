@@ -124,7 +124,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             align-items: center;
             font-family: var(--arcade-font);
         }
-        canvas:where(#gameCanvas, #attractPreview, #insertCoin, #coinSlotArt) {
+        canvas:where(#gameCanvas) {
             display: block;
             width: 800px;
             height: 600px;
@@ -169,7 +169,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             width: min(790px, 96vw);
             max-width: 790px;
             max-height: 960px;
-            transform: translate(var(--camera-x, 0px), var(--camera-y, 0px)) scale(var(--camera-scale, 1));
+            transform: scale(var(--camera-scale, 1));
             transition: max-width .22s steps(12, end), max-height .22s steps(12, end), transform .58s cubic-bezier(.26, .02, .19, 1);
             height: min(960px, 96vh);
             display: grid;
@@ -223,6 +223,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .42) 3px 4px);
         }
         .cabinet-controls {
+            position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -233,10 +234,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             border: 5px solid #8592bd;
             box-shadow: 0 5px #434d79;
         }
-        .cabinet-stick { width: 23px; height: 48px; position: relative; }
-        .cabinet-stick::before { content: ""; position: absolute; width: 12px; height: 34px; left: 5px; bottom: 0; background: #202034; }
-        .cabinet-stick::after { content: ""; position: absolute; width: 24px; height: 24px; top: 0; background: #e94750; box-shadow: 3px 3px #912531; }
-        .cabinet-button { width: 24px; height: 18px; background: #ffcf39; border: 3px solid #a57814; box-shadow: 2px 3px #493c29; }
+        .cabinet-inputs { display: flex; align-items: center; gap: clamp(3px, 1vw, 14px); }
+        .cabinet-stick { width: clamp(10px, 1.8vw, 23px); height: min(48px, 5dvh); position: relative; }
+        .cabinet-stick::before { content: ""; position: absolute; width: 54%; height: 68%; left: 23%; bottom: 0; background: #202034; }
+        .cabinet-stick::after { content: ""; position: absolute; width: 100%; aspect-ratio: 1; top: 0; background: #e94750; box-shadow: 3px 3px #912531; }
+        .cabinet-button {
+            width: clamp(8px, 1.8vw, 24px);
+            height: clamp(8px, 2.5dvh, 18px);
+            background: #ffcf39;
+            border: 2px solid #a57814;
+            box-shadow: 2px 3px #493c29;
+        }
         .screen-page { position: absolute; inset: 0; isolation: isolate; display: none; overflow: auto; scrollbar-width: none; padding: clamp(16px, 3vw, 32px); }
         .screen-page::-webkit-scrollbar { display: none; }
         .screen-page.active { display: flex; flex-direction: column; }
@@ -554,23 +562,95 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         .pixel-title { margin: 0 0 14px; color: #f7e94c; text-align: center; font-size: calc(clamp(28px, 4.7vw, 46px) * var(--game-font-scale, 1)); font-weight: 900; line-height: 1.15; text-shadow: 4px 4px #b33265, 7px 7px #070817; }
         .pixel-subtitle { color: #92f6ff; text-align: center; font-size: calc(clamp(14px, 2vw, 17px) * var(--game-font-scale, 1)); font-weight: 700; line-height: 1.45; }
-        .attract-content { flex: 1; min-height: 0; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; background: radial-gradient(ellipse at center, #202d80 0, #101442 48%, #090b1c 78%); }
-        .attract-game { display: grid; justify-items: center; gap: 8px; animation: cabinet-blink .8s steps(2, end) infinite; }
-        .attract-game canvas { width: min(160px, 30vw); height: auto; aspect-ratio: 1; border: 4px solid #e9f5ff; box-shadow: 0 0 0 4px #7898ff, 0 0 28px #fff; image-rendering: pixelated; }
-        .attract-game .pixel-title { margin: 0; font-size: calc(clamp(17px, min(3.4vw, 7dvh), 34px) * var(--game-font-scale, 1)); line-height: 1; }
+        #attractPage { padding: clamp(4px, 1.6dvh, 16px) clamp(8px, 2vw, 26px); }
+        .attract-content {
+            flex: 1;
+            display: grid;
+            align-content: safe center;
+            justify-items: center;
+            gap: clamp(4px, 1.4dvh, 8px);
+            text-align: center;
+            background: #090b19;
+        }
+        .attract-feature {
+            position: relative;
+            isolation: isolate;
+            width: min(480px, 52vw, 62dvh);
+            max-width: 100%;
+            display: grid;
+            justify-items: center;
+            align-items: center;
+            gap: clamp(2px, .7dvh, 6px);
+            padding-block: clamp(4px, 1.25dvh, 12px);
+        }
+        .attract-feature > :is(.pixel-title, .pixel-subtitle) { position: relative; }
+        .attract-feature .pixel-subtitle { text-shadow: 2px 2px #05071b; }
+        .attract-flight { width: 100%; aspect-ratio: 8 / 3; }
+        .attract-scene {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            display: grid;
+            background: radial-gradient(ellipse at 55% 38%, #222d65 0, #141b42 56%, #0e122c 100%);
+            pointer-events: none;
+        }
+        .attract-scene canvas {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+        }
+        .attract-feature .pixel-title { margin: 0; font-size: calc(clamp(17px, min(3.4vw, 7dvh), 34px) * var(--game-font-scale, 1)); line-height: 1; }
         .attract-english-title { text-transform: uppercase; letter-spacing: normal; }
         .attract-chinese-title { display: block; margin-top: 7px; font-size: .55em; }
         html:lang(en) .attract-chinese-title { display: none; }
         .click-callout { max-width: 76%; color: #fff; font-size: calc(clamp(16px, 3vw, 28px) * var(--game-font-scale, 1)); font-weight: 900; line-height: 1.12; text-wrap: balance; text-shadow: 3px 3px #ef4385; }
-        .coin-station { position: absolute; right: 12%; bottom: 35%; width: clamp(32px, 7vw, 67px); }
+        .coin-guide {
+            position: absolute;
+            right: calc(7% + clamp(8px, 6dvh - 15px, 30px));
+            bottom: clamp(6px, 2.4dvh, 20px);
+            width: clamp(13px, 2.6vw, 27px);
+            height: clamp(8px, 1.45vw, 15px);
+            background: #ffe17e;
+            clip-path: polygon(0 0, 100% 0, 100% 33%, 81% 33%, 81% 66%, 63% 66%,
+                63% 100%, 37% 100%, 37% 66%, 19% 66%, 19% 33%, 0 33%);
+            pointer-events: none;
+        }
+        .click-callout { animation: coin-prompt-blink 1.2s steps(1, end) infinite; }
+        .coin-guide {
+            animation: coin-prompt-blink 1.2s steps(1, end) infinite, coin-guide-bob 1.2s ease-in-out infinite;
+        }
+        @keyframes coin-prompt-blink {
+            0%, 88%, 100% { opacity: 1; }
+            65% { opacity: .16; }
+        }
+        @keyframes coin-guide-bob {
+            0%, 100% { translate: 0 -5px; }
+            50% { translate: 0 2px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .click-callout, .coin-guide { animation: none; }
+        }
+        .coin-station {
+            position: absolute;
+            z-index: 1;
+            right: 6%;
+            top: 50%;
+            translate: 0 -50%;
+            height: min(62px, calc(100% - 4px));
+            aspect-ratio: 1;
+        }
         .coin-slot { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; cursor: pointer; touch-action: none; }
-        .coin-slot canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; filter: drop-shadow(4px 4px #080a19); }
-        .coin-slot:focus-visible { outline: none; }
-        .coin-station:not(.charging, .inserting) .coin-slot:is(:hover, :focus-visible) canvas {
+        .coin-slot canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+        .coin-slot:focus-visible { outline: 2px dashed #fff2ad; outline-offset: 1px; }
+        .coin-slot:disabled { cursor: default; }
+        .coin-station:not(.charging, .inserting) .coin-slot:enabled:is(:hover, :focus-visible) canvas {
             scale: 1.2;
         }
         .coin-station.charging .coin-slot canvas { animation: coin-slot-charge var(--coin-hold) linear forwards, coin-slot-shake .16s steps(2, end) infinite; }
-        .coin-meter { position: absolute; inset: auto 14% -9px; height: 5px; background: #161b3f; box-shadow: 0 0 0 1px #7d8ec4; visibility: hidden; }
+        .coin-meter { position: absolute; inset: auto 14% 0; height: 5px; background: #161b3f; box-shadow: 0 0 0 1px #7d8ec4; visibility: hidden; }
         .coin-station.charging .coin-meter { visibility: visible; }
         .coin-meter i { display: block; height: 100%; background: #ffd85b; transform-origin: left; transform: scaleX(0); }
         .insert-coin { position: absolute; pointer-events: none; width: 72%; height: auto; left: 14%; top: 1%; z-index: 1; image-rendering: pixelated; visibility: hidden; }
@@ -735,7 +815,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         .campaign-result-message { margin: 0; color: #dbe7ff; font-size: calc(clamp(16px, 3.3vw, 28px) * var(--game-font-scale, 1)); }
         #campaignTime { color: #94e8ff; font-size: calc(clamp(14px, 2.5vw, 21px) * var(--game-font-scale, 1)); }
-        @keyframes cabinet-blink { 50% { opacity: .42; } }
         @media (max-width: 700px) {
             .cabinet-body { height: min(900px, 97vh); width: 98vw; padding: 10px 16px 12px; grid-template-rows: 54px minmax(0, 1fr) 48px; clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
             .cabinet-bezel { padding: 8px; border-width: 5px; }
@@ -992,6 +1071,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 grid-template-columns: minmax(0, 1fr) minmax(0, min(61vw, calc((100dvh - 16px) * 4 / 3))) minmax(0, 1fr);
             }
         }
+        @media (max-height: 520px) {
+            .arcade-cabinet:not([data-platform="mobile"]) .cabinet-body {
+                padding-block: 6px 8px;
+                grid-template-rows: min(48px, 10dvh) minmax(0, 1fr) 42px;
+            }
+            .arcade-cabinet:not([data-platform="mobile"]) .cabinet-bezel { padding: 8px; border-width: 5px; }
+            .cabinet-controls { height: 34px; margin-top: 4px; border-width: 3px; }
+            #attractPage { padding-block: 2px; }
+            .attract-content { gap: 3px; }
+            .attract-feature { gap: 2px; padding-block: 3px; }
+            .coin-guide { right: calc(7% + 19px); }
+            .attract-feature .pixel-subtitle { font-size: clamp(11px, 3.2dvh, 15px); line-height: 1.25; }
+            .attract-feature .pixel-title { font-size: clamp(15px, 5.3dvh, 25px); }
+            .attract-chinese-title { margin-top: 4px; }
+            .click-callout { font-size: clamp(13px, 4.4dvh, 20px); }
+        }
     </style>
 </head>
 <body>
@@ -1006,20 +1101,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <div class="arcade-screen" id="arcadeScreen" style="--scan-opacity: .13;">
                 <section class="screen-page active" id="attractPage">
                     <div class="attract-content">
-                        <div class="pixel-subtitle" data-text="insertCoin">ONE PLAYER / INSERT COIN</div>
-                        <div class="attract-game">
-                            <canvas id="attractPreview" width="96" height="96"></canvas>
+                        <div class="attract-feature">
+                            <div class="attract-scene" aria-hidden="true">
+                                <canvas id="attractBackground" width="160" height="60"></canvas>
+                                <canvas id="attractPreview" width="160" height="60"></canvas>
+                            </div>
+                            <div class="pixel-subtitle" data-text="insertCoin">ONE PLAYER / INSERT COIN</div>
+                            <div class="attract-flight" aria-hidden="true"></div>
                             <h1 class="pixel-title"><span class="attract-english-title" lang="en">Echoes of a<br>Fallen Galaxy</span><span class="attract-chinese-title" lang="zh-Hans">失落银河战纪</span></h1>
                         </div>
                         <div class="click-callout" data-text="coinPrompt">點擊任意位置或長按 R 鍵投幣</div>
-                        <div class="coin-station" id="coinStation">
-                            <canvas class="insert-coin" id="insertCoin" width="12" height="12" aria-hidden="true"></canvas>
-                            <button class="coin-slot" id="attractStart" type="button" data-label="coinSlot">
-                                <canvas id="coinSlotArt" width="24" height="24" aria-hidden="true"></canvas>
-                            </button>
-                            <div class="coin-meter" aria-hidden="true"><i></i></div>
-                        </div>
                     </div>
+                    <span class="coin-guide" aria-hidden="true"></span>
                 </section>
                 <section class="screen-page" id="platformPage">
                     <button class="pixel-button secondary screen-back" data-back="attractPage" data-text="back">&lt; BACK</button>
@@ -1199,7 +1292,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <button type="button" class="mobile-action" data-action="o" data-label="mobileEmp">B</button>
             </div>
         </div>
-        <div class="cabinet-controls" aria-hidden="true"><div class="cabinet-stick"></div><i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i><div class="cabinet-stick"></div></div>
+        <div class="cabinet-controls">
+            <div class="cabinet-inputs" aria-hidden="true">
+                <div class="cabinet-stick"></div><i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i><div class="cabinet-stick"></div>
+            </div>
+            <div class="coin-station" id="coinStation">
+                <canvas class="insert-coin" id="insertCoin" width="12" height="12" aria-hidden="true"></canvas>
+                <button class="coin-slot" id="attractStart" type="button" data-label="coinSlot">
+                    <canvas id="coinSlotArt" width="24" height="24" aria-hidden="true"></canvas>
+                </button>
+                <div class="coin-meter" aria-hidden="true"><i></i></div>
+            </div>
+        </div>
     </div>
     <dialog class="fullscreen-dialog" id="fullscreenHelp" aria-labelledby="fullscreenHeading">
         <h2 id="fullscreenHeading" data-text="mobileFullscreen">FULL SCREEN</h2>
@@ -1686,9 +1790,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let floatStrikeCooldown = 0;
         let floatVolleyFrames = 0;
 
-        function createMeteorSprite() {
-            const colors = ["#352f39", "#5e5155", "#877267", "#b59a83", "#dac3a2"];
-            const pixels = [
+        const meteorColors = ["#352f39", "#5e5155", "#877267", "#b59a83", "#dac3a2"];
+        const meteorPixels = [
                 "....DDD.....",
                 "...DHHMDD...",
                 "..DHHLLMMD..",
@@ -1702,9 +1805,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 "..DDSSDD....",
                 "....DD......"
             ];
+        function createMeteorSprite() {
             return createSprite(12, spriteCtx => {
                 const lean = Math.floor(Math.random() * 3) - 1;
-                pixels.forEach((row, y) => {
+                meteorPixels.forEach((row, y) => {
                     const first = row.search(/[^.]/);
                     const last = row.lastIndexOf('D');
                     const shift = Math.round(lean * (y - 5.5) / 5.5);
@@ -1715,7 +1819,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         const pixel = x === left || x === right ? 'D' : row[source];
                         const shade = "DSMLH".indexOf(pixel);
                         const variation = shade > 0 && Math.random() < 0.32 ? (Math.random() < 0.5 ? -1 : 1) : 0;
-                        spriteCtx.fillStyle = colors[Math.min(colors.length - 1, shade + variation)];
+                        spriteCtx.fillStyle = meteorColors[Math.min(meteorColors.length - 1, shade + variation)];
                         spriteCtx.fillRect(x, y, 1, 1);
                     }
                 });
@@ -6055,7 +6159,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         function drawCoinStation() {
             coinStation.style.setProperty('--coin-hold', `${COIN_HOLD_MS}ms`);
             const plate = document.getElementById('coinSlotArt').getContext('2d');
-            plate.fillStyle = '#090e24';
+            plate.fillStyle = '#424e76';
             plate.fillRect(4, 1, 16, 22);
             plate.fillRect(1, 4, 22, 16);
             plate.fillStyle = '#8290b1';
@@ -6100,7 +6204,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function startCoinHold(source) {
-            if (coinHold || coinFlight || pageTransition || !attractStart.closest('.screen-page.active')) return;
+            if (coinHold || coinFlight || pageTransition || !attractPage.classList.contains('active')) return;
             coinStation.classList.add('charging');
             const progress = coinMeterFill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
                 { duration: COIN_HOLD_MS, fill: 'both' });
@@ -6259,28 +6363,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             syncMobileOrientation();
         }
 
-        function frameBattleScreen() {
+        function fitBattleCabinet() {
             if (platform === 'mobile') return;
-            const screen = arcadeScreen.getBoundingClientRect();
-            const cabinet = cabinetBody.getBoundingClientRect();
-            const currentScale = cabinet.width / cabinetBody.offsetWidth;
-            if (!currentScale || !screen.width || !screen.height) return;
-            const marginX = Math.min(20, arcadeCabinet.clientWidth * 0.04);
-            const marginY = Math.min(20, arcadeCabinet.clientHeight * 0.04);
-            const zoom = Math.min((arcadeCabinet.clientWidth - marginX * 2) / screen.width,
-                (arcadeCabinet.clientHeight - marginY * 2) / screen.height) * currentScale;
-            const centerX = (screen.left + screen.width / 2 - cabinet.left - cabinet.width / 2) / currentScale;
-            const centerY = (screen.top + screen.height / 2 - cabinet.top - cabinet.height / 2) / currentScale;
+            const {offsetWidth, offsetHeight} = cabinetBody;
+            if (!offsetWidth || !offsetHeight) return;
+            const {clientWidth, clientHeight} = arcadeCabinet;
+            const zoom = Math.min(clientWidth * .98 / offsetWidth, clientHeight * .96 / offsetHeight);
             cabinetBody.style.setProperty('--camera-scale', zoom);
-            cabinetBody.style.setProperty('--camera-x', `${-centerX * zoom}px`);
-            cabinetBody.style.setProperty('--camera-y', `${-centerY * zoom}px`);
         }
 
         function refreshBattleCamera() {
-            if (arcadeScreen.querySelector('.battle-page.active:not(.crt-out)')) frameBattleScreen();
+            if (arcadeScreen.querySelector('.battle-page.active:not(.crt-out)')) fitBattleCabinet();
         }
 
-        new ResizeObserver(refreshBattleCamera).observe(arcadeScreen);
+        new ResizeObserver(refreshBattleCamera).observe(cabinetBody);
         window.addEventListener('resize', refreshBattleCamera);
 
         function showArcadePage(pageId, scan = true) {
@@ -6294,14 +6390,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (current === next) return;
 
             clearTouchControls();
-            if (current.id === 'attractPage') cancelCoinHold();
+            if (current === attractPage) {
+                cancelCoinHold();
+                attractStart.disabled = true;
+            }
             if (current.id === 'shipPage') {
                 clearTimeout(shipConfirmTimer);
                 shipConfirmTimer = 0;
                 shipLayout.querySelector('.is-confirming')?.classList.remove('is-confirming');
             }
             if (current.id === 'battlePage') {
-                for (const property of ['--camera-scale', '--camera-x', '--camera-y']) cabinetBody.style.removeProperty(property);
+                cabinetBody.style.removeProperty('--camera-scale');
             }
             const finish = () => {
                 current.classList.remove('active', 'crt-out');
@@ -6310,6 +6409,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 next.classList.remove('crt-in');
                 next.inert = false;
                 pageTransition = null;
+                attractStart.disabled = next !== attractPage;
                 if (next === attractPage || next.id === 'platformPage') {
                     platform = 'pc';
                     arcadeCabinet.dataset.platform = platform;
@@ -6317,7 +6417,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     exitMobileFullscreen();
                 }
                 updateMobileControls();
-                if (next.id === 'battlePage') frameBattleScreen();
+                if (next.id === 'battlePage') fitBattleCabinet();
                 else if (next.id === 'shipPage') shipLayout.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
                 else menuControls(next)[0]?.focus({ preventScroll: true });
             };
@@ -6366,27 +6466,635 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             showArcadePage(pageId);
         }
 
-        function drawPixelDemos() {
-            const preview = attractPreview.getContext('2d');
-            preview.imageSmoothingEnabled = false;
-            preview.fillStyle = '#090d2d';
-            preview.fillRect(0, 0, 96, 96);
-            for (let i = 0; i < 24; i++) {
-                preview.fillStyle = i % 3 ? '#90a6ff' : '#fff16c';
-                preview.fillRect((i * 37) % 96, (i * 53) % 96, 2, 2);
+        const drawAttractScene = (() => {
+            const scene = attractPreview.parentElement;
+            const flight = scene.parentElement.querySelector('.attract-flight');
+            const front = attractPreview.getContext('2d');
+            const back = document.getElementById('attractBackground').getContext('2d');
+            const width = 320;
+            const pixelScale = attractPreview.width / width;
+            let top = 0;
+            let height = 120;
+            let layoutDirty = true;
+            const sceneObserver = new ResizeObserver(() => { layoutDirty = true; });
+            sceneObserver.observe(scene);
+            sceneObserver.observe(flight);
+
+            function fitScene() {
+                if (!scene.clientWidth) return;
+                const unitsPerCssPixel = width / scene.clientWidth;
+                const rasterHeight = Math.ceil(scene.clientHeight * unitsPerCssPixel * pixelScale);
+                const flightOrigin = Math.round(flight.offsetTop * unitsPerCssPixel * pixelScale);
+                top = -flightOrigin / pixelScale;
+                height = rasterHeight / pixelScale;
+                for (const ctx of [front, back]) {
+                    if (ctx.canvas.height !== rasterHeight) ctx.canvas.height = rasterHeight;
+                    ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, flightOrigin);
+                    ctx.imageSmoothingEnabled = false;
+                }
+                layoutDirty = false;
             }
-            preview.fillStyle = '#6b39d7';
-            preview.fillRect(45, 12, 6, 44);
-            preview.fillRect(35, 35, 26, 8);
-            preview.fillRect(24, 45, 48, 8);
-            preview.fillRect(18, 54, 60, 10);
-            preview.fillStyle = '#d7a8ff';
-            preview.fillRect(45, 18, 6, 22);
-            preview.fillStyle = '#17112d';
-            preview.fillRect(44, 54, 8, 18);
-            preview.fillStyle = '#7cf6ff';
-            preview.fillRect(46, 65, 4, 16);
-        }
+            const duration = 10;
+            const horizon = {x: 176, y: 28};
+            const clamp = value => Math.max(0, Math.min(1, value));
+            const ease = value => {
+                const x = clamp(value);
+                return x * x * (3 - 2 * x);
+            };
+            const pulse = (t, start, peak, end) =>
+                ease((t - start) / (peak - start)) * ease((end - t) / (end - peak));
+            const noise = index => ((Math.imul(index + 1, 2654435761) >>> 0) % 1009) / 1009;
+
+            function scrollEdgeGaps(t) {
+                const stops = ['#000 0%'];
+                const gaps = [];
+                for (let i = 0; i < 4; i++) {
+                    const phase = (t / 2 + i / 4) % 1;
+                    const remaining = 1 - phase;
+                    const center = 15.5 * remaining ** 1.48;
+                    const halfWidth = 1.48 * remaining ** 1.18 * ease(phase / .07);
+                    if (halfWidth < .015) continue;
+                    const start = Math.max(0, center - halfWidth);
+                    const end = center + halfWidth;
+                    gaps.push([start, end], [100 - end, 100 - start]);
+                }
+                gaps.sort(([a], [b]) => a - b);
+                for (const [start, end] of gaps) {
+                    const left = start.toFixed(3) + '%';
+                    const right = end.toFixed(3) + '%';
+                    stops.push('#000 ' + left, 'transparent ' + left + ' ' + right, '#000 ' + right);
+                }
+                stops.push('#000 100%');
+                scene.style.maskImage = 'linear-gradient(90deg, ' + stops.join(', ') + ')';
+            }
+
+            function polygon(ctx, points, color, outline = 0) {
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                points.forEach(([x, y], index) => {
+                    if (index) ctx.lineTo(Math.round(x), Math.round(y));
+                    else ctx.moveTo(Math.round(x), Math.round(y));
+                });
+                ctx.closePath();
+                if (outline) {
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = outline;
+                    ctx.lineJoin = 'round';
+                    ctx.stroke();
+                } else {
+                    ctx.fill();
+                }
+            }
+
+            // Horizontal sprite slices use the same local axes so the wings,
+            // armour, markings and exhaust roll together around the fuselage.
+            const ship = [];
+            function stack(shape, bottom, top, side, cap) {
+                for (let z = bottom; z <= top; z++) {
+                    ship.push({shape, z, color: z === top ? cap : side});
+                }
+            }
+            stack([[0,-49],[4,-31],[9,-18],[10,16],[6,26],[5,38],[0,46],[-5,38],[-6,26],[-10,16],[-9,-18],[-4,-31]],
+                -5, 5, '#303958', '#e8efff');
+            stack([[0,23],[6,30],[4,38],[0,45],[-4,38],[-6,30]], 6, 6, '#9caacc', '#c9d5ed');
+            stack([[-3,29],[4,29],[1,34],[4,34],[0,42],[-2,40],[0,36],[-3,36],[1,31],[-3,31]],
+                7, 7, '#5145f5', '#5145f5');
+            stack([[0,-38],[3,-17],[4,8],[0,22],[-4,8],[-3,-17]], 6, 6, '#574eff', '#5145f5');
+            stack([[0,-25],[4,-14],[4,-4],[0,2],[-4,-4],[-4,-14]], 7, 9, '#193369', '#80eaff');
+            stack([[0,-21],[2,-13],[1,-7],[-1,-9]], 10, 10, '#c5fcff', '#c5fcff');
+            const aftSurfaces = [];
+            for (const side of [-1, 1]) {
+                const mirror = shape => shape.map(([x, y]) => [x * side, y]);
+                stack(mirror([[10,5],[17,3],[24,6],[55,7],[49,14],[29,25],[22,31],[19,32],[18,19],[10,22]]), -3, 1, '#253052', '#bfcce8');
+                stack(mirror([[11,0],[19,-3],[54,7],[49,12],[21,5]]), 2, 2, '#eef5ff', '#eef5ff');
+                for (const x of [25, 32, 39]) {
+                    stack(mirror([[x,4+(x-25)*.38],[x+3,5+(x-25)*.38],[x+3,25-(x-25)*.65],[x,27-(x-25)*.65]]),
+                        2, 2, '#5344e9', '#5344e9');
+                }
+                stack(mirror([[9,-14],[13,-23],[21,-11],[30,-5],[28,-3],[17,-6],[12,-3]]),
+                    -2, 2, '#35426a', '#d9e5ff');
+                stack(mirror([[13,-20],[24,-8],[28,-5],[23,-6],[15,-13]]), 3, 3, '#5445ec', '#5445ec');
+                stack(mirror([[11,-13],[15,-22],[19,-9],[19,23],[16,32],[10,29],[9,9]]),
+                    -5, 4, '#34436a', '#f2f6ff');
+                stack(mirror([[15,-16],[17,-9],[17,21],[14,25],[13,12]]), 5, 5, '#6155ff', '#6155ff');
+                stack(mirror([[12,16],[16,10],[18,24],[16,29],[13,27]]), 6, 9, '#434b7e', '#abadde');
+                stack(mirror([[10,10],[14,10],[18,19],[17,29],[11,31],[8,23]]), -8, -5, '#49597b', '#6e7ca5');
+                stack(mirror([[12,13],[15,14],[16,25],[13,29],[11,24]]), -9, -9, '#65799f', '#65799f');
+                stack(mirror([[23,22],[31,17],[43,13],[47,13],[31,21],[23,28]]), -4, -4, '#5c6d9b', '#5c6d9b');
+                stack(mirror([[20,21],[22,17],[23,25],[21,31]]), 2, 5, '#39496d', '#e0e9ff');
+                for (const rib of [18, 22, 26]) {
+                    stack(mirror([[11,rib],[16,rib-1],[16,rib+1],[11,rib+2]]), 6, 6, '#283960', '#283960');
+                }
+                const nozzleFace = (radius, depth, color) => {
+                    const points = Array.from({length: 8}, (_, i) => {
+                        const angle = i * Math.PI / 4;
+                        return [side * 14 + radius * Math.cos(angle), depth, -2 + radius * Math.sin(angle)];
+                    });
+                    aftSurfaces.push({points, color});
+                };
+                nozzleFace(7, 32, '#11172e');
+                nozzleFace(5.5, 33, '#7787aa');
+                nozzleFace(4, 34, '#263863');
+                nozzleFace(2.7, 35, '#79ddff');
+                nozzleFace(1.4, 36, '#d4fcff');
+            }
+
+            stack([[0,7],[4,14],[6,24],[3,38],[0,42],[-3,38],[-6,24],[-4,14]],
+                -8, -6, '#627390', '#344164');
+            stack([[-4,22],[4,22],[3,28],[-3,28]], -9, -9, '#161d38', '#161d38');
+            stack([[-2,24],[2,24],[2,27],[-2,27]], -10, -10, '#4762bc', '#4762bc');
+            const hullSurfaces = ship.map(({shape, z, color}) => ({
+                points: shape.map(([px, py]) => [px, py, z]), color
+            })).concat(aftSurfaces);
+
+            function drawShip(x, y, bank, t) {
+                const c = Math.cos(bank), s = Math.sin(bank);
+                const project = ([px, py], z) => {
+                    const across = px * c - z * s;
+                    const lift = z * c + px * s;
+                    const scale = 1 + py * .004;
+                    return [x + (across - .27 * py) * scale,
+                        y + (.55 * py - .8 * lift + .12 * across) * scale];
+                };
+                for (const nozzle of [-14, 14]) {
+                    const flicker = Math.sin(t * Math.PI * 10 + nozzle) * 1.5;
+                    const jet = (shape, color) => polygon(front,
+                        shape.map(([dx, py]) => project([nozzle + dx, py], -2)), color);
+                    jet([[-5,28],[5,28],[4,40],[2,53],[0,65+flicker],[-2,53],[-4,40]], '#382d8b');
+                    jet([[-3,29],[3,29],[3,43],[0,61+flicker],[-3,43]], '#3275ec');
+                    jet([[-2,29],[2,29],[1,51+flicker],[0,56+flicker],[-1,51+flicker]], '#b8efff');
+
+                    // The ellipses sit across the jet, perpendicular to the engine axis.
+                    for (const [length, radius, color] of [
+                        [52, 2.7, '#6f9bff'], [44, 3.8, '#82ccff'], [36, 5.0, '#b0fbff'], [30, 5.7, '#526a99']
+                    ]) {
+                        const ring = [];
+                        const r = radius + flicker * .28;
+                        for (let i = 0; i < 8; i++) {
+                            const angle = Math.PI * i / 4;
+                            ring.push(project([nozzle + r * Math.cos(angle), length], -2 + r * Math.sin(angle) * .63));
+                        }
+                        polygon(front, ring, '#233367', 3);
+                        polygon(front, ring, color, 1.8);
+                    }
+                }
+
+                const slices = hullSurfaces.map(({points, color}) => {
+                    const depth = points.reduce((sum, [px, py, z]) => sum + .3 * py + z * c + px * s, 0) / points.length;
+                    return {points: points.map(([px, py, z]) => project([px, py], z)), color, depth};
+                });
+                slices.sort((a, b) => a.depth - b.depth);
+                for (const {points} of slices) polygon(front, points, '#050610', 4);
+                for (const {points, color} of slices) polygon(front, points, color);
+
+                for (const tip of [-53, 53]) {
+                    const span = .7 + .3 * Math.abs(c);
+                    const flow = Math.sin(t * Math.PI * 2) * 3;
+                    const points = [[tip,8],[tip+Math.sign(tip)*3,17],
+                        [tip+Math.sign(tip)*8*span,30],[tip+Math.sign(tip)*12*span+flow,48],
+                        [tip+Math.sign(tip)*18*span+flow,65]].map(point => project(point, 0));
+                    for (let i = 1; i < points.length; i++) {
+                        front.globalAlpha = .75 - i * .14;
+                        polygon(front, points.slice(i - 1, i + 1), '#c6eaff', 2);
+                    }
+                }
+                front.globalAlpha = 1;
+
+            }
+
+            const rockSprites = Array.from({length: 4}, (_, variant) => createSprite(26, ctx => {
+                const detail = ['#423640', '#6e5652', '#a18470', '#d7b891'];
+                meteorPixels.forEach((row, y) => {
+                    for (let x = 0; x < row.length; x++) {
+                        const shade = 'DSMLH'.indexOf(row[x]);
+                        if (shade < 0) continue;
+                        const px = 1 + x * 2;
+                        const py = 1 + y * 2;
+                        ctx.fillStyle = '#100c16';
+                        ctx.fillRect(px - 1, py - 1, 4, 4);
+                    }
+                });
+                meteorPixels.forEach((row, y) => {
+                    for (let x = 0; x < row.length; x++) {
+                        const shade = 'DSMLH'.indexOf(row[x]);
+                        if (shade < 0) continue;
+                        const px = 1 + x * 2;
+                        const py = 1 + y * 2;
+                        ctx.fillStyle = meteorColors[shade];
+                        ctx.fillRect(px, py, 2, 2);
+                        if (shade > 0 && noise(variant * 144 + y * 12 + x) > .37) {
+                            ctx.fillStyle = detail[shade - 1];
+                            ctx.fillRect(px + (x % 2), py + (y % 2), 1, 1);
+                        }
+                    }
+                });
+                for (const [x, y, r] of [[8, 8, 4], [16, 13, 3], [11, 18, 3]]) {
+                    ctx.fillStyle = '#42343e';
+                    ctx.fillRect(x, y, r, r - 1);
+                    ctx.fillStyle = '#b59a83';
+                    ctx.fillRect(x + 1, y + r - 1, r - 1, 1);
+                }
+            }));
+
+            function createCraggyRock(rim, seed) {
+                return createSprite(34, ctx => {
+                    polygon(ctx, rim, '#100c16', 2);
+                    polygon(ctx, rim, '#403641');
+                    ctx.save();
+                    ctx.clip();
+                    polygon(ctx, [[2,15],[7,7],[15,3],[21,4],[23,9],[18,12],[17,17],[13,21],[7,20],[4,23]], '#827063');
+                    polygon(ctx, [[3,13],[8,8],[15,4],[16,7],[13,9],[12,12],[7,13],[6,16]], '#ae957d');
+                    polygon(ctx, [[18,14],[24,8],[28,10],[26,14],[31,17],[29,24],[24,25],[21,30],[16,27],[14,21]], '#665250');
+                    polygon(ctx, [[5,23],[9,19],[13,21],[16,18],[17,24],[21,27],[17,31],[12,29],[8,28]], '#302934');
+                    polygon(ctx, [[10,13],[14,11],[17,13],[16,16],[12,18],[9,16]], '#51434a');
+                    polygon(ctx, [[10,15],[12,17],[15,16],[13,19],[10,18],[8,16]], '#9e826d');
+                    polygon(ctx, [[22,16],[25,15],[28,17],[27,20],[24,22],[21,20]], '#362d36');
+                    polygon(ctx, [[22,20],[25,21],[27,19],[27,22],[23,23]], '#9e826d');
+                    polygon(ctx, [[13,24],[15,22],[17,24],[20,25],[18,27],[14,26]], '#59474a');
+                    for (let i = 0; i < 105; i++) {
+                        const x = 3 + Math.floor(noise(seed + i + 450) * 28);
+                        const y = 3 + Math.floor(noise(seed + i + 746) * 28);
+                        ctx.globalAlpha = .36 + noise(i + 205) * .30;
+                        ctx.fillStyle = (x + y > 35 ? ['#27232c','#765855','#9d795d'] :
+                            ['#3c303a','#cab392','#8d6657'])[i % 3];
+                        ctx.fillRect(x, y, i % 5 ? 1 : 2, i % 7 ? 1 : 2);
+                    }
+                    ctx.restore();
+                });
+            }
+
+            const impactRock = createCraggyRock([[4,9],[7,6],[12,5],[15,2],[22,3],[24,6],[28,9],
+                [27,13],[31,17],[32,22],[28,27],[24,28],[21,32],[14,31],[12,28],[8,29],[4,25],[2,21],[4,17],[2,14]], 0);
+            const leftRock = createCraggyRock([[3,13],[7,9],[7,6],[13,3],[19,2],[21,5],[26,5],
+                [29,10],[28,15],[32,19],[30,23],[26,24],[24,29],[18,31],[15,29],[10,30],[5,27],[3,22],[4,19],[2,16]], 150);
+            const rightRock = createCraggyRock([[3,15],[4,10],[9,6],[12,7],[15,3],[21,3],[27,7],
+                [27,11],[31,13],[29,17],[32,22],[28,26],[24,27],[21,31],[17,29],[12,31],[9,27],[5,25],[6,21],[2,18]], 260);
+
+            function rock(ctx, x, y, radius, angle, seed, alpha, sprite = rockSprites[seed % rockSprites.length]) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.drawImage(sprite, -radius + radius * .14, -radius + radius * .16, radius * 2, radius * 2);
+                ctx.drawImage(sprite, -radius, -radius, radius * 2, radius * 2);
+                ctx.restore();
+            }
+
+            const starCloud = createSprite(160, ctx => {
+                const grain = (x, y, cell) => {
+                    const left = Math.floor(x / cell);
+                    const top = Math.floor(y / cell);
+                    const dx = ease(x / cell - left);
+                    const dy = ease(y / cell - top);
+                    const seed = left * 92821 + top * 137631;
+                    const upper = noise(seed) * (1 - dx) + noise(seed + 92821) * dx;
+                    const lower = noise(seed + 137631) * (1 - dx) + noise(seed + 230452) * dx;
+                    return upper * (1 - dy) + lower * dy;
+                };
+                const colors = ['#142746', '#1d3457', '#293c68', '#394371', '#4c4779', '#65527d'];
+                for (let y = 0; y < 68; y++) {
+                    for (let x = 0; x < 160; x++) {
+                        const leftCloud = Math.exp(-(((x - 25) / 34) ** 2 + ((y - 36 - .46 * x) / 20) ** 2));
+                        const rightCloud = Math.exp(-(((x - 135) / 36) ** 2 + ((y - 90 + .42 * x) / 17) ** 2));
+                        const grainAmount = .53 * grain(x, y, 19) + .32 * grain(x, y, 8) + .15 * grain(x, y, 3);
+                        const value = Math.max(leftCloud, rightCloud) * (.16 + grainAmount) * ease(y / 13);
+                        if (value < .15) continue;
+                        ctx.globalAlpha = .65 * ease(value * 1.7);
+                        ctx.fillStyle = colors[Math.min(colors.length - 1, Math.floor(value * 8))];
+                        ctx.fillRect(x, y, 1, 1);
+                    }
+                }
+            });
+
+            function createDistantPlanet(ringed) {
+                return createSprite(48, ctx => {
+                    const colors = ringed ? ['#152039','#233453','#354468','#4d5675','#65748f','#8796ad'] :
+                        ['#1b203b','#2b304c','#3e405e','#524b68','#695a75','#847590'];
+                    const paintRings = frontHalf => {
+                        for (let y = 12; y < 37; y++) {
+                            for (let x = 1; x < 47; x++) {
+                                const rx = x - 24, ry = y - 24;
+                                const across = rx * .96 - ry * .28;
+                                const depth = ry * .96 + rx * .28;
+                                if ((depth >= 0) !== frontHalf) continue;
+                                const distance = (across / 22) ** 2 + (depth / 6.8) ** 2;
+                                if (distance < .50 || distance > 1 || (distance > .66 && distance < .76)) continue;
+                                ctx.fillStyle = distance > .91 ? '#43577a' : frontHalf ? '#697e9b' : '#3e5374';
+                                ctx.fillRect(x, y, 1, 1);
+                            }
+                        }
+                    };
+                    if (ringed) paintRings(false);
+                    for (let y = 11; y <= 37; y++) {
+                        for (let x = 11; x <= 37; x++) {
+                            const nx = (x - 24) / 13;
+                            const ny = (y - 24) / 13;
+                            const distance = nx * nx + ny * ny;
+                            if (distance > 1) continue;
+                            const eye = Math.sqrt(1 - distance);
+                            const light = .65 * eye - .56 * nx - .47 * ny;
+                            const texture = ringed ? .09 * Math.sin(y * 1.43 + x * .18 + eye * 3) :
+                                .12 * Math.cos(x * .9 - y * .72) * Math.sin(y * .83);
+                            const level = Math.floor((light + texture + noise(x + y * 48) * .11) * 6);
+                            ctx.fillStyle = colors[Math.max(0, Math.min(colors.length - 1, level))];
+                            ctx.fillRect(x, y, 1, 1);
+                        }
+                    }
+                    if (ringed) paintRings(true);
+                });
+            }
+
+            const ringedPlanet = createDistantPlanet(true);
+            function softenSprite(sprite, blur) {
+                return createSprite(sprite.width, ctx => {
+                    ctx.filter = 'blur(' + blur + 'px)';
+                    ctx.drawImage(sprite, 0, 0);
+                });
+            }
+
+            const smallMoon = softenSprite(createDistantPlanet(false), 1.15);
+            const hazyRockSprites = rockSprites.map(sprite => softenSprite(sprite, .9));
+            const lowerStars = Array.from({length: 29}, (_, i) => ({
+                x: i % 2 ? 38 + noise(i + 59) * 57 : 226 + noise(i + 572) * 69,
+                depth: 10 + noise(i + 719) * 102,
+                bright: i % 7 === 0
+            }));
+
+            const backgroundCycle = duration * 6;
+
+            function spacePerspective(t, offset, x, y, speed, rate = 1) {
+                const phase = (t * rate / backgroundCycle + offset) % 1;
+                const zoom = 1 / (1 + speed * (.5 - phase));
+                return {
+                    x: horizon.x + (x - horizon.x) * zoom,
+                    y: horizon.y + (y - horizon.y) * zoom,
+                    zoom,
+                    opacity: ease(phase / .15) * ease((1 - phase) / .20)
+                };
+            }
+
+            function deepSpace(t) {
+                const bottom = top + height;
+                for (const offset of [.42, .92]) {
+                    const cloud = spacePerspective(t, offset, width / 2, bottom - 68, .13);
+                    back.globalAlpha = .68 * cloud.opacity;
+                    back.drawImage(starCloud, 0, 0, 160, 68, cloud.x - width * cloud.zoom / 2,
+                        cloud.y - 68 * cloud.zoom, width * cloud.zoom, 136 * cloud.zoom);
+                }
+
+                for (const {sprite, offset, x, y, size, speed, alpha} of [
+                    {sprite: ringedPlanet, offset: .35, x: 66, y: bottom - 47, size: 92, speed: .44, alpha: .82},
+                    {sprite: smallMoon, offset: .62, x: 259, y: bottom - 86, size: 51, speed: .17, alpha: .60}
+                ]) {
+                    const planet = spacePerspective(t, offset, x, y, speed);
+                    const diameter = size * planet.zoom;
+                    back.globalAlpha = alpha * planet.opacity;
+                    back.drawImage(sprite, planet.x - diameter / 2, planet.y - diameter / 2, diameter, diameter);
+                }
+
+                for (const [i, star] of lowerStars.entries()) {
+                    const point = spacePerspective(t, noise(i + 772), star.x, bottom - star.depth, star.bright ? .19 : .12);
+                    const twinkle = Math.cos(t * Math.PI * 20 / backgroundCycle + i);
+                    const x = 2 * Math.round(point.x / 2);
+                    const y = 2 * Math.round(point.y / 2);
+                    back.globalAlpha = point.opacity * (star.bright ? .52 + .16 * twinkle : .24 + .10 * twinkle);
+                    back.fillStyle = star.bright ? '#b6c8f4' : '#839aca';
+                    back.fillRect(x, y, 2, 2);
+                    if (star.bright) {
+                        back.globalAlpha *= .48;
+                        back.fillRect(x - 2, y, 6, 2);
+                        back.fillRect(x, y - 2, 2, 6);
+                    }
+                }
+
+                for (let i = 0; i < 4; i++) {
+                    const radius = 3 + i * 2.2;
+                    const near = i >= 2;
+                    const point = spacePerspective(t, .18 + i * .21, 242 + i * 10, bottom - 57 + i * 9,
+                        .18 + i * .17, near ? 2 : 1);
+                    const angle = t * Math.PI * (near ? 4 : 2) / backgroundCycle + i * 1.65;
+                    const sprite = near ? rockSprites[i] : hazyRockSprites[i];
+                    rock(back, point.x, point.y, radius * point.zoom, angle, i,
+                        point.opacity * (near ? .62 : .34), sprite);
+                }
+                back.globalAlpha = 1;
+            }
+
+            function background(t) {
+                back.clearRect(0, top, width, height);
+                deepSpace(t);
+                for (let i = 0; i < 53; i++) {
+                    const baseX = noise(i + 7) * width;
+                    const baseY = top + noise(i + 90) * height;
+                    const point = spacePerspective(t, noise(i + 142), baseX, baseY, .20);
+                    back.globalAlpha = point.opacity * (.37 + .2 * Math.cos(t * Math.PI * 12 / backgroundCycle + i));
+                    back.fillStyle = i % 8 ? '#8d9de4' : '#c1f1ff';
+                    back.fillRect(Math.round(point.x), Math.round(point.y), i % 8 ? 1 : 2, 1);
+                }
+                back.globalAlpha = 1;
+                for (let i = 0; i < 15; i++) {
+                    const size = noise(i + 4);
+                    const near = size > .55;
+                    const p = (t * (near ? 2 : 1) / backgroundCycle + noise(i + 175)) % 1;
+                    const depth = p * p;
+                    const dx = (noise(i + 81) - .5) * 490;
+                    const dy = (noise(i + 21) - .24) * 132;
+                    const sprite = (near ? rockSprites : hazyRockSprites)[i % 4];
+                    rock(back, horizon.x + dx * depth, horizon.y + dy * depth,
+                        1 + 13 * depth * size, p * 2 + i, i, (near ? .48 : .32) * Math.sin(Math.PI * p), sprite);
+                }
+            }
+
+            function approach(t, start, end, dx, dy, sprite) {
+                const p = (t - start) / (end - start);
+                if (p <= 0 || p >= 1) return null;
+                const depth = p * p;
+                return {x: horizon.x + dx * depth, y: horizon.y + dy * depth,
+                    radius: 1 + depth * 34, angle: p * 2.4, sprite,
+                    alpha: ease(p * 8) * ease((1 - p) * 9), foreground: p >= .70};
+            }
+
+            const impact = {x: 169, y: 34, time: 7.34};
+            const bursts = [
+                {...impact, scale: 2, phase: 0, puffs: 23, fragments: 28},
+                {x: 216, y: 41, time: impact.time + .20, scale: 1.16, phase: 1.45, puffs: 13, fragments: 16},
+                {x: 127, y: 43, time: impact.time + .43, scale: .82, phase: 3.8, puffs: 10, fragments: 13}
+            ];
+            const plume = Array.from({length: 23}, (_, i) => ({
+                angle: i * 2.39996,
+                delay: noise(i + 370) * .14,
+                speed: 11 + 25 * noise(i + 245),
+                size: 8 + 8 * noise(i + 810),
+                depth: noise(i + 101) * .36,
+                closingSpeed: .43 + .37 * noise(i + 613)
+            }));
+            const cloudPalette = [
+                [0,   ['#db631d', '#ffab36', '#fff0a0']],
+                [.16, ['#b24927', '#ff8d29', '#ffdb70']],
+                [.41, ['#703633', '#e05b24', '#ffab3c']],
+                [.70, ['#2f2833', '#55434b', '#a75439']],
+                [1.04,['#3b3848', '#625e70', '#8b8391']],
+                [1.62,['#4f4e60', '#858391', '#b1adb6']]
+            ].map(([time, colors]) => [time, colors.map(hex =>
+                [1, 3, 5].map(offset => parseInt(hex.slice(offset, offset + 2), 16)))]);
+
+            function cloudColors(age) {
+                const next = cloudPalette.findIndex(([time]) => time > age);
+                const [start, from] = cloudPalette[Math.max(0, (next < 0 ? cloudPalette.length : next) - 1)];
+                if (next < 0) return from.map(rgb => 'rgb(' + rgb.join(',') + ')');
+                const [end, to] = cloudPalette[next];
+                const blend = ease((age - start) / (end - start));
+                return from.map((rgb, layer) => 'rgb(' +
+                    rgb.map((channel, i) => Math.round(channel + (to[layer][i] - channel) * blend)).join(',') + ')');
+            }
+
+            function cloudPuff(x, y, r, age, index) {
+                const side = index % 2 ? 1 : -1;
+                const [shadow, body, light] = cloudColors(age);
+                const lobe = (shape, color) => polygon(front, shape.map(([dx, dy]) =>
+                    [2 * Math.round((x + side * dx * r) / 2), 2 * Math.round((y + dy * r) / 2)]), color);
+                lobe([[-1,-.22],[-.8,-.22],[-.8,-.63],[-.53,-.86],[-.16,-.86],[-.16,-1],
+                    [.36,-1],[.36,-.85],[.67,-.85],[.67,-.53],[.9,-.53],[1,-.24],[1,.34],[.76,.34],
+                    [.76,.59],[.42,.8],[-.2,.8],[-.2,.95],[-.57,.95],[-.83,.69],[-.83,.41],[-1,.41]], shadow);
+                lobe([[-.85,-.21],[-.62,-.21],[-.62,-.57],[-.32,-.73],[-.01,-.73],[-.01,-.88],
+                    [.30,-.88],[.3,-.72],[.57,-.72],[.57,-.48],[.81,-.48],[.91,-.18],[.91,.22],
+                    [.62,.22],[.62,.48],[.34,.56],[.09,.45],[-.21,.45],[-.36,.63],[-.65,.63],[-.85,.34]], body);
+                lobe([[-.65,-.16],[-.45,-.16],[-.45,-.47],[-.23,-.62],[.06,-.61],[.19,-.46],
+                    [.43,-.46],[.62,-.23],[.62,-.08],[.44,.10],[.16,.10],[.01,-.03],
+                    [-.18,-.03],[-.31,.2],[-.54,.2],[-.68,.03]], light);
+            }
+
+            function projectBlastParticle(burst, age, angle, spread, depthOffset, closingSpeed) {
+                const initialDepth = 1 + depthOffset;
+                const depth = initialDepth - age * closingSpeed;
+                if (depth < .14) return null;
+                const zoom = initialDepth / depth;
+                return {
+                    x: horizon.x + (burst.x - horizon.x + Math.cos(angle) * spread) * zoom,
+                    y: horizon.y + (burst.y - horizon.y + Math.sin(angle) * spread) * zoom,
+                    zoom,
+                    near: ease((.64 - depth) / .24),
+                    visibility: ease((depth - .14) / .23)
+                };
+            }
+
+            function drawBurst(burst, t, foreground) {
+                const age = t - burst.time;
+                if (age < 0 || age >= 2.13) return;
+                const layer = near => foreground ? near : 1 - near;
+
+                for (let i = 0; i < burst.puffs; i++) {
+                    const puff = plume[i];
+                    const a = age - puff.delay;
+                    if (a <= 0) continue;
+                    const spread = burst.scale * puff.speed * (1 - Math.exp(-2.75 * a));
+                    const p = projectBlastParticle(burst, a, puff.angle + burst.phase, spread, puff.depth, puff.closingSpeed);
+                    if (!p) continue;
+                    const opacity = layer(p.near) * p.visibility * ease(a * 18) * ease((2.13 - age) / .68);
+                    if (opacity <= .01) continue;
+                    const radius = burst.scale * puff.size * (.20 + .73 * ease(a / .34) + .18 * a) * p.zoom;
+                    front.globalAlpha = opacity * (.86 - .24 * ease((a - .68) / .82));
+                    cloudPuff(p.x, p.y, radius, a, i);
+                }
+                front.globalAlpha = 1;
+
+                if (!foreground && age < .23) {
+                    const radius = burst.scale * (7 + 58 * ease(age / .15));
+                    const rays = Array.from({length: 16}, (_, i) => {
+                        const angle = i * Math.PI / 8 + burst.phase;
+                        const reach = radius * (i % 2 ? .24 : .58 + .37 * noise(i + 214));
+                        return [burst.x + Math.cos(angle) * reach, burst.y + Math.sin(angle) * reach * .75];
+                    });
+                    front.globalAlpha = .95 * ease((.23 - age) / .18);
+                    polygon(front, rays, '#ff9928');
+                    polygon(front, rays.map(([x,y]) => [burst.x + (x-burst.x)*.67, burst.y + (y-burst.y)*.67]), '#fff5bb');
+                    front.globalAlpha = 1;
+                }
+
+                if (age >= 1.52) return;
+                for (let i = 0; i < burst.fragments; i++) {
+                    const angle = i * 2.39996 + burst.phase;
+                    const speed = (22 + 74 * noise(i + 92)) * (.62 + burst.scale * .22);
+                    const depth = noise(i + 610) * .29;
+                    const closing = .55 + .39 * noise(i + 760);
+                    const p = projectBlastParticle(burst, age, angle, speed * age, depth, closing);
+                    if (!p) continue;
+                    const fade = layer(p.near) * p.visibility * ease((1.52 - age) / .55);
+                    if (fade <= .01) continue;
+                    if (i % 4 === 0) {
+                        rock(front, p.x, p.y, (1.6 + noise(i + 20) * 3) * p.zoom, angle + age * 6, i, fade);
+                    } else {
+                        const tailAge = Math.max(0, age - .07);
+                        const tail = projectBlastParticle(burst, tailAge, angle, speed * tailAge, depth, closing);
+                        front.globalAlpha = fade;
+                        polygon(front, [[p.x,p.y],[tail.x,tail.y]],
+                            age < .19 ? '#fff5c7' : age < .56 ? '#ffad45' : '#d76437', i % 3 === 0 ? 4 : 2);
+                    }
+                }
+                front.globalAlpha = 1;
+            }
+
+            function shot(t, x, y) {
+                const travel = .19;
+                for (const launch of [6.77, 6.96, 7.15]) {
+                    const p = (t - launch) / travel;
+                    if (p < 0 || p >= 1) continue;
+                    const sx = x + 9, sy = y - 12;
+                    const hitX = impact.x + 2, hitY = impact.y + 6;
+                    const bx = sx + (hitX - sx) * p;
+                    const by = sy + (hitY - sy) * p;
+                    const length = 12 - 4 * p;
+                    polygon(front, [[bx,by-4],[bx+5,by+1],[bx+2,by+length],
+                        [bx-3,by+length],[bx-5,by+2]], '#2457be', 3);
+                    polygon(front, [[bx,by-4],[bx+5,by+1],[bx+2,by+length],
+                        [bx-3,by+length],[bx-5,by+2]], '#54e3ff');
+                    front.fillStyle = '#efffff';
+                    front.fillRect(Math.round(bx - 1), Math.round(by), 3, Math.round(length * .67));
+                    if (p < .26) {
+                        polygon(front, [[sx-8,sy],[sx,sy-8],[sx+8,sy],[sx,sy+6]], '#adf5ff');
+                    }
+                }
+            }
+
+            let staticFrame = false;
+            return timestamp => {
+                if (reducedMotion.matches && staticFrame && !layoutDirty) return;
+                if (layoutDirty) fitScene();
+                staticFrame = reducedMotion.matches;
+                const elapsed = staticFrame ? 0 : timestamp / 1000;
+                const t = elapsed % duration;
+                scrollEdgeGaps(t);
+                background(elapsed % backgroundCycle);
+                front.clearRect(0, top, width, height);
+
+                const right = pulse(t, .62, 1.54, 2.52);
+                const roll = ease((t - 3.51) / 1.58);
+                const left = ease((t - 2.54) / .97) * (1 - roll);
+                const bob = 1 - ease((t - 6.30) / .55) * ease((9.55 - t) / .50);
+                const x = 155 + 37 * right - 38 * left + 3 * bob * Math.sin(t * Math.PI / 5);
+                const y = 66 - 5 * right + 5 * left - 12 * Math.sin(Math.PI * roll) + 2 * bob * Math.sin(t * Math.PI / 2.5);
+                const bank = .1 + .63 * right - .59 * left - roll * Math.PI * 2;
+                const passes = [
+                    approach(t, .25, 2.22, -148, 96, leftRock),
+                    approach(t, 2.15, 4.23, 49, 88, rightRock)
+                ].filter(Boolean);
+                for (const meteor of passes.filter(meteor => !meteor.foreground)) {
+                    rock(front, meteor.x, meteor.y, meteor.radius, meteor.angle, 0, meteor.alpha, meteor.sprite);
+                }
+                if (t > 6.1 && t < impact.time) {
+                    const p = (t - 6.1) / (impact.time - 6.1);
+                    rock(front, horizon.x + (impact.x - horizon.x) * p, horizon.y + (impact.y - horizon.y) * p,
+                        3 + p * p * 25, p * 1.18, 126, ease(p * 8), impactRock);
+                }
+                for (const burst of bursts) drawBurst(burst, t, false);
+                drawShip(x, y, bank, t);
+                shot(t, x, y);
+                for (const meteor of passes.filter(meteor => meteor.foreground)) {
+                    rock(front, meteor.x, meteor.y, meteor.radius, meteor.angle, 0, meteor.alpha, meteor.sprite);
+                }
+                for (const burst of bursts) drawBurst(burst, t, true);
+            };
+        })();
 
         function formatCampaignTime(frames) {
             const seconds = Math.floor(frames / 60);
@@ -6631,12 +7339,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
             attractStart.addEventListener(type, event => cancelCoinHold(event.pointerId));
         }
-        attractStart.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                if (!event.repeat) startCoinHold(event.key);
-            }
-        });
+        attractStart.addEventListener('click', playCoinInsertion);
         for (const id of ['menuTutorial', 'briefingTutorial']) {
             document.getElementById(id).addEventListener('click', () => {
                 gameMode = 'tutorial';
@@ -6992,7 +7695,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         setLanguage(savedLanguage);
         selectPlayerShip(savedShip);
         drawCoinStation();
-        drawPixelDemos();
+        drawAttractScene(0);
 
         pauseExitButton.addEventListener('click', () => leaveBattle());
 
@@ -7045,13 +7748,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         function keyHandler(e, value, fromTouch = false) {
             if (rotationBlocked || mobileEntranceRunning) return;
             const key = e.key.toLowerCase();
-            if (key === 'r' && attractStart.closest('.screen-page.active')) {
+            if (key === 'r' && attractPage.classList.contains('active')) {
                 if (value && !e.repeat) startCoinHold(key);
                 if (!value) cancelCoinHold(key);
                 e.preventDefault();
                 return;
             }
-            if (!value && (key === 'enter' || key === ' ')) cancelCoinHold(e.key);
             const direction = directionKeys[key];
             if (direction && !value) {
                 heldDirections.delete(key);
@@ -7303,6 +8005,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let nextDrawTime = null;
         let updateAccumulator = 0;
         function loop(timestamp) {
+            if (attractPage.classList.contains('active')) drawAttractScene(timestamp);
             const elapsed = previousFrameTime === null ? 0 : Math.min(timestamp - previousFrameTime, 100);
             previousFrameTime = timestamp;
             if (paused || rotationBlocked) {
