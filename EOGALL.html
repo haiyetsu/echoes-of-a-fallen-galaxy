@@ -438,6 +438,70 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             text-align: center;
         }
         .tutorial-hint { bottom: 2%; padding: 8px 7px; background: #10162dcf; }
+        .tutorial-skip {
+            position: absolute;
+            right: 2.5%;
+            bottom: 14%;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            gap: .55em;
+            padding: 3px;
+            border: 0;
+            background: #090e23b8;
+            color: #fff;
+            text-shadow: 2px 2px #090b18;
+            font: 700 clamp(12px, 2.65cqw, 20px) var(--arcade-font);
+            cursor: pointer;
+        }
+        .tutorial-skip[hidden], .coin-blackout[hidden] { display: none; }
+        .tutorial-skip:focus-visible { outline: 2px solid #ffe784; outline-offset: 3px; }
+        .tutorial-skip kbd {
+            padding: .04em .24em;
+            border: 1px solid #91abd6;
+            background: #15224b;
+            font: inherit;
+        }
+        .tutorial-skip-icon {
+            position: relative;
+            flex: none;
+            width: 1.9em;
+            height: 1.9em;
+            border: 2px solid #b4caff;
+            background: #243a81;
+            box-shadow: inset -2px -2px #15254b;
+        }
+        .tutorial-skip-icon::before, .tutorial-skip-icon::after {
+            position: absolute;
+            top: 24%;
+            width: 35%;
+            height: 52%;
+            content: "";
+            background: #fff;
+            clip-path: polygon(0 0, 30% 0, 30% 17%, 56% 17%, 56% 34%, 80% 34%, 80% 44%,
+                100% 44%, 100% 56%, 80% 56%, 80% 66%, 56% 66%, 56% 83%, 30% 83%, 30% 100%, 0 100%);
+        }
+        .tutorial-skip-icon::before { left: 16%; }
+        .tutorial-skip-icon::after { left: 50%; }
+        .coin-blackout { position: absolute; z-index: 18; inset: 0; background: #000; }
+        .attract-feature > :is(.pixel-subtitle, .pixel-title) {
+            transition: translate 1.85s cubic-bezier(.39, .05, .52, 1);
+        }
+        #attractPage.is-charging .attract-feature { overflow: hidden; }
+        #attractPage.is-charging .attract-feature > .pixel-subtitle { translate: 0 calc(-100% - 18px); }
+        #attractPage.is-charging .attract-feature > .pixel-title { translate: 0 calc(100% + 18px); }
+        #attractPage.is-jumping :is(.click-callout, .coin-guide) { animation: none; opacity: 0; }
+        #attractPage :is(.click-callout, .coin-guide) { transition: opacity .3s linear; }
+        @media (prefers-reduced-motion: reduce) {
+            #attractPage :is(.pixel-subtitle, .pixel-title, .click-callout, .coin-guide) { transition: none; }
+        }
+        .tutorial-hint .tutorial-hint-icon {
+            width: 1.2em;
+            height: 1.2em;
+            margin-right: .32em;
+            vertical-align: -.22em;
+            image-rendering: pixelated;
+        }
         .tutorial-hint kbd, .tutorial-item kbd {
             display: inline-block;
             min-width: 1.34em;
@@ -591,7 +655,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             z-index: -1;
             inset: 0;
             display: grid;
-            background: radial-gradient(ellipse at 55% 38%, #222d65 0, #141b42 56%, #0e122c 100%);
+            background: radial-gradient(ellipse at 55% 38%, #293675 0, #192250 56%, #111634 100%);
             pointer-events: none;
         }
         .attract-scene canvas {
@@ -681,7 +745,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         :lang(zh-Hant) .pixel-button, :lang(zh-Hant) .pause-menu-exit { letter-spacing: .055em; }
         :lang(zh-Hant) .pixel-title, :lang(zh-Hant) .campaign-result-title { letter-spacing: .065em; }
         .menu-list { width: min(380px, 90%); display: grid; gap: 16px; margin: auto; }
-        .menu-list .pixel-button { min-height: 54px; font-size: calc(clamp(19px, 2.9vw, 25px) * var(--game-font-scale, 1)); }
+        .menu-list .pixel-button {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: 54px;
+            font-size: calc(clamp(19px, 2.9vw, 25px) * var(--game-font-scale, 1));
+            transform: none;
+            transition: var(--menu-selection-transition, transform 310ms cubic-bezier(.23, .66, .24, 1));
+        }
+        .menu-list .pixel-button::before,
+        .menu-list .pixel-button::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0 auto 0 0;
+            display: var(--menu-galaxy-display, none);
+            width: 200%;
+            content: "";
+            background-size: 50% 100%;
+            background-repeat: repeat-x;
+            image-rendering: pixelated;
+            pointer-events: none;
+        }
+        .menu-list .pixel-button::before {
+            background-image: var(--menu-nebula);
+            animation: menu-stars-drift 19s linear infinite;
+        }
+        .menu-list .pixel-button::after {
+            background-image: var(--menu-stars);
+            animation: menu-stars-drift 11s linear infinite;
+        }
+        #mainMenuPage.active .menu-list[data-input="pointer"] .pixel-button:hover,
+        #mainMenuPage.active .menu-list:not([data-input="pointer"]:has(.pixel-button:hover)) .pixel-button:focus {
+            --menu-galaxy-display: block;
+            z-index: 1;
+            transform: var(--menu-selection-transform, scale(1.04, 1.09));
+            transition: var(--menu-selection-transition, transform 420ms cubic-bezier(.12, .72, .18, 1));
+        }
+        @keyframes menu-stars-drift { to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) {
+            .menu-list .pixel-button::before, .menu-list .pixel-button::after { animation: none; }
+            .menu-list { --menu-selection-transform: none; --menu-selection-transition: none; }
+        }
         .ship-layout {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -793,6 +898,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .option-row { display: flex; align-items: center; justify-content: space-between; gap: clamp(8px, 2vw, 20px); padding: clamp(10px, 2vh, 18px) 8px; color: #e3eaff; border-bottom: 2px solid #3c4a8d; font-size: calc(clamp(16px, 2.6vw, 22px) * var(--game-font-scale, 1)); font-weight: 800; }
         .option-row input { width: 24px; height: 24px; accent-color: #e44e90; flex: none; }
         .language-option { min-height: 36px; padding: 5px 9px; font-size: calc(clamp(14px, 2vw, 18px) * var(--game-font-scale, 1)); }
+        .arcade-cabinet[data-platform="mobile"] #optionsPage .option-row {
+            padding-block: clamp(4px, 1.6dvh, 9px);
+            font-size: clamp(13px, 5.25dvh, 22px);
+        }
+        .arcade-cabinet[data-platform="mobile"] #optionsPage .language-option {
+            min-height: 30px;
+            font-size: .82em;
+        }
         .campaign-result {
             position: absolute;
             z-index: 12;
@@ -842,9 +955,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             .briefing-copy { font-size: calc(14px * var(--game-font-scale, 1)); }
             #modeInstructions { display: none; }
         }
-        .platform-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; width: 100%; }
-        .platform-options .pixel-button { min-width: min(150px, 44%); }
-        .orientation-screen, #platformPage { justify-content: center; align-items: center; gap: 14px; }
+        .platform-options { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+        .platform-options .pixel-button { min-height: 30px; padding: 4px 9px; font-size: .71em; }
+        .orientation-screen { justify-content: center; align-items: center; gap: 14px; }
         .rotation-notice {
             position: absolute;
             inset: 0;
@@ -1114,14 +1227,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     </div>
                     <span class="coin-guide" aria-hidden="true"></span>
                 </section>
-                <section class="screen-page" id="platformPage">
-                    <button class="pixel-button secondary screen-back" data-back="attractPage" data-text="back">&lt; BACK</button>
-                    <h1 class="pixel-title" data-text="choosePlatform">SELECT PLATFORM</h1>
-                    <div class="platform-options">
-                        <button type="button" class="pixel-button" id="platformPC" data-text="platformPC">PC</button>
-                        <button type="button" class="pixel-button secondary" id="platformMobile" data-text="platformMobile">MOBILE</button>
-                    </div>
-                </section>
                 <section class="screen-page orientation-screen" id="rotatePage">
                     <button class="pixel-button secondary screen-back" id="cancelRotate" data-text="back">&lt; BACK</button>
                     <h1 class="pixel-title" data-text="rotateTitle">ROTATE YOUR PHONE</h1>
@@ -1207,6 +1312,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         <label class="option-row"><span data-text="scanlines">CRT SCANLINES</span> <input id="scanlineOption" type="checkbox" checked=""></label>
                         <label class="option-row"><span data-text="screenGlow">SCREEN GLOW</span> <input id="glowOption" type="checkbox" checked=""></label>
                         <div class="option-row"><span id="languageLabel" data-text="language">LANGUAGE</span><button class="pixel-button language-option" id="languageOption" type="button" aria-labelledby="languageLabel languageOption">繁體中文 / EN</button></div>
+                        <div class="option-row">
+                            <span id="platformLabel" data-text="choosePlatform">CONTROL PLATFORM</span>
+                            <div class="platform-options" role="group" aria-labelledby="platformLabel">
+                                <button class="pixel-button" type="button" data-platform-choice="auto" data-text="platformAuto" aria-pressed="true">AUTO</button>
+                                <button class="pixel-button secondary" type="button" data-platform-choice="pc" data-text="platformPC" aria-pressed="false">PC</button>
+                                <button class="pixel-button secondary" type="button" data-platform-choice="mobile" data-text="platformMobile" aria-pressed="false">MOBILE</button>
+                            </div>
+                        </div>
                         <p class="pixel-subtitle" data-text="optionsSaved">OPTIONS SAVE ON THIS DEVICE</p>
                     </div>
                 </section>
@@ -1215,6 +1328,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         <div class="battle-field">
                             <canvas id="gameCanvas" width="800" height="600"></canvas>
                             <div class="tutorial-hint" id="tutorialHint" aria-live="polite" hidden></div>
+                            <button class="tutorial-skip" id="skipTutorial" type="button" aria-keyshortcuts="P" hidden>
+                                <span data-text="skipTutorial">SKIP TUTORIAL</span>
+                                <kbd class="desktop-only" aria-hidden="true">P</kbd>
+                                <span class="tutorial-skip-icon" aria-hidden="true"></span>
+                            </button>
                             <div class="tutorial-item" id="tutorialItem" aria-live="polite" hidden>
                                 <canvas id="tutorialItemIcon" width="26" height="26" aria-hidden="true"></canvas>
                                 <span id="tutorialItemText"></span>
@@ -1281,6 +1399,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <p class="pixel-subtitle" data-text="tutorialMission"></p>
                     <button class="pixel-button" data-back="mainMenuPage" data-text="mainMenu">MAIN MENU</button>
                 </section>
+                <div class="coin-blackout" id="coinBlackout" aria-hidden="true" hidden></div>
             </div>
         </div>
         <div class="mobile-bank">
@@ -1333,6 +1452,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const shipLayout = document.getElementById('shipLayout');
         const testTools = document.getElementById('testTools');
         const tutorialHint = document.getElementById('tutorialHint');
+        const skipTutorial = document.getElementById('skipTutorial');
+        const mainMenuList = document.querySelector('#mainMenuPage .menu-list');
         const tutorialItem = document.getElementById('tutorialItem');
         const tutorialItemText = document.getElementById('tutorialItemText');
         const tutorialItemIcon = document.getElementById('tutorialItemIcon').getContext('2d');
@@ -1356,7 +1477,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const mobileButtons = [...mobileActions.querySelectorAll('[data-action]')];
         const testItemCards = [...battlePage.querySelectorAll('[data-test-item]')];
         let platform = 'pc';
-        let waitingForLandscape = false;
+        let platformPreference = 'auto';
+        const platformChoices = [...document.querySelectorAll('[data-platform-choice]')];
+        let waitingForLandscape = null;
         let mobileEntranceRunning = false;
         let rotationBlocked = false;
         let touchFireHeld = false;
@@ -1370,6 +1493,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const COIN_HOLD_MS = 1000;
         let coinHold = null;
         let coinFlight = null;
+        const coinBlackout = document.getElementById('coinBlackout');
+        const COIN_WARP_CHARGE_MS = 2000;
+        const COIN_WARP_STREAK_TRAVEL_MS = 185;
+        const COIN_WARP_TRAIL_MS = 740;
+        const COIN_WARP_RING_MS = 1250;
+        const COIN_WARP_RINGS = [
+            { delay: 0, distance: .09, startRadius: 15, endRadius: 79 },
+            { delay: 77, distance: .48, startRadius: 9, endRadius: 48 },
+            { delay: 145, distance: .84, startRadius: 4, endRadius: 20 }
+        ];
+        const COIN_WARP_EFFECT_MS = COIN_WARP_RING_MS + COIN_WARP_RINGS.at(-1).delay;
+        const COIN_BLACKOUT_MS = 2000;
+        const GAME_OPENED_KEY = 'starDodgeHasOpened';
+        let autoTutorialPending = true;
+        let coinDeparture = null;
         const pauseOverlay = document.getElementById('pauseOverlay');
         const defeatOverlay = document.getElementById('defeatOverlay');
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1405,7 +1543,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const startGameButton = document.getElementById('startGameButton');
         const languageOption = document.getElementById('languageOption');
         const uiStrings = {
-            choosePlatform: ['選擇平台', 'SELECT PLATFORM'],
+            choosePlatform: ['操作平台', 'CONTROL PLATFORM'], platformAuto: ['自動', 'AUTO'],
             platformPC: ['電腦端', 'PC'], platformMobile: ['手機端', 'MOBILE'],
             rotateTitle: ['請將手機轉成橫向', 'ROTATE YOUR PHONE'],
             rotateHint: ['請開啟自動旋轉，將手機橫放。', 'ENABLE AUTO-ROTATE AND TURN YOUR PHONE SIDEWAYS.'],
@@ -1470,16 +1608,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             testPurpleDrones: ['紫色浮游砲', 'PURPLE DRONES'],
             testDroneNormal: ['普通砲', 'NORMAL'], testDroneLaser: ['雷射砲', 'LASER'], testDronePurple: ['紫色砲', 'PURPLE'],
             tutorial: ['教學模式', 'TUTORIAL'],
-            tutorialEntry: ['進入太空', 'ENTERING SPACE'],
             tutorialComplete: ['教學完成', 'TRAINING COMPLETE'],
             tutorialMission: ['你已經成功上手這個遊戲，快去完成你的使命吧。', 'YOU HAVE LEARNED TO FLY. NOW GO COMPLETE YOUR MISSION.'],
-            tutorialMeteorSighting: ['非常危險的隕石區——', 'A DANGEROUS METEOR FIELD—'],
-            tutorialProtect: ['你必須保護自己的機體不被摧毀。', 'PROTECT YOUR SHIP FROM DESTRUCTION.'],
+            tutorialMeteorSighting: ['前方即將進入隕石區。', 'METEOR FIELD AHEAD.'],
+            skipTutorial: ['跳過入門教學', 'SKIP TUTORIAL'],
+            tutorialProtect: ['你必須確保機體不被摧毀。', 'PROTECT YOUR SHIP FROM DESTRUCTION.'],
             tutorialShoot: ['按住 [J] 來進行射擊，打穿這顆隕石。', 'HOLD [J] TO SHOOT THROUGH THE METEOR.'],
             tutorialReload: ['彈藥耗盡，你需要等待恢復。', 'YOUR WEAPON HAS OVERHEATED. WAIT FOR IT TO RECOVER.'],
-            tutorialWave: ['按下 [K] 釋放強力光波，可以掃清前方障礙物。', 'PRESS [K] TO FIRE A POWERFUL WAVE AND CLEAR THE PATH.'],
-            tutorialEmpInfo: ['強力的電磁脈衝，可以摧毀一切障礙物，甚至干擾敵方戰艦。', 'EMP DESTROYS OBSTACLES AND DISRUPTS ENEMY SHIPS.'],
-            tutorialEmpUse: ['按下 [O]，擺脫這場危機。', 'PRESS [O] TO CLEAR THE METEORS WITH EMP.'],
+            tutorialWave: ['等待彈藥恢復時，你還可以釋放強力光波。按下 [K] 釋放強力光波，可以掃清前方障礙物。', 'WHILE YOUR AMMO RECOVERS, YOU CAN STILL FIRE A POWERFUL WAVE. PRESS [K] TO FIRE IT AND CLEAR THE PATH.'],
+            tutorialEmpInfo: ['這是強力的電磁脈衝，可以摧毀一切障礙物，甚至干擾敵方戰艦。', 'THIS IS A POWERFUL EMP. IT DESTROYS OBSTACLES AND DISRUPTS ENEMY SHIPS.'],
+            tutorialEmpUse: ['按下 [O] 鍵釋放強力的電磁脈衝，擺脫這場危機。', 'PRESS [O] TO RELEASE A POWERFUL EMP AND CLEAR THE METEORS.'],
             tutorialMove: ['用 [W][A][S][D] 操控機體，靈活躲過這些隕石碎片。', 'USE [W][A][S][D] TO PILOT YOUR SHIP AND DODGE THE METEORS.'],
             tutorialShipSighting: ['不認識的戰艦……', 'AN UNFAMILIAR WARSHIP…'],
             tutorialDodgeShot: ['快躲開！ [A] / [D]', 'DODGE! [A] / [D]'],
@@ -1534,6 +1672,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 keycap.textContent = segment.slice(1, -1);
                 return keycap;
             }));
+            if (element === tutorialHint && key === 'tutorialEmpInfo') {
+                const icon = document.createElement('canvas');
+                icon.width = empIcon.width;
+                icon.height = empIcon.height;
+                icon.className = 'tutorial-hint-icon';
+                icon.setAttribute('aria-hidden', 'true');
+                icon.getContext('2d').drawImage(empIcon, 0, 0);
+                element.prepend(icon);
+            }
         }
 
         function setLanguage(value) {
@@ -1562,7 +1709,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const CAR_HEIGHT = 18;
         const PLAYER_SPRITE_SIZE = 48;
         const PLAYER_ENTRY_FRAMES = 42;
-        const TUTORIAL_ENTRY_FRAMES = PLAYER_ENTRY_FRAMES * 2;
         const SHIP_CONFIRM_MS = 1000;
         let playerEntryFrames = 0;
         let shipConfirmTimer = 0;
@@ -1660,8 +1806,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const MAX_LIVES = 5;
         let lives = MAX_LIVES;
         let shields = 0;
-        const BASE_SHIELD_LIMIT = 10;
-        const UPGRADED_SHIELD_LIMIT = 15;
+        const MAX_SHIELDS = 5;
         const MAX_SHIELD_LAYERS = 3;
         const SHIELD_RADIUS = Math.ceil(PLAYER_SPRITE_SIZE / Math.SQRT2) + 6;
         const SHIELD_LAYER_SPACING = 8;
@@ -1726,6 +1871,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const INITIAL_FIRE_RATE = 1;
         const PLAYER_SHOT_DAMAGE = 2;
         const BOSS_CLEAR_FIRE_RATE_BONUS = 0.1;
+        const BOSS_GROWTH_INTERVAL = 3;
         let playerFireRate = INITIAL_FIRE_RATE;
         const FOCUS_RECHARGE_FRAMES = 5 * 60;
         const BOSS_DRONE_UPGRADE_PICKUPS = 5;
@@ -1753,11 +1899,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const FLOAT_LASER_INTERVAL = 60;
         const FLOAT_LASER_WIDTH = 10;
         const FLOAT_LASER_BASE_DAMAGE = 3 * PLAYER_SHOT_DAMAGE;
-        const FLOAT_LASER_DAMAGE_PER_BOSS = 2;
+        const FLOAT_LASER_DAMAGE_PER_GROWTH = 2;
 
         function getFloatLaserDamage() {
             const defeats = gameMode === 'test' ? testBossesDefeated : bossCount;
-            return FLOAT_LASER_BASE_DAMAGE + defeats * FLOAT_LASER_DAMAGE_PER_BOSS;
+            return FLOAT_LASER_BASE_DAMAGE + Math.floor(defeats / BOSS_GROWTH_INTERVAL) * FLOAT_LASER_DAMAGE_PER_GROWTH;
         }
         const FLOAT_BULLET_BOSS_DAMAGE_MULTIPLIER = 0.5;
         const FLOAT_LASER_FLASH = 14;
@@ -1960,6 +2106,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const BOSS_SHOCKWAVE_WIDTH = 57;
         let bossShockwave = null;
         const IMPACT_BURST_COLORS = ["#ff973d", "#ffb847", "#ffdb78"];
+        const EXPLOSION_SMOKE_COLORS = ['#8b8b8b', '#b9b9b9', '#e7e7e7'];
         const BOSS_BURST_ORBS = [
             [0, 0, 3], [-10, 3, 3], [8, -3, 3], [2, 9, 2], [-5, -8, 2],
             [11, 6, 2], [13, -10, 2], [-16, -5, 2],
@@ -1979,7 +2126,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const LASER_COOLDOWN_FRAMES = 300;
         let laserWidth = CAR_WIDTH * 2;
         const LASER_BASE_WIDTH = CAR_WIDTH * 2;
-        let laserDamage = 10;
+        const LASER_BASE_DAMAGE = 10;
+        const LASER_DAMAGE_PER_GROWTH = 10;
+        let laserDamage = LASER_BASE_DAMAGE;
+
+        function updateBossClearGrowth(defeats) {
+            const growth = Math.floor(defeats / BOSS_GROWTH_INTERVAL);
+            laserDamage = LASER_BASE_DAMAGE + growth * LASER_DAMAGE_PER_GROWTH;
+            playerFireRate = INITIAL_FIRE_RATE + growth * BOSS_CLEAR_FIRE_RATE_BONUS;
+        }
         let isMaxWidth = false;
 
         // ----- EMP系统 -----
@@ -2107,7 +2262,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const BOSS_FIELD_EMP_FRAMES = 2 * 60;
         const BOSS_FIELD_BLOCK_FRAMES = 24;
         const LASER_LAUNCH_FRAMES = 6;
-        const BOSS_FIELD_BREAK_PENALTY_FRAMES = 2 * 60;
+        const BOSS_FIELD_BREAK_COOLDOWN_FRAMES = 5 * 60;
         const BOSS_FIELD_SHATTER_FRAMES = 48;
         const BOSS_FIELD_FADE_FRAMES = 36;
         const BOSS_FIELD_INTRO_FLASH_FRAMES = 60;
@@ -2123,7 +2278,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const BOSS_PORTAL_CHARGE_FRAMES = 60;
         const BOSS_PORTAL_OPEN_FRAMES = 36;
         let bossPortal = null;
+        let frozenMeteorPortal = null;
+        const BOSS_REFLECT_PORTAL_LEVEL = 20;
+        const REFLECT_PORTAL_INTERVAL = 20 * 60;
+        const REFLECT_PORTAL_CHARGE = 90;
+        const REFLECT_PORTAL_ABSORB = 120;
+        const REFLECT_PORTAL_CLOSE = 15;
+        const REFLECT_PORTAL_REOPEN = 60;
+        const REFLECT_PORTAL_FIRE_INTERVAL = 3;
+        const REFLECT_PORTAL_VOLLEY_GROUPS = 24;
+        const REFLECT_BEAM_DURATION = 14;
+        const REFLECT_EMP_DURATION = 30;
+        const REFLECT_EMP_RADIUS = 140;
+        let reflectPortal = null;
+        let reflectPortalNextFrame = Infinity;
+        let reflectedAttacks = [];
         const BOSS_GRAVITY_LEVEL = 14;
+        const BOSS_GRAVITY_UPGRADE_LEVEL = 17;
+        const GRAVITY_UPGRADED_RANGE_MULTIPLIER = 1.5;
+
+        function gravityRangeScale() {
+            return bossCount + 1 >= BOSS_GRAVITY_UPGRADE_LEVEL ? GRAVITY_UPGRADED_RANGE_MULTIPLIER : 1;
+        }
         const GRAVITY_CHARGE_FRAMES = 90;
         const GRAVITY_ATTACK_INTERVAL = 12 * 60;
         const GRAVITY_CORE_RADIUS = 26;
@@ -2178,11 +2354,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const BOSS_FREEZE_WARNING_FRAMES = 60;
         const BOSS_FREEZE_REVEAL_FRAMES = 18;
         const BOSS_ICE_DURATION = 120;
+        const FREEZE_CRACK_FRAMES = 24;
+        const FREEZE_SHARD_STAGGER_FRAMES = 34;
+        const FREEZE_SHARD_SHRINK_FRAMES = 24;
+        const FREEZE_SHARD_PIXEL = 5;
         let bossStunTimer = 0;
         let bossLaserActive = false;
         let bossLaserTimer = 0;
         let bossLaserHitCooldown = 0;
         let lingeringIce = null;
+        let freezeShatter = null;
         const BOSS_LASER_DURATION = 30;
         let bossBullets = [];
         let bossBulletTimer = 0;
@@ -2254,11 +2435,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if (activeFloatGun(slot)) count++;
             }
             return count;
-        }
-
-        function shieldLimit() {
-            const defeated = gameMode === 'test' ? testBossesDefeated : bossCount;
-            return defeated >= PURPLE_DRONE_BOSS_LEVEL ? UPGRADED_SHIELD_LIMIT : BASE_SHIELD_LIMIT;
         }
 
         const pickupFlashes = new Map();
@@ -2410,7 +2586,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         // ----- 激光发射 -----
         function fireLaser() {
-            if (gameOver || paused || playerEntryFrames > 0 || laserSkillCooldown > 0 || testRebuildFrames > 0 ||
+            if (gameOver || paused || frozenTimer > 0 || playerEntryFrames > 0 || laserSkillCooldown > 0 || testRebuildFrames > 0 ||
                 (!testSkipCooldowns && laserCount <= 0)) return;
             if (!testSkipCooldowns) laserCount--;
             laserSkillCooldown = testSkipCooldowns ? 0 : laserSkillCooldownDuration;
@@ -2444,6 +2620,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function applyFriendlyBeam(x, originY, width, damage) {
+            if (captureReflectAttack('beam', x, originY, width)) return null;
             const halfWidth = width / 2;
             const hitsBoss = boss && !bossIntroActive && bossY < originY && Math.abs(bossX - x) < halfWidth + BOSS_SIZE / 2;
             const targetY = hitsBoss && bossHasField() ? Math.min(originY, bossY + BOSS_SIZE / 2) : 0;
@@ -2481,6 +2658,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const wave = playerWaves[i];
                 wave.previousY = wave.y;
                 wave.y -= wave.speed;
+                if (captureReflectProjectile('wave', wave, wave.width)) {
+                    playerWaves.splice(i, 1);
+                    continue;
+                }
                 const blocked = boss && !bossIntroActive && bossHasField() &&
                     waveHits(wave, bossX, bossY, BOSS_SIZE / 2, BOSS_SIZE / 2);
                 if (blocked) {
@@ -2519,19 +2700,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function updateBossField() {
             if (!bossField) return;
-            if (frameCount <= bossField.empUntil && bossField.rebuildPenalty === 0 && frameCount <= bossField.activeUntil) bossField.activeUntil++;
+            if (frameCount <= bossField.empUntil && bossField.breakCooldown === 0 && frameCount <= bossField.activeUntil) bossField.activeUntil++;
             if (frameCount === bossField.activeUntil) bossField.fadesFrom = frameCount;
-            if (frameCount < bossField.activeUntil + BOSS_FIELD_COOLDOWN_FRAMES + bossField.rebuildPenalty) return;
+            if (frameCount < bossField.activeUntil + (bossField.breakCooldown || BOSS_FIELD_COOLDOWN_FRAMES)) return;
             bossField.activeUntil = frameCount + BOSS_FIELD_ACTIVE_FRAMES;
-            bossField.rebuildPenalty = 0;
+            bossField.breakCooldown = 0;
             bossField.flashUntil = frameCount;
         }
 
         function damageBoss(damage, x, y, fromWave = false, breaksField = false, isBullet = false, fieldDamage = 0, meteorImpact = false) {
             if (!boss || gameOver) return;
+            if (!meteorImpact && captureReflectAttack(isBullet ? 'shot' : fromWave ? 'wave' : 'beam',
+                    x, y, isBullet ? PLAYER_BULLET_WIDTH : fromWave ? laserWidth : FLOAT_LASER_WIDTH)) return;
             if (bossHasField() && breaksField) {
                 bossField.activeUntil = frameCount;
-                bossField.rebuildPenalty = BOSS_FIELD_BREAK_PENALTY_FRAMES;
+                bossField.breakCooldown = BOSS_FIELD_BREAK_COOLDOWN_FRAMES;
                 bossField.shattersAt = frameCount;
                 bossField.fadesFrom = -Infinity;
                 if (fieldDamage <= 0) return;
@@ -2606,6 +2789,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return true;
         }
 
+        function hitFriendlyBulletTarget(x, y, width, height) {
+            if (hitBossMissile(x, y, width, height)) return true;
+            const meteor = bullets.findLastIndex(body => circleHitsRect(body.x, body.y, body.radius, x, y, width, height));
+            if (meteor >= 0) {
+                hitMeteor(meteor);
+                return true;
+            }
+            const satellite = bossSatellites.findLastIndex(body =>
+                circleHitsRect(body.x, body.y, BOSS_SATELLITE_SIZE / 2, x, y, width, height));
+            if (satellite >= 0) {
+                damageBossSatellite(satellite, PLAYER_SHOT_DAMAGE);
+                return true;
+            }
+            const plane = enemyPlanes.findLastIndex(body =>
+                Math.abs(body.x - x) < ENEMY_PLANE_HALF_WIDTH + width / 2 &&
+                Math.abs(body.y - ENEMY_PLANE_HEIGHT / 2 - y) < (ENEMY_PLANE_HEIGHT + height) / 2);
+            if (plane < 0) return false;
+            const [destroyed] = enemyPlanes.splice(plane, 1);
+            addImpactBurst(destroyed.x, destroyed.y, BOSS_BURST_ORBS, .55);
+            return true;
+        }
+
         function hitMeteor(index) {
             const meteor = bullets[index];
             if (--meteor.hp <= 0) destroyMeteor(index);
@@ -2653,9 +2858,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         // ----- EMP释放 -----
         function fireEMP() {
-            if (gameOver || paused || playerEntryFrames > 0 || testRebuildFrames > 0 ||
+            if (gameOver || paused || frozenTimer > 0 || playerEntryFrames > 0 || testRebuildFrames > 0 ||
                 (!testSkipCooldowns && (empCount <= 0 || isEmpActive))) return;
             if (!testSkipCooldowns) empCount--;
+            if (captureReflectAttack('emp', carX, carY, REFLECT_EMP_RADIUS)) {
+                updateScoreDisplay();
+                return;
+            }
             isEmpActive = true;
             empWaveTimer = 0;
             empWaveRadius = 0;
@@ -2663,7 +2872,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             empWaveY = carY;
             spawnTimer = 0;
             enemyPlanes = [];
-            if (boss) {
+            if (boss && !reflectPortal) {
                 if (bossField) bossField.empUntil = frameCount + BOSS_FIELD_EMP_FRAMES;
                 if (!bossDiveInvulnerable()) bossStunTimer = 180;
                 if (bossDivePhase === 'charging') {
@@ -2681,7 +2890,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 bossIsCharging = false;
                 bossChargeTimer = 0;
                 bossAttackTimer = 0;
-                bossLaserActive = false;
+                interruptBossFreeze();
                 bossLaserTimer = 0;
                 bossLaserHitCooldown = 0;
                 bossBulletTimer = 0;
@@ -2702,13 +2911,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             bossSatellites = [];
             bossSatelliteBeams = [];
             bossIsCharging = false;
-            bossLaserActive = false;
+            interruptBossFreeze();
             bossDivePhase = 'idle';
             bossDiveTimer = 0;
             bossDiveNextFrame = 0;
             bossDiveAngle = 0;
             bossField = null;
             bossPortal = null;
+            reflectPortal = null;
+            frozenMeteorPortal = null;
+            reflectedAttacks = [];
             gravityChargeFrame = null;
             if (gravityBall?.capturedAt === undefined) gravityBall = null;
             boss = null;
@@ -2760,7 +2972,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 !finished && Math.hypot(bullet.x - x, bullet.y - y) > radius + (bullet.radius ?? bullet.height / 2));
             if (lingeringIce) {
                 const dx = Math.max(0, Math.abs(x - lingeringIce.x) - BOSS_SIZE / 2);
-                if (finished || Math.hypot(dx, Math.max(0, lingeringIce.top - y)) <= radius) lingeringIce = null;
+                if (finished || Math.hypot(dx, Math.max(0, lingeringIce.top - y)) <= radius) {
+                    shatterFreezeField(lingeringIce, Math.min(FREEZE_CRACK_FRAMES, lingeringIce.frames));
+                    lingeringIce = null;
+                }
             }
             if (finished) bossShockwave = null;
         }
@@ -2775,6 +2990,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 laserSkillCooldownDuration - LASER_SKILL_BOSS_REDUCTION);
             if (gameMode === 'test') {
                 testBossesDefeated++;
+                updateBossClearGrowth(testBossesDefeated);
                 bossSpawnTimer = 0;
                 updateScoreDisplay();
                 return;
@@ -2785,9 +3001,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 floatGunSlots.some(slot => slot.normal && !slot.permanentLaser);
             bossReward = dropsFloatGuns ? { x, y, frame: frameCount, purple, upgrade } : null;
             bossCount++;
-            laserDamage += 10;
+            updateBossClearGrowth(bossCount);
             if (bulletChannels < MAX_CHANNELS) bulletChannels++;
-            else playerFireRate += BOSS_CLEAR_FIRE_RATE_BONUS;
             lives = MAX_LIVES;
             lifeRegenTimer = 0;
             bossBulletInterval = Math.max(20, bossBulletInterval - 12);
@@ -2905,7 +3120,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function bossSatellitesCanAttack() {
-            return !bossIntroActive && bossStunTimer === 0 && bossDivePhase === 'idle' && gravityChargeFrame === null;
+            return !reflectPortal && !bossIntroActive && bossStunTimer === 0 && bossDivePhase === 'idle' && gravityChargeFrame === null;
         }
 
         function bossLaserGroups() {
@@ -3103,7 +3318,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const muzzle = gravityMuzzle();
             const angle = Math.atan2(carY - muzzle.y, carX - muzzle.x);
             gravityBall = { ...muzzle, dx: Math.cos(angle) * GRAVITY_BALL_SPEED,
-                dy: Math.sin(angle) * GRAVITY_BALL_SPEED, firedAt: frameCount };
+                dy: Math.sin(angle) * GRAVITY_BALL_SPEED, firedAt: frameCount, rangeScale: gravityRangeScale() };
             gravityChargeFrame = null;
             gravityNextFrame = frameCount + GRAVITY_ATTACK_INTERVAL;
             return true;
@@ -3114,16 +3329,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const ball = gravityBall;
             ball.x += ball.dx;
             ball.y += ball.dy;
+            const reach = GRAVITY_PULL_RADIUS * ball.rangeScale;
             if (frameCount - ball.firedAt > GRAVITY_BALL_LIFETIME ||
-                ball.x < -GRAVITY_PULL_RADIUS || ball.x > W + GRAVITY_PULL_RADIUS ||
-                ball.y < -GRAVITY_PULL_RADIUS || ball.y > H + GRAVITY_PULL_RADIUS) gravityBall = null;
+                ball.x < -reach || ball.x > W + reach || ball.y < -reach || ball.y > H + reach) gravityBall = null;
         }
 
         function updateGravityCapture() {
             if (!gravityBall || testRebuildFrames > 0) return;
             const ball = gravityBall;
             if (ball.capturedAt === undefined) {
-                if (Math.hypot(ball.x - carX, ball.y - carY) > GRAVITY_CAPTURE_RADIUS) return;
+                if (Math.hypot(ball.x - carX, ball.y - carY) > GRAVITY_CAPTURE_RADIUS * ball.rangeScale) return;
                 ball.x = Math.max(CAR_WIDTH / 2, Math.min(W - CAR_WIDTH / 2, ball.x));
                 ball.y = Math.max(CAR_HEIGHT / 2, Math.min(H - CAR_HEIGHT / 2, ball.y));
                 ball.capturedAt = frameCount;
@@ -3136,9 +3351,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (frameCount - ball.capturedAt < GRAVITY_TREMOR_FRAMES + GRAVITY_COLLAPSE_FRAMES) return;
 
             gravityBall = null;
-            gravityBlast = { x: ball.x, y: ball.y, frame: frameCount };
+            gravityBlast = { x: ball.x, y: ball.y, frame: frameCount, rangeScale: ball.rangeScale };
             addImpactBurst(ball.x, ball.y, BOSS_FINAL_BURST_ORBS, 2.1, 38, GRAVITY_COLORS);
-            const reaches = (x, y, radius) => Math.hypot(x - ball.x, y - ball.y) <= GRAVITY_SHOCKWAVE_RADIUS + radius;
+            const reaches = (x, y, radius) => Math.hypot(x - ball.x, y - ball.y) <= GRAVITY_SHOCKWAVE_RADIUS * ball.rangeScale + radius;
             for (let i = bullets.length - 1; i >= 0; i--) {
                 const meteor = bullets[i];
                 if (reaches(meteor.x, meteor.y, meteor.radius)) destroyMeteor(i, 'shockwave');
@@ -3156,7 +3371,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (!boss) return;
 
             const stunned = bossStunTimer > 0 && (tutorial || bossDiveNextFrame !== 0 || !bossAtLowHealth());
-            if (stunned) {
+            if (reflectPortal) {
+                updateReflectPortal();
+            } else if (stunned) {
                 bossStunTimer--;
             } else {
                 bossStunTimer = 0;
@@ -3168,6 +3385,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     updateBossGravityAttack();
                 } else if (bossIsCharging || bossLaserActive) {
                     updateBossPatrol();
+                } else if (bossDivePhase === 'idle' && frameCount >= reflectPortalNextFrame) {
+                    beginReflectPortal();
                 } else if (!updateBossDive() && !updateBossGravityAttack()) {
                     if (frameCount >= bossDoublePortalNextFrame) startBossPortal(true);
                     else if (frameCount >= bossPortalNextFrame) startBossPortal();
@@ -3226,7 +3445,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 }
             }
 
-            if (stunned) return;
+            if (stunned || reflectPortal) return;
 
             // 敌机更新
             for (let i = enemyPlanes.length - 1; i >= 0; i--) {
@@ -3241,18 +3460,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
         }
 
-        function startBossPortal(double = false) {
+        function bossMeteorOpenings(double = false) {
             const radius = 3 * BULLET_RADIUS;
             const side = carX < radius * 2 ? 1 : carX > W - radius * 2 ? -1 : Math.random() < 0.5 ? -1 : 1;
             const sides = double ? [-1, 1] : [side];
             const center = double ? Math.max(radius + 100, Math.min(W - radius - 100, carX)) : carX;
             const y = Math.max(radius, Math.min(H - radius, carY));
-            const openings = sides.map(direction => ({
+            return sides.map(direction => ({
                 x: Math.max(radius, Math.min(W - radius, center + direction * 180)), y, side: direction
             }));
-            bossPortal = { openings, startedAt: frameCount, launched: false };
+        }
+
+        function startBossPortal(double = false) {
+            bossPortal = { openings: bossMeteorOpenings(double), startedAt: frameCount, launched: false };
             if (double) bossDoublePortalNextFrame = frameCount + BOSS_PORTAL_INTERVAL;
             else bossPortalNextFrame = frameCount + BOSS_PORTAL_INTERVAL;
+        }
+
+        function launchPortalMeteors(openings) {
+            const meteors = openings.map(({ x, y, side }) => ({
+                x, y, radius: 3 * BULLET_RADIUS, hp: 6, portalSpawned: true, sprite: createMeteorSprite(),
+                angle: Math.random() * Math.PI * 2, rotationSpeed: METEOR_ROTATION_PER_FRAME * side,
+                vx: -side * 2, vy: 0
+            }));
+            bullets.push(...meteors);
+            if (meteors.length === 2) portalMeteorPair = meteors;
         }
 
         function updateBossPortal() {
@@ -3262,15 +3494,133 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 return;
             }
             if (age < BOSS_PORTAL_CHARGE_FRAMES || bossPortal.launched) return;
-
-            const meteors = bossPortal.openings.map(({ x, y, side }) => ({
-                x, y, radius: 3 * BULLET_RADIUS, hp: 6, portalSpawned: true, sprite: createMeteorSprite(),
-                angle: Math.random() * Math.PI * 2, rotationSpeed: METEOR_ROTATION_PER_FRAME * side,
-                vx: -side * 2, vy: 0
-            }));
-            bullets.push(...meteors);
-            if (meteors.length === 2) portalMeteorPair = meteors;
+            launchPortalMeteors(bossPortal.openings);
             bossPortal.launched = true;
+        }
+
+        function freezePlayer(duration) {
+            frozenTimer = duration;
+            floatStrikeCharge = 0;
+            floatVolleyFrames = 0;
+            floatLaserBeams = [];
+            purpleBossChargeFrom = null;
+            for (const slot of floatGunSlots) slot.purpleChargeFrom = null;
+
+            if (!tutorial && boss && bossCount + 1 > PURPLE_DRONE_BOSS_LEVEL) {
+                const openings = bossMeteorOpenings();
+                frozenMeteorPortal = { openings, startedAt: frameCount - BOSS_PORTAL_CHARGE_FRAMES };
+                launchPortalMeteors(openings);
+            }
+        }
+
+        function beginReflectPortal() {
+            reflectPortal = {
+                x: bossX, y: bossY + BOSS_SIZE * .56, phase: 'charging', startedAt: frameCount,
+                stored: [], intake: [], side: 0, aim: 0, nextShotAt: 0, released: 0
+            };
+            bossSatelliteBeams = [];
+        }
+
+        function reflectPortalAbsorbing() {
+            return reflectPortal?.phase === 'absorbing';
+        }
+
+        function captureReflectAttack(kind, x, y, width) {
+            if (!reflectPortalAbsorbing()) return false;
+            reflectPortal.stored.push({ kind, width });
+            reflectPortal.intake.push({ x, y, frame: frameCount });
+            if (reflectPortal.intake.length > 18) reflectPortal.intake.shift();
+            return true;
+        }
+
+        function captureReflectProjectile(kind, projectile, width) {
+            return reflectPortalAbsorbing() && projectile.y <= reflectPortal.y + width / 2 &&
+                captureReflectAttack(kind, projectile.x, projectile.y, width);
+        }
+
+        function updateReflectPortal() {
+            const portal = reflectPortal;
+            const age = frameCount - portal.startedAt;
+            if (portal.phase === 'charging' && age >= REFLECT_PORTAL_CHARGE) {
+                portal.phase = 'absorbing';
+            } else if (portal.phase === 'absorbing' && age >= REFLECT_PORTAL_ABSORB) {
+                portal.phase = 'closing';
+            } else if (portal.phase === 'closing' && age >= REFLECT_PORTAL_CLOSE) {
+                portal.side = carX < W / 2 ? 1 : -1;
+                portal.x = portal.side > 0 ? W - 16 : 16;
+                portal.y = Math.max(40, Math.min(H - 40, carY));
+                portal.aim = Math.atan2(carY - portal.y, carX - portal.x);
+                portal.phase = 'opening';
+            } else if (portal.phase === 'opening' && age >= REFLECT_PORTAL_REOPEN) {
+                portal.nextShotAt = frameCount;
+                portal.phase = 'releasing';
+            } else if (portal.phase === 'releasing' && frameCount >= portal.nextShotAt) {
+                if (portal.released < portal.stored.length) {
+                    const group = Math.ceil(portal.stored.length / REFLECT_PORTAL_VOLLEY_GROUPS);
+                    const end = Math.min(portal.released + group, portal.stored.length);
+                    for (let i = portal.released; i < end; i++) {
+                        const attack = portal.stored[i];
+                        const angle = portal.aim + (i - (portal.released + end - 1) / 2) * .075;
+                        reflectedAttacks.push({
+                            ...attack, x: portal.x - portal.side * 12, y: portal.y,
+                            dx: Math.cos(angle), dy: Math.sin(angle), age: 0, hit: false
+                        });
+                    }
+                    portal.released = end;
+                    portal.nextShotAt = frameCount + REFLECT_PORTAL_FIRE_INTERVAL;
+                } else {
+                    portal.phase = 'fading';
+                }
+            } else if (portal.phase === 'fading' && age >= REFLECT_PORTAL_CLOSE) {
+                reflectPortal = null;
+                reflectPortalNextFrame = frameCount + REFLECT_PORTAL_INTERVAL;
+                return;
+            } else {
+                return;
+            }
+            portal.startedAt = frameCount;
+        }
+
+        function reflectedBeamHits(attack, halfLength, halfWidth) {
+            const dx = carX - attack.x;
+            const dy = carY - attack.y;
+            const along = dx * attack.dx + dy * attack.dy;
+            const across = dy * attack.dx - dx * attack.dy;
+            const shipReach = Math.hypot(CAR_WIDTH, CAR_HEIGHT) / 2;
+            return Math.abs(along) <= halfLength + shipReach && Math.abs(across) <= halfWidth + shipReach;
+        }
+
+        function updateReflectedAttacks() {
+            for (let i = reflectedAttacks.length - 1; i >= 0; i--) {
+                const attack = reflectedAttacks[i];
+                const age = ++attack.age;
+                if (attack.kind === 'beam') {
+                    if (age === 1 && reflectedBeamHits({
+                        ...attack, x: attack.x + attack.dx * W / 2, y: attack.y + attack.dy * W / 2
+                    }, W / 2, attack.width / 2)) playerHit();
+                    if (age >= REFLECT_BEAM_DURATION) reflectedAttacks.splice(i, 1);
+                    continue;
+                }
+                if (attack.kind === 'emp') {
+                    const radius = REFLECT_EMP_RADIUS * age / REFLECT_EMP_DURATION;
+                    if (!attack.hit && circleHitsPlayer(attack.x, attack.y, radius)) {
+                        attack.hit = true;
+                        playerHit();
+                    }
+                    if (age >= REFLECT_EMP_DURATION) reflectedAttacks.splice(i, 1);
+                    continue;
+                }
+                const wave = attack.kind === 'wave';
+                const speed = wave ? 7 : 12;
+                attack.x += attack.dx * speed;
+                attack.y += attack.dy * speed;
+                const hit = wave ? reflectedBeamHits(attack, 9, attack.width / 2) :
+                    circleHitsPlayer(attack.x, attack.y, attack.width / 2);
+                if (hit) playerHit();
+                const margin = wave ? attack.width / 2 + 20 : 35;
+                if (hit || age > 180 || attack.x < -margin || attack.x > W + margin ||
+                    attack.y < -margin || attack.y > H + margin) reflectedAttacks.splice(i, 1);
+            }
         }
 
         function updatePortalMeteorCollision() {
@@ -3340,7 +3690,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 }
             } else {
                 bossIsCharging = false;
-                bossLaserActive = false;
+                interruptBossFreeze();
             }
 
             if (!bossLaserActive && !freezeWarningActive()) moveBossPatrol();
@@ -3353,7 +3703,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if (bossLaserHitCooldown <= 0 && frozenTimer <= 0 && carY - CAR_HEIGHT / 2 <= iceFront &&
                     bossBeamHitsPlayer(bossX, top, BOSS_SIZE)) {
                     if (bossSatellites.length > 0) playerHit();
-                    frozenTimer = FROZEN_DURATION;
+                    freezePlayer(FROZEN_DURATION);
                     bossLaserHitCooldown = FROZEN_DURATION;
                 }
                 if (bossLaserTimer <= 0) {
@@ -3568,7 +3918,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function canFocusBoss() {
             return boss && !bossIntroActive && !bossDiveInvulnerable() &&
-                !paused && !gameOver && testRebuildFrames === 0;
+                !paused && !gameOver && frozenTimer === 0 && testRebuildFrames === 0;
         }
 
         function fireFocus(includeLasers = false) {
@@ -3588,6 +3938,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const aim = getLaserStrikeAim(slot);
                 fireAimedDroneBeam(slot, aim, aim.targetX, bossY, FLOAT_STRIKE_WIDTH);
             }
+            if (reflectPortalAbsorbing()) return;
             const damage = FLOAT_STRIKE_BASE_DAMAGE + (groups - 1) * FLOAT_STRIKE_EXTRA_PAIR_DAMAGE
                 + (hasPurple ? FLOAT_STRIKE_PURPLE_BONUS : 0);
             damageBoss(bossMaxHp * damage, bossX, bossY, false, true, false,
@@ -3595,6 +3946,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function fireAimedDroneBeam(slot, origin, targetX, targetY, width, blocked = false) {
+            if (captureReflectAttack('beam', origin.x, origin.y, width)) return;
             if (slot.purple && !blocked) {
                 // Extend the ray past the target to the far edge of the playfield.
                 const aimX = targetX - origin.x;
@@ -3644,6 +3996,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     const target = blocked ? getFloatGunAim(slot, bossX, bossY + BOSS_SIZE * 0.36) : origin;
                     fireAimedDroneBeam(slot, target, bossX, blocked ? bossY + BOSS_SIZE * 0.36 : bossY, FLOAT_LASER_WIDTH, blocked);
                 }
+                if (reflectPortalAbsorbing()) return;
                 const damage = getFloatLaserDamage() + bossMaxHp * PURPLE_DRONE_BOSS_DAMAGE_RATIO;
                 damageBoss(damage, bossX, bossY);
                 return;
@@ -3731,6 +4084,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function updateFloatGuns(dx, dy) {
+            if (frozenTimer > 0) return;
             if (floatLaserTime > 0 && --floatLaserTime === 0) {
                 for (const slot of floatGunSlots) {
                     if (!slot.permanentLaser) slot.laser = false;
@@ -3775,7 +4129,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     if (!activeLaserGun(slot) || slot.purple || gameOver) continue;
                     const y = slot.y - slot.size / 2;
                     const targetY = applyFriendlyBeam(slot.x, y, FLOAT_LASER_WIDTH, getFloatLaserDamage());
-                    floatLaserBeams.push({ x: slot.x, y, targetY, frames: FLOAT_LASER_FLASH });
+                    if (targetY !== null) floatLaserBeams.push({ x: slot.x, y, targetY, frames: FLOAT_LASER_FLASH });
                 }
             }
 
@@ -3797,7 +4151,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function firePlayerShot() {
-            if (paused || gameOver || playerEntryFrames > 0 || testRebuildFrames > 0 || playerFireLockout > 0 || playerBulletCooldown > 1e-6) return;
+            if (paused || gameOver || frozenTimer > 0 || playerEntryFrames > 0 || testRebuildFrames > 0 || playerFireLockout > 0 || playerBulletCooldown > 1e-6) return;
             const interval = PLAYER_BASE_BULLET_INTERVAL / getPlayerFireRate();
             do {
                 playerBulletCooldown += interval;
@@ -3805,8 +4159,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     const offset = (channel - (bulletChannels - 1) / 2) * 14;
                     playerBullets.push({
                         x: carX + offset,
-                        y: carY - (PLAYER_SPRITE_SIZE + PLAYER_BULLET_HEIGHT) / 2,
-                        meteorsHit: new WeakSet()
+                        y: carY - (PLAYER_SPRITE_SIZE + PLAYER_BULLET_HEIGHT) / 2
                     });
                 }
             } while (playerBulletCooldown <= 1e-6);
@@ -3815,7 +4168,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         function updatePlayerFire() {
             if (playerFireLockout > 0 && --playerFireLockout > 0) return;
             if (playerBulletCooldown > 1e-6) playerBulletCooldown--;
-            if ((!keys.j && !touchFireHeld) || testRebuildFrames > 0) {
+            if ((!keys.j && !touchFireHeld) || frozenTimer > 0 || testRebuildFrames > 0) {
                 playerBulletCooldown = Math.max(0, playerBulletCooldown);
                 if (playerFireFrames > 0 && ++playerCeasefireFrames > PLAYER_FIRE_RESET_DELAY) {
                     playerFireFrames = 0;
@@ -3846,13 +4199,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const level = bossCount + 1;
             gravityChargeFrame = null;
             gravityBall = null;
-            gravityNextFrame = level === BOSS_GRAVITY_LEVEL
+            gravityNextFrame = level >= BOSS_GRAVITY_LEVEL
                 ? frameCount + (instant ? 0 : BOSS_ENTRY_DURATION) + GRAVITY_ATTACK_INTERVAL : Infinity;
+            reflectPortal = null;
+            frozenMeteorPortal = null;
+            reflectedAttacks = [];
+            reflectPortalNextFrame = level >= BOSS_REFLECT_PORTAL_LEVEL
+                ? frameCount + (instant ? 0 : BOSS_ENTRY_DURATION) + REFLECT_PORTAL_INTERVAL : Infinity;
             const fieldStartsAt = frameCount + (instant ? 0 : 18);
             bossField = level >= BOSS_FIELD_LEVEL ? {
                 activeUntil: fieldStartsAt + BOSS_FIELD_ACTIVE_FRAMES,
                 introUntil: fieldStartsAt + BOSS_FIELD_INTRO_FLASH_FRAMES,
-                flashUntil: 0, empUntil: 0, impacts: [], rebuildPenalty: 0, fadesFrom: -Infinity, shattersAt: -Infinity, bulletFlash: false
+                flashUntil: 0, empUntil: 0, impacts: [], breakCooldown: 0, fadesFrom: -Infinity, shattersAt: -Infinity, bulletFlash: false
             } : null;
             bossPortal = null;
             bossPortalNextFrame = level >= BOSS_PORTAL_LEVEL
@@ -3918,7 +4276,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (playerEntryFrames > 0 && hasStarted && !paused) {
                 if (!pageTransition) {
                     if (levelSplashTimer > 0) levelSplashTimer--;
-                    else if (--playerEntryFrames === 0 && tutorial) tutorialHint.hidden = true;
+                    else playerEntryFrames--;
                 }
                 return;
             }
@@ -3947,6 +4305,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (!gameOver && bossWarningTimer >= BOSS_WARNING_DURATION) beginBossEncounter();
         }
 
+        const TUTORIAL_FLIGHT_FRAMES = 2 * 60;
         const TUTORIAL_PAUSE_FRAMES = 3 * 60;
         const TUTORIAL_PLAYER_SLIDE_FRAMES = 54;
         const TUTORIAL_BOSS_PRACTICE_FRAMES = 10 * 60;
@@ -4073,7 +4432,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 moveBossPatrol(0.5);
             }
             if (tutorial.phase === 'iceCue') return;
-            if (tutorial.phase === 'iceFail' && bossLaserTimer > 0 && --bossLaserTimer === 0) bossLaserActive = false;
+            if (tutorial.phase === 'iceFail' && bossLaserTimer > 0 && --bossLaserTimer === 0) interruptBossFreeze();
             if (tutorial.phase === 'iceDodge') {
                 const totalCharge = BOSS_FREEZE_CHARGE_FRAMES + BOSS_FREEZE_WARNING_FRAMES;
                 if (bossIsCharging && ++bossChargeTimer >= totalCharge) {
@@ -4084,7 +4443,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     bossLaserTimer--;
                     const top = bossY + BOSS_SIZE / 2;
                     if (bossBeamHitsPlayer(bossX, top, BOSS_SIZE) && carY <= top + (H - top) * freezeRevealProgress()) {
-                        frozenTimer = 180;
+                        freezePlayer(180);
                         clearTutorialKeys();
                         playerBullets = [];
                         bossBullets = [];
@@ -4093,7 +4452,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                             radius: BOSS_MISSILE_RADIUS, missileHp: 3, missileExpiresAt: frameCount + 120, tutorialLethal: true });
                         setTutorialPhase('iceFail', 'tutorialFreezeRetry');
                     } else if (bossLaserTimer === 0) {
-                        bossLaserActive = false;
+                        interruptBossFreeze();
                         bossBullets = [];
                         clearTutorialKeys();
                         setTutorialPhase('iceCleared');
@@ -4140,15 +4499,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             tutorial.age++;
             tutorial.time++;
             const {phase, age} = tutorial;
-            if (phase === 'arrival') {
-                if (age === 120) {
-                    setUiText(tutorialHint, 'tutorialMeteorSighting');
-                    tutorialHint.hidden = false;
-                }
-                if (age >= 120 && age % 30 === 0) spawnTutorialDebris(true);
-                if (age === 300) {
+            if (phase === 'arrival' && age >= TUTORIAL_FLIGHT_FRAMES) {
+                setTutorialPhase('meteorWarning', 'tutorialMeteorSighting');
+            } else if (phase === 'meteorWarning') {
+                if (age % 30 === 1) spawnTutorialDebris(true);
+                if (age >= TUTORIAL_FLIGHT_FRAMES) {
                     tutorial.meteor = makeTutorialMeteor(carX, 75, 3, 1.65);
-                    setTutorialPhase('approach', 'tutorialMeteorSighting');
+                    setTutorialPhase('approach', 'tutorialProtect');
+                    skipTutorial.hidden = false;
                 }
             } else if (phase === 'approach' && tutorialMeteorClose(6)) {
                 tutorial.meteor.vy = 0;
@@ -4216,7 +4574,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if (tutorial.retryIce && testRebuildFrames === 0) {
                     tutorial.retryIce = false;
                     bossBullets = [];
-                    bossLaserActive = false;
+                    interruptBossFreeze();
                     const belowBoss = Math.min(H - CAR_HEIGHT / 2, bossY + BOSS_SIZE / 2 + BACKGROUND_GRID_SIZE * 2);
                     startTutorialPlayerSlide('iceRetrySlide', bossX, Math.max(carY, belowBoss));
                 }
@@ -4301,11 +4659,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function updateBattle() {
             frameCount++;
+            if (freezeShatter && frameCount - freezeShatter.frame >=
+                FREEZE_SHARD_STAGGER_FRAMES + FREEZE_SHARD_SHRINK_FRAMES) {
+                freezeShatter = null;
+            }
             updateImpactEffects();
             updateBossShockwave();
             if (gameOver || bossDestruction?.finishesCampaign) return;
             if (levelSplashTimer > 0) levelSplashTimer--;
             if (frozenTimer > 0) frozenTimer--;
+            if (frozenMeteorPortal && frameCount - frozenMeteorPortal.startedAt >= BOSS_PORTAL_CHARGE_FRAMES + BOSS_PORTAL_OPEN_FRAMES) {
+                frozenMeteorPortal = null;
+            }
 
             if (testRebuildFrames > 0 && --testRebuildFrames === 0) {
                 lives = MAX_LIVES;
@@ -4333,7 +4698,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const pullX = gravityBall ? gravityBall.x - carX : 0;
             const pullY = gravityBall ? gravityBall.y - carY : 0;
             const gravityDistance = gravityBall ? Math.hypot(pullX, pullY) : Infinity;
-            const inGravity = !gravityLocked && gravityDistance <= GRAVITY_PULL_RADIUS;
+            const inGravity = gravityBall && !gravityLocked && gravityDistance <= GRAVITY_PULL_RADIUS * gravityBall.rangeScale;
             const normalSpeed = getPlayerMovementSpeed();
             let dx = 0, dy = 0;
             if (tutorial?.phase === 'bossCenter' || tutorial?.phase === 'iceRetrySlide') {
@@ -4380,9 +4745,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             carX = Math.min(W - CAR_WIDTH/2, Math.max(CAR_WIDTH/2, carX + dx));
             carY = Math.min(H - CAR_HEIGHT/2, Math.max(CAR_HEIGHT/2, carY + dy));
             updateGravityCapture();
+            updateReflectedAttacks();
             if (playerDefeat) return;
             playerPositionHistory[frameCount % playerPositionHistory.length] = { x: carX, y: carY };
-            if (lingeringIce && --lingeringIce.frames === 0) lingeringIce = null;
+            if (lingeringIce && --lingeringIce.frames <= FREEZE_CRACK_FRAMES) {
+                lingeringIce.fracture ??= createFreezeFracture(lingeringIce);
+                if (lingeringIce.frames === 0) {
+                    shatterFreezeField(lingeringIce);
+                    lingeringIce = null;
+                }
+            }
 
             updateFloatGuns(carX - previousX, carY - previousY);
 
@@ -4405,30 +4777,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     continue;
                 }
                 const width = fb.fromPlayer ? PLAYER_BULLET_WIDTH : FLOAT_BULLET_WIDTH;
+                if (captureReflectProjectile('shot', fb, width)) {
+                    floatBullets.splice(i, 1);
+                    continue;
+                }
                 const height = fb.fromPlayer ? PLAYER_BULLET_HEIGHT : FLOAT_BULLET_HEIGHT;
-                if (hitBossMissile(fb.x, fb.y, width, height)) {
+                const verticalTravel = fb.locked ? 0 : speed;
+                if (hitFriendlyBulletTarget(fb.x, fb.y + verticalTravel / 2, width, height + verticalTravel)) {
                     floatBullets.splice(i, 1);
                     continue;
                 }
-                const meteorIndex = bullets.findLastIndex(b => circleHitsRect(
-                    b.x, b.y, b.radius, fb.x, fb.y, width, height));
-                if (meteorIndex >= 0) {
-                    hitMeteor(meteorIndex);
-                    floatBullets.splice(i, 1);
-                    continue;
-                }
-                let hitSatellite = false;
-                for (let j = bossSatellites.length - 1; j >= 0; j--) {
-                    const satellite = bossSatellites[j];
-                    if (circleHitsRect(satellite.x, satellite.y, BOSS_SATELLITE_SIZE / 2,
-                        fb.x, fb.y, width, height)) {
-                        damageBossSatellite(j, PLAYER_SHOT_DAMAGE);
-                        floatBullets.splice(i, 1);
-                        hitSatellite = true;
-                        break;
-                    }
-                }
-                if (hitSatellite) continue;
                 if (boss && !bossIntroActive) {
                     const dxb = Math.abs(fb.x - bossX);
                     const dyb = Math.abs(fb.y - bossY);
@@ -4445,45 +4803,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             updatePlayerFire();
 
             // 玩家弹幕移动
+            const bulletTravel = PLAYER_BULLET_SPEED * getSpeedMultiplier();
             for (let i = playerBullets.length - 1; i >= 0; i--) {
                 const pb = playerBullets[i];
-                pb.y -= PLAYER_BULLET_SPEED * getSpeedMultiplier();
+                pb.y -= bulletTravel;
+                if (captureReflectProjectile('shot', pb, PLAYER_BULLET_WIDTH)) {
+                    playerBullets.splice(i, 1);
+                    continue;
+                }
                 if (pb.y < -20) {
                     playerBullets.splice(i, 1);
                     continue;
                 }
-                if (hitBossMissile(pb.x, pb.y, PLAYER_BULLET_WIDTH, PLAYER_BULLET_HEIGHT)) {
+                if (hitFriendlyBulletTarget(pb.x, pb.y + bulletTravel / 2, PLAYER_BULLET_WIDTH,
+                    PLAYER_BULLET_HEIGHT + bulletTravel)) {
                     playerBullets.splice(i, 1);
                     continue;
                 }
-                let hitCount = 0;
-                for (let j = bullets.length - 1; j >= 0; j--) {
-                    const b = bullets[j];
-                    if (!pb.meteorsHit.has(b) && circleHitsRect(b.x, b.y, b.radius, pb.x, pb.y, PLAYER_BULLET_WIDTH, PLAYER_BULLET_HEIGHT)) {
-                        pb.meteorsHit.add(b);
-                        hitMeteor(j);
-                        hitCount++;
-                        if (hitCount >= 2) break;
-                    }
-                }
-                if (hitCount >= 2) {
-                    playerBullets.splice(i, 1);
-                    continue;
-                }
-                let hitSatellite = false;
-                for (let j = bossSatellites.length - 1; j >= 0; j--) {
-                    const satellite = bossSatellites[j];
-                    if (circleHitsRect(
-                        satellite.x, satellite.y, BOSS_SATELLITE_SIZE / 2,
-                        pb.x, pb.y, PLAYER_BULLET_WIDTH, PLAYER_BULLET_HEIGHT
-                    )) {
-                        damageBossSatellite(j, PLAYER_SHOT_DAMAGE);
-                        playerBullets.splice(i, 1);
-                        hitSatellite = true;
-                        break;
-                    }
-                }
-                if (hitSatellite) continue;
                 if (boss && !bossIntroActive) {
                     const dx = Math.abs(pb.x - bossX);
                     const dy = Math.abs(pb.y - bossY);
@@ -4507,7 +4843,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 }
             }
 
-            if (boss) updateBossField();
+            if (boss && !reflectPortal) updateBossField();
+            if (isEmpActive && reflectPortalAbsorbing() &&
+                Math.hypot(empWaveX - reflectPortal.x, empWaveY - reflectPortal.y) <= empWaveRadius + BOSS_SIZE / 2) {
+                captureReflectAttack('emp', empWaveX, empWaveY, REFLECT_EMP_RADIUS);
+                isEmpActive = false;
+                empWaveTimer = 0;
+            }
             if (isEmpActive) {
                 empWaveTimer++;
                 const farthestX = Math.max(empWaveX, W - empWaveX);
@@ -4573,7 +4915,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (playerDefeat) return;
 
             if (bossReward && frameCount - bossReward.frame >= BOSS_REWARD_POP_FRAMES + BOSS_REWARD_DISPLAY_FRAMES + BOSS_REWARD_FLIGHT_FRAMES) {
-                shields = Math.min(shieldLimit(), shields + 1);
+                shields = Math.min(MAX_SHIELDS, shields + 1);
                 flashPickupBadge(shieldSpan);
                 flashPickupBadge(floatCountSpan);
                 if (bossReward.purple) {
@@ -4650,7 +4992,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const b = bonuses[i];
                 if (collectNearbyBonus(b)) {
                     if (b.type === 'shield' || b.type === 'advancedShield') {
-                        shields = Math.min(shieldLimit(), shields + (b.type === 'advancedShield' ? 3 : 1));
+                        shields = Math.min(MAX_SHIELDS, shields + (b.type === 'advancedShield' ? 3 : 1));
                         flashPickupBadge(shieldSpan);
                     } else if (b.type === 'laserDrone') {
                         equipLaserFloatGuns();
@@ -5093,6 +5435,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
         }
 
+        function explosionCooling(progress) {
+            const blend = Math.max(0, Math.min(1, (progress - .16) / .49));
+            return blend * blend * (3 - 2 * blend);
+        }
+
+        function mixExplosionColor(hot, cool, blend) {
+            if (blend <= 0) return hot;
+            if (blend >= 1) return cool;
+            const start = parseInt(hot.slice(1), 16);
+            const end = parseInt(cool.slice(1), 16);
+            const channels = [16, 8, 0].map(shift => {
+                const from = start >> shift & 255;
+                const to = end >> shift & 255;
+                return Math.round(from + (to - from) * blend);
+            });
+            return `rgb(${channels.join(',')})`;
+        }
+
         function drawImpactBursts(visualFrame, underBoss = false) {
             if (impactBursts.length === 0) return;
             ctx.save();
@@ -5100,28 +5460,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if ((burst.colors === BOSS_DIVE_BLAST_COLORS) !== underBoss) continue;
                 const age = Math.max(0, visualFrame - burst.frame);
                 if (age >= burst.duration) continue;
+                const progress = age / burst.duration;
+                const cooling = explosionCooling(progress);
+                const colors = burst.colors.map((color, i) => mixExplosionColor(color, EXPLOSION_SMOKE_COLORS[i], cooling));
                 if (burst.orbs === null) {
-                    const progress = age / burst.duration;
                     const radius = BOSS_DIVE_SHELL_BLAST_RADIUS * (0.48 + progress * 0.92);
                     const wave = radius * (0.12 + progress * 0.88);
                     const x = Math.round(burst.x);
                     const y = Math.round(burst.y);
-                    ctx.fillStyle = burst.colors[0];
+                    ctx.fillStyle = colors[0];
                     ctx.globalAlpha = 0.62 * (1 - progress);
                     drawPixelRing(x, y, radius);
-                    ctx.fillStyle = burst.colors[2];
+                    ctx.fillStyle = colors[2];
                     ctx.globalAlpha = 0.9 * (1 - progress);
                     drawPixelRing(x, y, wave, Math.max(0, wave - 5));
                     continue;
                 }
-                const scale = burst.magnification * (0.42 + 0.9 * age / burst.duration);
+                const scale = burst.magnification * (0.42 + 0.9 * progress);
                 const spans = bossHitSpans[age < 4 ? 0 : 1];
                 ctx.globalAlpha = age < 8 ? 1 : (burst.duration - age) / (burst.duration - 8);
                 for (const [offsetX, offsetY, size] of burst.orbs) {
                     const x = Math.round(burst.x + offsetX * scale * burst.mirror);
                     const y = Math.round(burst.y + offsetY * scale);
                     const pixel = Math.max(1, Math.round(size * burst.magnification));
-                    ctx.fillStyle = burst.colors[size - 1];
+                    ctx.fillStyle = colors[size - 1];
                     const step = pixel * burst.mirror;
                     for (const [dx, dy, width] of spans) {
                         ctx.fillRect(x + dx * step, y + dy * pixel, width * step, pixel);
@@ -5296,7 +5658,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const scale = charging ? 0.2 + 0.8 * grow : (1 - collapse) ** 1.25;
             ctx.save();
             ctx.translate(Math.round(center.x), Math.round(center.y));
-            const radius = Math.max(1, Math.round(GRAVITY_CORE_RADIUS * scale));
+            const rangeScale = charging ? gravityRangeScale() : gravityBall.rangeScale;
+            const radius = Math.max(1, Math.round(GRAVITY_CORE_RADIUS * scale * rangeScale));
             ctx.shadowColor = '#c082ff';
             ctx.shadowBlur = 16;
             ctx.fillStyle = '#ad73e3';
@@ -5307,7 +5670,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ctx.fillStyle = '#231232';
             drawPixelRing(0, 0, radius * 0.55);
             const time = visualFrame + subframe;
-            const reach = GRAVITY_PULL_RADIUS * scale;
+            const reach = GRAVITY_PULL_RADIUS * scale * rangeScale;
             for (let arm = 0; arm < 5; arm++) {
                 for (let i = 0; i < 15; i++) {
                     const flow = ((i / 15 - time * 0.014 + arm * 0.071) % 1 + 1) % 1;
@@ -5342,12 +5705,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function drawGravityShockwave(progress) {
             if (progress >= 1) return;
-            const radius = GRAVITY_SHOCKWAVE_RADIUS * (1 - (1 - progress) ** 2);
+            const radius = GRAVITY_SHOCKWAVE_RADIUS * gravityBlast.rangeScale * (1 - (1 - progress) ** 2);
+            const cooling = explosionCooling(progress);
             ctx.save();
             ctx.globalAlpha = 0.7 * (1 - progress);
-            ctx.fillStyle = '#b784f3';
+            ctx.fillStyle = mixExplosionColor('#b784f3', EXPLOSION_SMOKE_COLORS[1], cooling);
             drawPixelRing(Math.round(gravityBlast.x), Math.round(gravityBlast.y), radius, Math.max(0, radius - 5));
-            ctx.fillStyle = '#f0d8ff';
+            ctx.fillStyle = mixExplosionColor('#f0d8ff', EXPLOSION_SMOKE_COLORS[2], cooling);
             drawPixelRing(Math.round(gravityBlast.x), Math.round(gravityBlast.y), radius * 0.78, Math.max(0, radius * 0.78 - 2));
             ctx.restore();
         }
@@ -5377,16 +5741,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ctx.restore();
         }
 
-        function drawBossPortal() {
-            if (!bossPortal) return;
-            const age = frameCount - bossPortal.startedAt;
+        function drawBossPortal(portal) {
+            if (!portal) return;
+            const age = frameCount - portal.startedAt;
             const opening = Math.min(1, age / BOSS_PORTAL_CHARGE_FRAMES);
             const fade = 1 - Math.max(0, age - BOSS_PORTAL_CHARGE_FRAMES) / BOSS_PORTAL_OPEN_FRAMES;
             const width = 5 + 15 * opening;
             const height = 10 + 43 * opening;
             ctx.save();
             ctx.globalAlpha = 0.72 * fade;
-            for (const {x, y} of bossPortal.openings) {
+            for (const {x, y} of portal.openings) {
                 ctx.fillStyle = '#391e68';
                 ctx.beginPath();
                 ctx.ellipse(x, y, width, height, 0, 0, Math.PI * 2);
@@ -5399,15 +5763,106 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ctx.restore();
         }
 
+        function drawReflectPortal(visualFrame) {
+            if (!reflectPortal) return;
+            const {x, y, phase, startedAt, aim, side, intake, stored} = reflectPortal;
+            const age = Math.max(0, visualFrame - startedAt);
+            const scale = phase === 'charging' ? Math.min(1, age / REFLECT_PORTAL_CHARGE) :
+                phase === 'opening' ? Math.min(1, age / REFLECT_PORTAL_REOPEN) :
+                phase === 'closing' || phase === 'fading' ? Math.max(0, 1 - age / REFLECT_PORTAL_CLOSE) : 1;
+            const width = Math.max(4, (side ? 16 : BOSS_FIELD_SPRITE_WIDTH / 2) * scale);
+            const height = Math.max(3, (side ? 71 : BOSS_FIELD_SPRITE_HEIGHT / 2) * scale);
+            const flow = reducedMotion.matches ? 0 : visualFrame * .065;
+
+            ctx.save();
+            if (phase === 'opening' && stored.length) {
+                ctx.globalAlpha = .42 + scale * .28;
+                ctx.strokeStyle = '#ff9cdb';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([8, 10]);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x + Math.cos(aim) * W, y + Math.sin(aim) * W);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.globalAlpha = 1;
+            }
+            ctx.fillStyle = '#140d36';
+            ctx.beginPath();
+            ctx.ellipse(x, y, width, height, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            const charge = phase === 'charging' || phase === 'opening';
+            ctx.fillStyle = charge ? '#9254df' : '#bb61fa';
+            drawPixelEllipse(x, y, width, height, 5, flow);
+            ctx.fillStyle = phase === 'absorbing' ? '#81f5ef' : '#f9a5ed';
+            drawPixelEllipse(x, y, width * .87, height * .71, 3, -flow * .75);
+            ctx.fillStyle = '#523f99';
+            drawPixelEllipse(x, y, width * .46, height * .44, 3, flow * 1.4);
+            if (phase === 'absorbing' || phase === 'closing') {
+                for (const spark of intake) {
+                    const flight = (visualFrame - spark.frame) / 12;
+                    if (flight < 0 || flight >= 1) continue;
+                    const travel = 1 - (1 - flight) ** 2;
+                    const px = spark.x + (x - spark.x) * travel;
+                    const py = spark.y + (y - spark.y) * travel;
+                    ctx.globalAlpha = 1 - flight;
+                    ctx.fillStyle = '#c0fff7';
+                    ctx.fillRect(Math.round(px / 2) * 2, Math.round(py / 2) * 2, 5, 4);
+                }
+            }
+            ctx.restore();
+        }
+
+        function drawReflectedAttacks() {
+            for (const attack of reflectedAttacks) {
+                ctx.save();
+                ctx.translate(Math.round(attack.x), Math.round(attack.y));
+                if (attack.kind === 'emp') {
+                    if (attack.age > 0) {
+                        const radius = REFLECT_EMP_RADIUS * attack.age / REFLECT_EMP_DURATION;
+                        ctx.globalAlpha = 1 - .74 * attack.age / REFLECT_EMP_DURATION;
+                        ctx.fillStyle = '#ed92ff';
+                        drawPixelRing(0, 0, radius, Math.max(0, radius - 5));
+                    }
+                } else {
+                    ctx.rotate(Math.atan2(attack.dy, attack.dx));
+                    const half = attack.width / 2;
+                    if (attack.kind === 'beam') {
+                        ctx.globalAlpha = 1 - attack.age / REFLECT_BEAM_DURATION;
+                        ctx.fillStyle = '#da4fec';
+                        ctx.fillRect(0, -half, W, attack.width);
+                        ctx.fillStyle = '#ffe0fa';
+                        ctx.fillRect(0, -half / 2, W, half);
+                    } else if (attack.kind === 'wave') {
+                        ctx.fillStyle = '#d84afd';
+                        for (let y = -half; y < half; y += 4) {
+                            const front = 9 - 18 * Math.abs(y) / half;
+                            ctx.fillRect(front - 5, y, 8, 4);
+                        }
+                        ctx.fillStyle = '#fff0fb';
+                        ctx.fillRect(4, -3, 9, 6);
+                    } else {
+                        ctx.fillStyle = '#b437bd';
+                        ctx.fillRect(-9, -half, 18, attack.width);
+                        ctx.fillStyle = '#ff9bed';
+                        ctx.fillRect(-5, -half * .64, 15, attack.width * .64);
+                    }
+                }
+                ctx.restore();
+            }
+        }
+
         function drawPortalCollisionWave(progress) {
             if (progress >= 1) return;
             const { x, y } = portalCollision;
             const radius = 36 + 210 * (1 - (1 - progress) ** 2);
+            const cooling = explosionCooling(progress);
             ctx.save();
             ctx.globalAlpha = 0.65 * (1 - progress) ** 1.5;
-            ctx.fillStyle = '#e6a8ff';
+            ctx.fillStyle = mixExplosionColor('#e6a8ff', EXPLOSION_SMOKE_COLORS[2], cooling);
             drawPixelRing(x, y, radius, radius - 8);
-            ctx.fillStyle = '#a968e8';
+            ctx.fillStyle = mixExplosionColor('#a968e8', EXPLOSION_SMOKE_COLORS[1], cooling);
             drawPixelRing(x, y, radius - 15, Math.max(0, radius - 20));
             ctx.restore();
         }
@@ -5417,13 +5872,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const { x, y, frame, reach } = bossShockwave;
             const progress = (frameCount - frame) / BOSS_FINAL_BURST_FRAMES;
             const radius = Math.max(10, progress * reach);
+            const cooling = explosionCooling(progress);
+            const outer = mixExplosionColor('#e7baff', EXPLOSION_SMOKE_COLORS[2], cooling);
+            const inner = mixExplosionColor('#9956e8', EXPLOSION_SMOKE_COLORS[0], cooling);
             ctx.save();
             for (let depth = BOSS_SHOCKWAVE_WIDTH - 4; depth >= 0; depth -= 3) {
                 const ring = radius - depth;
                 if (ring <= 0) continue;
                 const dots = Math.ceil(ring * Math.PI * 2 / 3);
                 const opacity = (1 - depth / BOSS_SHOCKWAVE_WIDTH) ** 2;
-                ctx.fillStyle = depth < 12 ? '#e7baff' : '#9956e8';
+                ctx.fillStyle = depth < 12 ? outer : inner;
                 ctx.globalAlpha = opacity * (1 - progress * 0.65);
                 for (let dot = 0; dot < dots; dot++) {
                     const angle = dot / dots * Math.PI * 2;
@@ -5486,6 +5944,141 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return Math.min(1, (BOSS_LASER_DURATION - bossLaserTimer) / BOSS_FREEZE_REVEAL_FRAMES);
         }
 
+        function interruptBossFreeze() {
+            if (!bossLaserActive) return;
+            const ice = { x: bossX, top: bossY + BOSS_SIZE / 2, progress: freezeRevealProgress() };
+            shatterFreezeField(ice, FREEZE_CRACK_FRAMES);
+            bossLaserActive = false;
+        }
+
+        function shatterFreezeField(ice, crackFrames = 0) {
+            ice.fracture ??= createFreezeFracture(ice);
+            if (ice.fracture) freezeShatter = { ice, frame: frameCount + crackFrames };
+        }
+
+        function freezeFieldHeight(top, progress) {
+            const height = H - Math.round(top);
+            return Math.min(height, Math.ceil(height * progress / 6) * 6);
+        }
+
+        function createFreezeFracture(ice) {
+            const height = freezeFieldHeight(ice.top, ice.progress ?? 1);
+            if (height <= 0) return null;
+            const columns = BOSS_SIZE / FREEZE_SHARD_PIXEL;
+            const rows = Math.ceil(height / FREEZE_SHARD_PIXEL);
+            const rowHeight = height / rows;
+            const bands = Math.max(1, Math.round(rows / 8));
+            const texture = document.createElement('canvas');
+            texture.width = columns;
+            texture.height = rows;
+            const surface = texture.getContext('2d');
+            surface.imageSmoothingEnabled = false;
+            if (freezeIceTexture.naturalWidth) {
+                const textureHeight = rows * (H - Math.round(ice.top)) / height;
+                surface.drawImage(freezeIceTexture, 0, 0, columns, textureHeight);
+            } else {
+                surface.fillStyle = '#78c8ff';
+                surface.fillRect(0, 0, columns, rows);
+            }
+
+            const cracks = document.createElement('canvas');
+            cracks.width = columns;
+            cracks.height = rows;
+            const lines = cracks.getContext('2d');
+            const seed = Math.round(ice.x);
+            const noise = index => (Math.imul(index + seed, 2654435761) >>> 0) / 4294967296;
+            const jaggedPath = (from, to, index) => {
+                const dx = to.x - from.x;
+                const dy = to.y - from.y;
+                const length = Math.hypot(dx, dy);
+                const steps = Math.max(1, Math.ceil(length / 2.8));
+                const points = [from];
+                for (let step = 1; step < steps; step++) {
+                    const sway = 3.2 * (noise(index + step * 17) - .5);
+                    points.push({
+                        x: Math.round(from.x + dx * step / steps - dy / length * sway),
+                        y: Math.round(from.y + dy * step / steps + dx / length * sway)
+                    });
+                }
+                points.push(to);
+                return points;
+            };
+
+            // A winding central fracture sends uneven branches toward either edge.
+            const joints = Array.from({ length: bands + 1 }, (_, row) => ({
+                x: Math.round(columns * (.26 + .48 * noise(row * 47 + 32))),
+                y: Math.round(row * rows / bands) + (row > 0 && row < bands ? Math.round(4 * noise(row * 83) - 2) : 0)
+            }));
+            const spine = joints.slice(1).map((point, index) => jaggedPath(joints[index], point, index * 103));
+            const seams = [...spine];
+            const veins = [];
+            const shapes = [];
+            for (const side of [-1, 1]) {
+                const edge = side < 0 ? 0 : columns;
+                let previous = { row: 0, path: [{ x: edge, y: 0 }, joints[0]] };
+                for (let row = 1; row <= bands; row++) {
+                    const joint = joints[row];
+                    const offset = Math.round(7 * noise(row * 89 + side * 31) - 3);
+                    if (row < bands && (row + side + 5) % 5 === 0) continue;
+                    const y = row === bands ? rows : Math.min(rows - 1, Math.max(previous.path[0].y + 1, joint.y + offset));
+                    const path = row === bands ? [{ x: edge, y }, joint] : jaggedPath({ x: edge, y }, joint, row * 113 + side * 13);
+                    if (row < bands) {
+                        seams.push(path);
+                        const fork = path[Math.floor(path.length * .57)];
+                        const tip = {
+                            x: Math.max(1, Math.min(columns - 1, fork.x + side * (3 + Math.round(noise(row * 17) * 4)))),
+                            y: fork.y + (offset < 0 ? 4 : -5)
+                        };
+                        veins.push(jaggedPath(fork, tip, row * 119));
+                    }
+                    shapes.push([...previous.path, ...spine.slice(previous.row, row).flat(), ...path.slice().reverse()]);
+                    previous = { row, path };
+                }
+            }
+            const trace = paths => {
+                lines.beginPath();
+                for (const path of paths) {
+                    lines.moveTo(path[0].x, path[0].y);
+                    for (const point of path.slice(1)) lines.lineTo(point.x, point.y);
+                }
+            };
+            trace(seams);
+            lines.strokeStyle = '#102844';
+            lines.lineWidth = 1.6;
+            lines.stroke();
+            lines.strokeStyle = '#5b8eb1';
+            lines.lineWidth = .55;
+            lines.stroke();
+            trace(veins);
+            lines.strokeStyle = '#234665';
+            lines.lineWidth = .72;
+            lines.stroke();
+
+            const pieces = shapes.map(points => {
+                const left = Math.min(...points.map(point => point.x));
+                const top = Math.min(...points.map(point => point.y));
+                const right = Math.max(...points.map(point => point.x));
+                const bottom = Math.max(...points.map(point => point.y));
+                const sprite = document.createElement('canvas');
+                sprite.width = right - left;
+                sprite.height = bottom - top;
+                const shard = sprite.getContext('2d');
+                shard.beginPath();
+                shard.moveTo(points[0].x - left, points[0].y - top);
+                for (const point of points.slice(1)) shard.lineTo(point.x - left, point.y - top);
+                shard.closePath();
+                shard.clip();
+                shard.globalAlpha = .42;
+                shard.drawImage(texture, -left, -top);
+                shard.globalAlpha = .95;
+                shard.drawImage(cracks, -left, -top);
+                return { sprite, left, top, centerX: (left + right) / 2, centerY: (top + bottom) / 2 };
+            });
+            const firstY = Math.min(...pieces.map(piece => piece.centerY));
+            for (const piece of pieces) piece.delay = (piece.centerY - firstY) / rows * FREEZE_SHARD_STAGGER_FRAMES;
+            return { cracks, pieces, rowHeight };
+        }
+
         function drawFreezeWarning(x, top) {
             const elapsed = bossChargeTimer - BOSS_FREEZE_CHARGE_FRAMES;
             ctx.save();
@@ -5500,7 +6093,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const left = Math.round(x - BOSS_SIZE / 2);
             const start = Math.round(top);
             const height = H - start;
-            const revealed = Math.min(height, Math.ceil(height * progress / 6) * 6);
+            const revealed = freezeFieldHeight(top, progress);
             ctx.save();
             ctx.beginPath();
             ctx.rect(left, start, BOSS_SIZE, revealed);
@@ -5516,22 +6109,65 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ctx.restore();
         }
 
+        function drawFreezeCracks(ice, progress) {
+            if (!ice.fracture || progress <= 0) return;
+            const { cracks, rowHeight } = ice.fracture;
+            const revealed = Math.min(cracks.height, Math.ceil(cracks.height * progress));
+            ctx.save();
+            ctx.imageSmoothingEnabled = false;
+            ctx.globalAlpha = 0.7 + 0.25 * progress;
+            ctx.drawImage(cracks, 0, 0, cracks.width, revealed,
+                Math.round(ice.x - BOSS_SIZE / 2), Math.round(ice.top), BOSS_SIZE, revealed * rowHeight);
+            ctx.restore();
+        }
+
+        function drawFreezeShatter(subframe) {
+            const { ice, frame } = freezeShatter;
+            const age = frameCount + subframe - frame;
+            if (age < 0) {
+                drawFreezeField(ice.x, ice.top, ice.progress ?? 1, 0.42);
+                drawFreezeCracks(ice, 1 + age / FREEZE_CRACK_FRAMES);
+                return;
+            }
+            const { pieces, rowHeight } = ice.fracture;
+            const unit = FREEZE_SHARD_PIXEL;
+            const left = Math.round(ice.x - BOSS_SIZE / 2);
+            const top = Math.round(ice.top);
+            ctx.save();
+            ctx.imageSmoothingEnabled = false;
+            for (const piece of pieces) {
+                const { sprite, centerX, centerY } = piece;
+                const progress = Math.max(0, (age - piece.delay) / FREEZE_SHARD_SHRINK_FRAMES);
+                if (progress >= 1) continue;
+                const scale = (1 - progress) ** 1.15;
+                const x = left + centerX * unit;
+                const y = top + centerY * rowHeight;
+                ctx.globalAlpha = Math.min(1, 5 * scale);
+                ctx.drawImage(sprite, Math.round(x + (piece.left - centerX) * unit * scale),
+                    Math.round(y + (piece.top - centerY) * rowHeight * scale),
+                    sprite.width * unit * scale, sprite.height * rowHeight * scale);
+            }
+            ctx.restore();
+        }
+
         function drawPlayerDefeat(subframe) {
             const { x, y, elapsed } = playerDefeat;
             const progress = (elapsed + subframe) / PLAYER_DEFEAT_FRAMES;
             if (progress >= 1) return;
             const spread = 1 - (1 - progress) ** 2;
             const fade = Math.min(1, (1 - progress) * 2.6);
+            const cooling = explosionCooling(progress);
+            const colors = IMPACT_BURST_COLORS.map((color, i) => mixExplosionColor(color, EXPLOSION_SMOKE_COLORS[i], cooling));
 
             ctx.save();
             ctx.translate(x, y);
             ctx.imageSmoothingEnabled = false;
             const radius = 14 + spread * 92;
             ctx.globalAlpha = 0.48 * (1 - progress);
-            ctx.fillStyle = '#ff9d45';
+            ctx.fillStyle = mixExplosionColor('#ff9d45', EXPLOSION_SMOKE_COLORS[1], cooling);
             drawPixelRing(0, 0, radius, radius - 5);
             ctx.globalAlpha = 0.8 * (1 - progress) ** 2;
-            ctx.fillStyle = '#ffedbd';
+            ctx.fillStyle = mixExplosionColor('#ffedbd', EXPLOSION_SMOKE_COLORS[2], cooling);
             drawPixelRing(0, 0, 8 + 42 * Math.sin(Math.PI * progress));
 
             ctx.globalAlpha = fade;
@@ -5556,7 +6192,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const distance = 14 + spread * (44 + (i * 17) % 85);
                 const size = Math.max(2, Math.round((2 + i % 4) * fade));
                 ctx.globalAlpha = fade;
-                ctx.fillStyle = IMPACT_BURST_COLORS[i % IMPACT_BURST_COLORS.length];
+                ctx.fillStyle = colors[i % colors.length];
                 ctx.fillRect(Math.cos(angle) * distance, Math.sin(angle) * distance, size, size);
             }
             ctx.restore();
@@ -5611,10 +6247,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (tutorial?.phase === 'bossCenter' || tutorial?.phase === 'iceRetrySlide') {
                 Object.assign(playerView, tutorialPlayerSlidePose(tutorial.age + warningSubframe));
             }
+            const tutorialFlight = tutorial && ['arrival', 'meteorWarning', 'approach'].includes(tutorial.phase);
+            if (tutorialFlight && !reducedMotion.matches) {
+                playerView.x += Math.sin(tutorial.time / 44) * 2.4;
+                playerView.y += Math.sin(tutorial.time / 33) * 2.8;
+            }
             if (tutorial?.phase === "exitFlight") playerView.y = carY - (carY + PLAYER_SPRITE_SIZE) * Math.min(1, tutorial.age / 66) ** 2;
             if (playerEntryFrames > 0) {
                 const waitingForEntry = pageTransition || levelSplashTimer > 0;
-                const duration = tutorial ? TUTORIAL_ENTRY_FRAMES : PLAYER_ENTRY_FRAMES;
+                const duration = PLAYER_ENTRY_FRAMES;
                 const elapsed = waitingForEntry ? 0 : duration - playerEntryFrames + warningSubframe;
                 const remaining = Math.max(0, 1 - elapsed / duration);
                 playerView.y += (H + PLAYER_SPRITE_SIZE / 2 - carY) * remaining ** 2;
@@ -5642,9 +6283,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 ctx.translate(-W / 2, -H / 2);
             }
             ctx.drawImage(backgroundSprite, 0, 0);
-            if (lingeringIce) {
-                drawFreezeField(lingeringIce.x, lingeringIce.top, 1, 0.42 * Math.min(1, lingeringIce.frames / 12));
+            if (tutorialFlight && !reducedMotion.matches) {
+                ctx.fillStyle = '#8ecfff';
+                for (let i = 0; i < 39; i++) {
+                    const speed = 1.3 + (i % 5) * .7;
+                    const x = 12 + i * 139 % (W - 24);
+                    const y = (i * 79 + visualFrame * speed) % (H + 18) - 14;
+                    ctx.globalAlpha = .10 + (i % 5) * .042;
+                    ctx.fillRect(Math.round(x), Math.round(y), i % 5 === 4 ? 2 : 1, 4 + (i % 5) * 3);
+                }
+                ctx.globalAlpha = 1;
             }
+            if (lingeringIce) {
+                drawFreezeField(lingeringIce.x, lingeringIce.top, 1, 0.42);
+                drawFreezeCracks(lingeringIce, 1 - (lingeringIce.frames - warningSubframe) / FREEZE_CRACK_FRAMES);
+            }
+            if (freezeShatter) drawFreezeShatter(warningSubframe);
 
             // EMP特效
             if (isEmpActive) {
@@ -5765,7 +6419,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 ctx.drawImage(playerShip.bullet, pb.x - 20, pb.y - 20);
             }
 
-            drawBossPortal();
+            drawBossPortal(bossPortal);
+            drawBossPortal(frozenMeteorPortal);
+            drawReflectPortal(visualFrame + warningSubframe);
+            drawReflectedAttacks();
 
             // 场景弹幕
             ctx.imageSmoothingEnabled = false;
@@ -5973,6 +6630,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if (electrified) drawGravityElectricity(playerView.x, playerView.y, gravityCaptureAge);
             }
 
+            if (tutorialFlight) {
+                ctx.save();
+                ctx.translate(Math.round(playerView.x), Math.round(playerView.y));
+                const exhaust = reducedMotion.matches ? 13 : 14 + Math.sin(visualFrame * .39) * 4;
+                for (const x of [-7, 7]) {
+                    ctx.fillStyle = '#2475cf';
+                    ctx.fillRect(x - 3, 16, 6, exhaust);
+                    ctx.fillStyle = '#74e6fa';
+                    ctx.fillRect(x - 2, 17, 4, Math.max(3, exhaust - 4));
+                    ctx.fillStyle = '#e9ffff';
+                    ctx.fillRect(x - 1, 19, 2, 5);
+                }
+                ctx.restore();
+            }
             drawPlayerShield(playerView, visualFrame);
             drawBossShockwave();
             drawPortalCollisionWave(portalProgress);
@@ -6156,6 +6827,70 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             element.classList.remove('crt-scan', 'crt-scan-out');
         }
 
+        function buildMenuSky() {
+            const width = 128;
+            const height = 22;
+            const texture = document.createElement('canvas');
+            texture.width = width;
+            texture.height = height;
+            const paint = texture.getContext('2d');
+            const bitmap = paint.createImageData(width, height);
+            let seed = 12439;
+            const sample = () => {
+                seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+                return seed / 4294967296;
+            };
+
+            for (let y = 0; y < height; y++) {
+                const fieldY = y * 58 / height;
+                const spine = 78 + (58 - fieldY) * 1.97 + 7 * Math.sin(fieldY * .104);
+                for (let x = 0; x < width; x++) {
+                    const fieldX = x * 280 / width;
+                    const grains = sample();
+                    const across = fieldX - spine;
+                    const ripple = Math.sin(fieldY * .31 + fieldX * .087) * .6 + Math.sin(fieldY * .17 - fieldX * .153) * .4;
+                    const cloud = Math.exp(-((across / 39) ** 2)) * (.28 + .22 * ripple + .17 * grains);
+                    const core = Math.exp(-(((across - ripple * 11) / 10) ** 2)) * (.35 + .50 * grains);
+                    const haze = Math.floor((cloud + core * .57) * 7) / 7;
+                    const planetHorizon = 45 + (fieldX / 107) ** 2 * 22;
+                    const atmosphere = fieldX < 104 ? Math.max(0, 1 - Math.abs(fieldY - planetHorizon) / 7) : 0;
+                    const night = fieldX < 104 && fieldY >= planetHorizon;
+                    const arcFade = Math.min(1, fieldX / 23) * (1 - Math.min(1, fieldX / 105) ** 2);
+                    const atmosphereLight = atmosphere * arcFade;
+                    const index = (y * width + x) * 4;
+                    bitmap.data[index] = 5 + haze * 102 + atmosphereLight * 38;
+                    bitmap.data[index + 1] = 11 + haze * 155 + atmosphereLight * 91 + (night ? 16 * arcFade : 0);
+                    bitmap.data[index + 2] = 25 + haze * 179 + atmosphereLight * 123 + (night ? 27 * arcFade : 0);
+                    bitmap.data[index + 3] = 255;
+                }
+            }
+            paint.putImageData(bitmap, 0, 0);
+            for (let star = 0; star < 58; star++) {
+                paint.fillStyle = star % 5 ? '#315a85' : '#648eba';
+                paint.fillRect(Math.floor(sample() * width), Math.floor(sample() * height), 1, 1);
+            }
+            mainMenuList.style.setProperty('--menu-nebula', 'url("' + texture.toDataURL() + '")');
+
+            paint.clearRect(0, 0, width, height);
+            for (let star = 0; star < 23; star++) {
+                const x = 4 + Math.floor(sample() * (width - 8));
+                const y = 4 + Math.floor(sample() * (height - 8));
+                if (star % 6 === 0) {
+                    paint.fillStyle = '#266b9c66';
+                    paint.fillRect(x - 1, y - 1, 3, 3);
+                    paint.fillStyle = '#82c9f7ae';
+                    paint.fillRect(x - 2, y, 5, 1);
+                    paint.fillRect(x, y - 2, 1, 5);
+                    paint.fillStyle = '#dff8ff';
+                    paint.fillRect(x, y, 1, 1);
+                } else {
+                    paint.fillStyle = star % 4 ? '#6498bf94' : '#d6dee3ba';
+                    paint.fillRect(x, y, 1, 1);
+                }
+            }
+            mainMenuList.style.setProperty('--menu-stars', 'url("' + texture.toDataURL() + '")');
+        }
+
         function drawCoinStation() {
             coinStation.style.setProperty('--coin-hold', `${COIN_HOLD_MS}ms`);
             const plate = document.getElementById('coinSlotArt').getContext('2d');
@@ -6204,7 +6939,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function startCoinHold(source) {
-            if (coinHold || coinFlight || pageTransition || !attractPage.classList.contains('active')) return;
+            if (coinHold || coinFlight || coinDeparture || pageTransition || !attractPage.classList.contains('active')) return;
             coinStation.classList.add('charging');
             const progress = coinMeterFill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
                 { duration: COIN_HOLD_MS, fill: 'both' });
@@ -6212,7 +6947,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function playCoinInsertion() {
-            if (coinFlight || pageTransition || !attractPage.classList.contains('active')) return;
+            if (coinFlight || coinDeparture || pageTransition || !attractPage.classList.contains('active')) return;
             cancelCoinHold();
             coinStation.classList.add('inserting');
             const size = coinStation.clientWidth;
@@ -6233,8 +6968,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 coinFlight.cancel();
                 coinFlight = null;
                 coinStation.classList.remove('inserting');
-                showArcadePage('platformPage');
+                attractStart.disabled = true;
+                attractPage.classList.add('is-charging');
+                coinDeparture = { startedAt: performance.now(), blackSince: null };
             };
+        }
+
+        function finishCoinDeparture() {
+            coinDeparture = null;
+            coinBlackout.hidden = true;
+            attractPage.classList.remove('is-charging', 'is-jumping');
+        }
+
+        function updateCoinDeparture(timestamp) {
+            if (!coinDeparture) return;
+            if (coinDeparture.blackSince !== null) {
+                if (timestamp - coinDeparture.blackSince < COIN_BLACKOUT_MS) return;
+                finishCoinDeparture();
+                return;
+            }
+            const elapsed = timestamp - coinDeparture.startedAt;
+            const charge = reducedMotion.matches ? 0 : COIN_WARP_CHARGE_MS;
+            const effect = reducedMotion.matches ? 0 : COIN_WARP_EFFECT_MS;
+            if (elapsed >= charge) attractPage.classList.add('is-jumping');
+            if (elapsed < charge + effect) return;
+            if (!autoTutorialPending) {
+                finishCoinDeparture();
+                enterPreferredPlatform('mainMenuPage');
+                return;
+            }
+            coinDeparture.blackSince = timestamp;
+            coinBlackout.hidden = false;
+            enterPreferredPlatform('tutorial');
         }
 
         function playCrtScan(element, leaving, finish) {
@@ -6307,9 +7072,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         async function playMobileEntrance() {
+            const destination = waitingForLandscape.destination;
             mobileEntranceRunning = true;
             cabinetBody.inert = true;
-            const animate = !reducedMotion.matches;
+            const animate = destination !== 'tutorial' && !reducedMotion.matches;
             try {
                 if (animate) {
                     const sink = cabinetBody.animate([
@@ -6319,10 +7085,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     await sink.finished.catch(() => {});
                     sink.cancel();
                 }
-                waitingForLandscape = false;
+                waitingForLandscape = null;
                 platform = 'mobile';
                 arcadeCabinet.dataset.platform = platform;
-                showArcadePage('mainMenuPage', false);
+                openPlatformDestination(destination, false);
                 syncMobileOrientation();
                 if (animate) {
                     const rise = cabinetBody.animate([
@@ -6333,7 +7099,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             } finally {
                 mobileEntranceRunning = false;
                 syncMobileOrientation();
-                if (!rotationBlocked) menuControls(document.getElementById('mainMenuPage'))[0]?.focus({ preventScroll: true });
+                if (!rotationBlocked && destination !== 'tutorial') menuControls(document.getElementById(destination))[0]?.focus({ preventScroll: true });
             }
         }
 
@@ -6352,15 +7118,50 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
         }
 
-        function choosePlatform(choice) {
+        function detectedPlatform() {
+            const touchTablet = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+            const touchOnly = navigator.maxTouchPoints > 0 &&
+                matchMedia('(pointer: coarse) and (hover: none)').matches;
+            return navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                touchTablet || touchOnly ? 'mobile' : 'pc';
+        }
+
+        function setPlatformPreference(choice) {
+            platformPreference = ['auto', 'pc', 'mobile'].includes(choice) ? choice : 'auto';
+            for (const option of platformChoices) {
+                const selected = platformPreference === option.dataset.platformChoice;
+                option.setAttribute('aria-pressed', String(selected));
+                option.classList.toggle('secondary', !selected);
+            }
+            try { localStorage.setItem('starDodgePlatform', platformPreference); } catch {}
+        }
+
+        function enterPreferredPlatform(destination, previousPreference = platformPreference) {
+            const choice = platformPreference === 'auto' ? detectedPlatform() : platformPreference;
             clearTouchControls();
-            waitingForLandscape = choice === 'mobile';
-            platform = 'pc';
+            if (choice === 'mobile' && (!landscape.matches || destination === 'mainMenuPage')) {
+                waitingForLandscape = { destination, previousPreference };
+                if (!landscape.matches) showArcadePage('rotatePage', false);
+                syncMobileOrientation();
+                return;
+            }
+            waitingForLandscape = null;
+            platform = choice;
             arcadeCabinet.dataset.platform = platform;
-            if (waitingForLandscape) void enterMobileFullscreen();
-            if (waitingForLandscape && !landscape.matches) showArcadePage('rotatePage', false);
-            else if (choice === 'pc') showArcadePage('mainMenuPage');
+            if (platform === 'pc') exitMobileFullscreen();
+            openPlatformDestination(destination, destination !== 'tutorial');
             syncMobileOrientation();
+            updateMobileControls();
+        }
+
+        function openPlatformDestination(destination, scan) {
+            if (destination === 'tutorial') {
+                autoTutorialPending = false;
+                gameMode = 'tutorial';
+                startGame(scan);
+            } else if (destination !== 'optionsPage' || !document.getElementById(destination).classList.contains('active')) {
+                showArcadePage(destination, scan);
+            }
         }
 
         function frameBattleScreen() {
@@ -6418,7 +7219,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 next.inert = false;
                 pageTransition = null;
                 attractStart.disabled = next !== attractPage;
-                if (next === attractPage || next.id === 'platformPage') {
+                if (next === attractPage) {
+                    waitingForLandscape = null;
                     platform = 'pc';
                     arcadeCabinet.dataset.platform = platform;
                     syncMobileOrientation();
@@ -6517,7 +7319,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const stops = ['#000 0%'];
                 const gaps = [];
                 for (let i = 0; i < 4; i++) {
-                    const phase = (t / 2 + i / 4) % 1;
+                    const phase = (t / 10 + i / 4) % 1;
                     const remaining = 1 - phase;
                     const center = 15.5 * remaining ** 1.48;
                     const halfWidth = 1.48 * remaining ** 1.18 * ease(phase / .07);
@@ -6615,59 +7417,116 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 points: shape.map(([px, py]) => [px, py, z]), color
             })).concat(aftSurfaces);
 
-            function drawShip(x, y, bank, t) {
-                const c = Math.cos(bank), s = Math.sin(bank);
-                const project = ([px, py], z) => {
-                    const across = px * c - z * s;
-                    const lift = z * c + px * s;
-                    const scale = 1 + py * .004;
+            function exhaustColor(progress, blue, cyan, white) {
+                const from = progress < .57 ? blue : cyan;
+                const to = progress < .57 ? cyan : white;
+                const blend = progress < .57 ? ease(progress / .57) : ease((progress - .57) / .43);
+                return 'rgb(' + from.map((channel, i) => Math.round(channel + (to[i] - channel) * blend)).join(',') + ')';
+            }
+
+            const nozzles = [-14, 14];
+            const nozzleOutlet = 36;
+            const bankSteps = 192;
+            const hullSize = 160;
+            const hullCache = new Map();
+
+            function quantizeBank(bank) {
+                const turn = 2 * Math.PI;
+                const phase = ((bank % turn) + turn) % turn;
+                return (Math.round(phase * bankSteps / turn) % bankSteps) * turn / bankSteps;
+            }
+
+            function shipProjection(x, y, bank, size) {
+                const cos = Math.cos(bank), sin = Math.sin(bank);
+                return ([px, py], z) => {
+                    const across = px * cos - z * sin;
+                    const lift = z * cos + px * sin;
+                    const scale = size * (1 + py * .004);
                     return [x + (across - .27 * py) * scale,
                         y + (.55 * py - .8 * lift + .12 * across) * scale];
                 };
-                for (const nozzle of [-14, 14]) {
-                    const flicker = Math.sin(t * Math.PI * 10 + nozzle) * 1.5;
-                    const jet = (shape, color) => polygon(front,
-                        shape.map(([dx, py]) => project([nozzle + dx, py], -2)), color);
-                    jet([[-5,28],[5,28],[4,40],[2,53],[0,65+flicker],[-2,53],[-4,40]], '#382d8b');
-                    jet([[-3,29],[3,29],[3,43],[0,61+flicker],[-3,43]], '#3275ec');
-                    jet([[-2,29],[2,29],[1,51+flicker],[0,56+flicker],[-1,51+flicker]], '#b8efff');
+            }
 
-                    // The ellipses sit across the jet, perpendicular to the engine axis.
-                    for (const [length, radius, color] of [
-                        [52, 2.7, '#6f9bff'], [44, 3.8, '#82ccff'], [36, 5.0, '#b0fbff'], [30, 5.7, '#526a99']
-                    ]) {
-                        const ring = [];
-                        const r = radius + flicker * .28;
-                        for (let i = 0; i < 8; i++) {
-                            const angle = Math.PI * i / 4;
-                            ring.push(project([nozzle + r * Math.cos(angle), length], -2 + r * Math.sin(angle) * .63));
-                        }
-                        polygon(front, ring, '#233367', 3);
-                        polygon(front, ring, color, 1.8);
-                    }
-                }
-
+            function hullSprite(bank) {
+                let cached = hullCache.get(bank);
+                if (cached) return cached;
+                const center = hullSize / 2;
+                const project = shipProjection(center, center, bank, 1);
+                const cos = Math.cos(bank), sin = Math.sin(bank);
                 const slices = hullSurfaces.map(({points, color}) => {
-                    const depth = points.reduce((sum, [px, py, z]) => sum + .3 * py + z * c + px * s, 0) / points.length;
-                    return {points: points.map(([px, py, z]) => project([px, py], z)), color, depth};
+                    const depth = points.reduce((sum, [x, y, z]) => sum + .3 * y + z * cos + x * sin, 0) / points.length;
+                    return {points: points.map(([x, y, z]) => project([x, y], z)), color, depth};
                 });
                 slices.sort((a, b) => a.depth - b.depth);
-                for (const {points} of slices) polygon(front, points, '#050610', 4);
-                for (const {points, color} of slices) polygon(front, points, color);
+                cached = createSprite(center, paint => {
+                    paint.scale(.5, .5);
+                    for (const {points} of slices) polygon(paint, points, '#050610', 4);
+                    for (const {points, color} of slices) polygon(paint, points, color);
+                });
+                hullCache.set(bank, cached);
+                return cached;
+            }
 
-                for (const tip of [-53, 53]) {
-                    const span = .7 + .3 * Math.abs(c);
-                    const flow = Math.sin(t * Math.PI * 2) * 3;
-                    const points = [[tip,8],[tip+Math.sign(tip)*3,17],
-                        [tip+Math.sign(tip)*8*span,30],[tip+Math.sign(tip)*12*span+flow,48],
-                        [tip+Math.sign(tip)*18*span+flow,65]].map(point => project(point, 0));
-                    for (let i = 1; i < points.length; i++) {
-                        front.globalAlpha = .75 - i * .14;
-                        polygon(front, points.slice(i - 1, i + 1), '#c6eaff', 2);
+            function drawShip(x, y, bank, t, size = 1, charge = 0) {
+                bank = quantizeBank(bank);
+                const project = shipProjection(x, y, bank, size);
+                const diameter = hullSize * size;
+                if (size > .25) {
+                    for (const tip of [-53, 53]) {
+                        const side = Math.sign(tip);
+                        const span = .7 + .3 * Math.abs(Math.cos(bank));
+                        const flow = Math.sin(t * Math.PI * 2) * 3;
+                        const points = [[tip,8],[tip+side*3,17],[tip+side*8*span,30],
+                            [tip+side*12*span+flow,48],[tip+side*18*span+flow,65]].map(point => project(point, 0));
+                        for (let i = 1; i < points.length; i++) {
+                            front.globalAlpha = (.75 - i * .14) * (1 - charge * .55);
+                            polygon(front, points.slice(i - 1, i + 1), '#c6eaff', 2 * size);
+                        }
+                    }
+                    front.globalAlpha = 1;
+                }
+                front.drawImage(hullSprite(bank), x - diameter / 2, y - diameter / 2, diameter, diameter);
+                if (size < .15) return;
+
+                const exhaust = charge > 0 ? [
+                    exhaustColor(charge, [56,45,139], [26,174,158], [181,242,255]),
+                    exhaustColor(charge, [50,117,236], [48,255,185], [224,252,255]),
+                    exhaustColor(charge, [184,239,255], [177,255,223], [255,255,255])
+                ] : ['#382d8b', '#3275ec', '#b8efff'];
+                for (const nozzle of nozzles) {
+                    const plume = 29 + Math.sin(t * 29 + nozzle) * 2 + 15 * charge;
+                    const jet = (shape, color) => polygon(front,
+                        shape.map(([dx, distance]) => project([nozzle + dx, nozzleOutlet + distance], -2)), color);
+                    jet([[-4,1],[4,1],[4,8],[2,plume*.58],[0,plume],[-2,plume*.58],[-4,8]], exhaust[0]);
+                    jet([[-3,2],[3,2],[2,plume*.47],[0,plume*.82],[-2,plume*.47]], exhaust[1]);
+                    jet([[-1,2],[1,2],[2,7],[0,plume*.62],[-2,7]], exhaust[2]);
+
+                    for (const [distance, radius] of [[17,2],[11,3],[5,3.7]]) {
+                        const length = nozzleOutlet + distance;
+                        const ring = [];
+                        for (let i = 0; i < 8; i++) {
+                            const angle = i * Math.PI / 4;
+                            ring.push(project([nozzle + radius * Math.cos(angle), length], -2 + radius * Math.sin(angle) * .65));
+                        }
+                        polygon(front, ring, exhaust[1], 1.4 * size);
+                        polygon(front, ring, exhaust[2], .8 * size);
+                    }
+                    if (charge > 0) {
+                        for (let ring = 0; ring < 3; ring++) {
+                            const travel = (charge * 4.2 + ring / 3) % 1;
+                            const radius = 10 - 5.5 * travel;
+                            const length = nozzleOutlet + 24 * (1 - travel) + 2;
+                            const points = Array.from({length: 8}, (_, i) => {
+                                const angle = i * Math.PI / 4;
+                                return project([nozzle + radius * Math.cos(angle), length],
+                                    -2 + radius * Math.sin(angle) * .66);
+                            });
+                            front.globalAlpha = ease(charge * 5) * ease(travel * 6) * ease((1 - travel) * 9);
+                            polygon(front, points, '#f6ffff', 2.1 * size);
+                        }
+                        front.globalAlpha = 1;
                     }
                 }
-                front.globalAlpha = 1;
-
             }
 
             const rockSprites = Array.from({length: 4}, (_, variant) => createSprite(26, ctx => {
@@ -6845,14 +7704,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const bottom = top + height;
                 for (const offset of [.42, .92]) {
                     const cloud = spacePerspective(t, offset, width / 2, bottom - 68, .13);
-                    back.globalAlpha = .68 * cloud.opacity;
+                    back.globalAlpha = .76 * cloud.opacity;
                     back.drawImage(starCloud, 0, 0, 160, 68, cloud.x - width * cloud.zoom / 2,
                         cloud.y - 68 * cloud.zoom, width * cloud.zoom, 136 * cloud.zoom);
                 }
 
                 for (const {sprite, offset, x, y, size, speed, alpha} of [
-                    {sprite: ringedPlanet, offset: .35, x: 66, y: bottom - 47, size: 92, speed: .44, alpha: .82},
-                    {sprite: smallMoon, offset: .62, x: 259, y: bottom - 86, size: 51, speed: .17, alpha: .60}
+                    {sprite: ringedPlanet, offset: .35, x: 66, y: bottom - 47, size: 92, speed: .44, alpha: .89},
+                    {sprite: smallMoon, offset: .62, x: 259, y: bottom - 86, size: 51, speed: .17, alpha: .66}
                 ]) {
                     const planet = spacePerspective(t, offset, x, y, speed);
                     const diameter = size * planet.zoom;
@@ -6941,8 +7800,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 [.16, ['#b24927', '#ff8d29', '#ffdb70']],
                 [.41, ['#703633', '#e05b24', '#ffab3c']],
                 [.70, ['#2f2833', '#55434b', '#a75439']],
-                [1.04,['#3b3848', '#625e70', '#8b8391']],
-                [1.62,['#4f4e60', '#858391', '#b1adb6']]
+                [1.04,['#484848', '#8e8e8e', '#c4c4c4']],
+                [1.46,['#696969', '#b9b9b9', '#e7e7e7']]
             ].map(([time, colors]) => [time, colors.map(hex =>
                 [1, 3, 5].map(offset => parseInt(hex.slice(offset, offset + 2), 16)))]);
 
@@ -7014,12 +7873,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         return [burst.x + Math.cos(angle) * reach, burst.y + Math.sin(angle) * reach * .75];
                     });
                     front.globalAlpha = .95 * ease((.23 - age) / .18);
-                    polygon(front, rays, '#ff9928');
-                    polygon(front, rays.map(([x,y]) => [burst.x + (x-burst.x)*.67, burst.y + (y-burst.y)*.67]), '#fff5bb');
+                    const cooling = explosionCooling(age / .23);
+                    polygon(front, rays, mixExplosionColor('#ff9928', EXPLOSION_SMOKE_COLORS[1], cooling));
+                    polygon(front, rays.map(([x,y]) => [burst.x + (x-burst.x)*.67, burst.y + (y-burst.y)*.67]),
+                        mixExplosionColor('#fff5bb', EXPLOSION_SMOKE_COLORS[2], cooling));
                     front.globalAlpha = 1;
                 }
 
                 if (age >= 1.52) return;
+                const emberColor = age < .48
+                    ? mixExplosionColor('#fff5c7', '#f48f38', ease(age / .48))
+                    : mixExplosionColor('#f48f38', EXPLOSION_SMOKE_COLORS[2], ease((age - .48) / .54));
                 for (let i = 0; i < burst.fragments; i++) {
                     const angle = i * 2.39996 + burst.phase;
                     const speed = (22 + 74 * noise(i + 92)) * (.62 + burst.scale * .22);
@@ -7035,8 +7899,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         const tailAge = Math.max(0, age - .07);
                         const tail = projectBlastParticle(burst, tailAge, angle, speed * tailAge, depth, closing);
                         front.globalAlpha = fade;
-                        polygon(front, [[p.x,p.y],[tail.x,tail.y]],
-                            age < .19 ? '#fff5c7' : age < .56 ? '#ffad45' : '#d76437', i % 3 === 0 ? 4 : 2);
+                        polygon(front, [[p.x,p.y],[tail.x,tail.y]], emberColor, i % 3 === 0 ? 4 : 2);
                     }
                 }
                 front.globalAlpha = 1;
@@ -7064,17 +7927,90 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 }
             }
 
+            function drawWarpTrails(age, origin) {
+                const fade = ease(age / 59) * ease((COIN_WARP_TRAIL_MS - age) / 365);
+                const head = 1 - (1 - clamp(age / COIN_WARP_STREAK_TRAVEL_MS)) ** 2;
+                const tail = ease((age - 95) / (COIN_WARP_TRAIL_MS - 95));
+                for (const nozzle of nozzles) {
+                    const [nozzleX, nozzleY] = origin([nozzle, nozzleOutlet], -2);
+                    const alongX = horizon.x - nozzleX, alongY = horizon.y - nozzleY;
+                    const tailX = nozzleX + alongX * tail, tailY = nozzleY + alongY * tail;
+                    const tipX = nozzleX + alongX * head, tipY = nozzleY + alongY * head;
+                    const dx = tipX - tailX, dy = tipY - tailY;
+                    const length = Math.hypot(dx, dy);
+                    if (length < 1) continue;
+
+                    const nx = -dy / length, ny = dx / length;
+                    const half = (2.6 + 2.1 * fade) * (1 - tail * .75);
+                    const light = front.createLinearGradient(tailX, tailY, tipX, tipY);
+                    light.addColorStop(0, '#2338ba00');
+                    light.addColorStop(.28, '#3a7cffc0');
+                    light.addColorStop(.76, '#419fff');
+                    light.addColorStop(1, '#c0fcff');
+                    front.globalAlpha = fade;
+                    polygon(front, [[tailX + nx * half,tailY + ny * half],
+                        [tailX - nx * half,tailY - ny * half], [tipX,tipY],
+                        [tailX + dx * .43 + nx * half * .58,tailY + dy * .43 + ny * half * .58]], light);
+                    front.globalAlpha = fade * .69;
+                    polygon(front, [[tailX + dx * .36 - nx,tailY + dy * .36 - ny],
+                        [tipX,tipY],[tailX + dx * .50 + nx,tailY + dy * .50 + ny]], '#b9f2ff');
+                }
+                front.globalAlpha = 1;
+            }
+
+            function drawWarpShockwaves(age, origin) {
+                const [x, y] = origin([0, nozzleOutlet], -2);
+                for (const {delay, distance, startRadius, endRadius} of COIN_WARP_RINGS) {
+                    const life = age - delay;
+                    if (life <= 0 || life >= COIN_WARP_RING_MS) continue;
+                    const progress = life / COIN_WARP_RING_MS;
+                    const spread = 1 - (1 - progress) ** 2.7;
+                    const radius = startRadius + (endRadius - startRadius) * spread;
+                    const along = distance + .045 * progress * (1 - distance);
+                    const centerX = x + (horizon.x - x) * along;
+                    const centerY = y + (horizon.y - y) * along;
+                    const ring = Array.from({length: 24}, (_, i) => {
+                        const angle = i * Math.PI / 12;
+                        const rx = Math.cos(angle) * radius;
+                        return [centerX + rx, centerY + Math.sin(angle) * radius * .74 - rx * .10];
+                    });
+                    const opacity = ease(life / 70) * ease((COIN_WARP_RING_MS - life) / 900) * (1 - distance * .26);
+                    front.globalAlpha = opacity * .40;
+                    polygon(front, ring, '#6297ba', 5 - distance * 2);
+                    front.globalAlpha = opacity * .84;
+                    polygon(front, ring, '#d9ebf3', 2.2 - distance);
+                }
+                front.globalAlpha = 1;
+            }
+
             let staticFrame = false;
+            let nextAttractFrame = 0;
+            let backgroundFrame = -1;
+            let maskFrame = -1;
             return timestamp => {
-                if (reducedMotion.matches && staticFrame && !layoutDirty) return;
-                if (layoutDirty) fitScene();
-                staticFrame = reducedMotion.matches;
-                const elapsed = staticFrame ? 0 : timestamp / 1000;
-                const t = elapsed % duration;
-                scrollEdgeGaps(t);
-                background(elapsed % backgroundCycle);
+                const still = reducedMotion.matches;
+                const needsLayout = layoutDirty;
+                if (!needsLayout && (still ? staticFrame : timestamp + .25 < nextAttractFrame)) return;
+                if (needsLayout) fitScene();
+                const renderStep = 1000 / 60;
+                nextAttractFrame += Math.max(1, Math.floor((timestamp + .25 - nextAttractFrame) / renderStep) + 1) * renderStep;
+
+                const elapsed = still ? 0 : timestamp / 1000;
+                const maskTick = Math.floor(elapsed * 20);
+                if (needsLayout || staticFrame !== still || maskTick !== maskFrame) {
+                    scrollEdgeGaps(maskTick / 20);
+                    maskFrame = maskTick;
+                }
+                const backgroundTick = Math.floor(elapsed * 30);
+                if (needsLayout || staticFrame !== still || backgroundTick !== backgroundFrame) {
+                    background((backgroundTick / 30) % backgroundCycle);
+                    backgroundFrame = backgroundTick;
+                }
+                staticFrame = still;
                 front.clearRect(0, top, width, height);
 
+                const departure = coinDeparture?.blackSince === null ? coinDeparture : null;
+                const t = (still || !departure ? elapsed : departure.startedAt / 1000) % duration;
                 const right = pulse(t, .62, 1.54, 2.52);
                 const roll = ease((t - 3.51) / 1.58);
                 const left = ease((t - 2.54) / .97) * (1 - roll);
@@ -7082,6 +8018,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const x = 155 + 37 * right - 38 * left + 3 * bob * Math.sin(t * Math.PI / 5);
                 const y = 66 - 5 * right + 5 * left - 12 * Math.sin(Math.PI * roll) + 2 * bob * Math.sin(t * Math.PI / 2.5);
                 const bank = .1 + .63 * right - .59 * left - roll * Math.PI * 2;
+                if (departure) {
+                    const age = Math.max(0, timestamp - departure.startedAt);
+                    const charge = clamp(age / COIN_WARP_CHARGE_MS);
+                    const retreat = ease(charge);
+                    const x0 = 147, y0 = 83, size0 = 1.16;
+                    if (age < COIN_WARP_CHARGE_MS) {
+                        const settle = ease(age / 870);
+                        const vibration = (0.45 + 1.35 * charge) * ease(charge / .18) * ease((1 - charge) / .10);
+                        const vibrationTime = age * 2;
+                        const bankOffset = Math.atan2(Math.sin(bank - .1), Math.cos(bank - .1));
+                        drawShip(x + (155 - x) * settle - 8 * retreat + Math.sin(vibrationTime * .038) * vibration,
+                            y + (66 - y) * settle + 17 * retreat + Math.sin(vibrationTime * .045 + .6) * vibration,
+                            .1 + bankOffset * (1 - settle) + Math.sin(vibrationTime * .025) * .026 * vibration,
+                            elapsed, 1 + (size0 - 1) * retreat, charge);
+                    } else {
+                        const boost = age - COIN_WARP_CHARGE_MS;
+                        const launchBank = quantizeBank(.1);
+                        const origin = shipProjection(x0, y0, launchBank, size0);
+                        if (boost < COIN_WARP_TRAIL_MS) drawWarpTrails(boost, origin);
+                        drawWarpShockwaves(boost, origin);
+                    }
+                    return;
+                }
                 const passes = [
                     approach(t, .25, 2.22, -148, 96, leftRock),
                     approach(t, 2.15, 4.23, 49, 88, rightRock)
@@ -7194,7 +8153,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             showArcadePage('setupPage');
         }
 
-        function startGame() {
+        function startGame(scan = true) {
             tutorial = gameMode === 'tutorial' ? {
                 phase: 'arrival', age: 0, time: 0, accumulator: 0, rate: 1, targetRate: 1,
                 seen: new Set(), itemQueue: [], itemUntil: 0, meteor: null, retryIce: false
@@ -7224,6 +8183,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             bossShockwave = null;
             bossField = null;
             bossPortal = null;
+            reflectPortal = null;
+            frozenMeteorPortal = null;
+            reflectedAttacks = [];
             gravityChargeFrame = null;
             gravityNextFrame = Infinity;
             gravityBall = null;
@@ -7243,6 +8205,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             bossLaserTimer = 0;
             bossLaserHitCooldown = 0;
             lingeringIce = null;
+            freezeShatter = null;
             bossAttackTimer = 0;
             bossDivePhase = 'idle';
             bossDiveTimer = 0;
@@ -7280,7 +8243,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             frozenTimer = 0;
             laserCount = 0;
             laserWidth = LASER_BASE_WIDTH;
-            laserDamage = 10 * (1 + bossCount);
+            updateBossClearGrowth(bossCount);
             empCount = 0;
             isEmpActive = false;
             empWaveTimer = 0;
@@ -7299,7 +8262,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             playerFireLockout = 0;
             keys.j = false;
             bulletChannels = gameMode === 'test' ? MAX_CHANNELS : Math.min(MAX_CHANNELS, 1 + bossCount);
-            playerFireRate = INITIAL_FIRE_RATE;
             resetFloatGuns();
             lifeRegenTimer = 0;
             spawnTimer = 0;
@@ -7312,11 +8274,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             showBattleOverlay(defeatOverlay, false, hasStarted);
             showBattleOverlay(campaignResult, false, hasStarted);
             hasStarted = true;
-            playerEntryFrames = tutorial ? TUTORIAL_ENTRY_FRAMES : PLAYER_ENTRY_FRAMES;
-            if (tutorial) {
-                setUiText(tutorialHint, 'tutorialEntry');
-                tutorialHint.hidden = false;
-            }
+            playerEntryFrames = tutorial ? 0 : PLAYER_ENTRY_FRAMES;
+            skipTutorial.hidden = true;
             paused = false;
             testSkipCooldowns = false;
             testTools.hidden = gameMode !== 'test';
@@ -7333,10 +8292,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 laserCount = 1;
                 empCount = 1;
             }
-            showArcadePage('battlePage');
+            showArcadePage('battlePage', scan);
             updateMaxLaserStorage();
             updateScoreDisplay();
         }
+
+        skipTutorial.addEventListener('click', () => {
+            if (!tutorial || skipTutorial.hidden || paused || pageTransition || coinDeparture) return;
+            skipTutorial.hidden = true;
+            leaveBattle();
+        });
 
         attractPage.addEventListener('click', playCoinInsertion);
         attractStart.addEventListener('pointerdown', event => {
@@ -7492,7 +8457,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 empCount = Math.min(MAX_EMP, empCount + 1);
                 flashPickupBadge(empCountSpan);
             } else if (item === 'shield') {
-                shields = Math.min(shieldLimit(), shields + 1);
+                shields = Math.min(MAX_SHIELDS, shields + 1);
                 flashPickupBadge(shieldSpan);
             } else if (item === 'drones') {
                 giveTestDrone('normal');
@@ -7541,6 +8506,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             bossSatelliteBeams = [];
             enemyPlanes = [];
             lingeringIce = null;
+            freezeShatter = null;
             bossChargeTimer = 0;
             bossLaserTimer = 0;
             floatStrikeCharge = 0;
@@ -7581,7 +8547,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             drawTestBossIcon(button);
         }
 
-        for (const level of [1, 3, BOSS_FIELD_LEVEL, BOSS_PORTAL_LEVEL, PURPLE_DRONE_BOSS_LEVEL, BOSS_DOUBLE_PORTAL_LEVEL, BOSS_GRAVITY_LEVEL]) {
+        for (const level of [1, 3, BOSS_FIELD_LEVEL, BOSS_PORTAL_LEVEL, PURPLE_DRONE_BOSS_LEVEL, BOSS_DOUBLE_PORTAL_LEVEL, BOSS_GRAVITY_LEVEL, BOSS_GRAVITY_UPGRADE_LEVEL, BOSS_REFLECT_PORTAL_LEVEL]) {
             appendTestBoss(level);
         }
         let bossPickerScrollGoal = 0;
@@ -7691,18 +8657,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let savedLanguage = 'zh-Hant';
         let savedShip = 'blue';
         try {
+            const savedShipPreference = localStorage.getItem('starDodgePlayerShip');
+            autoTutorialPending = localStorage.getItem(GAME_OPENED_KEY) === null && savedShipPreference === null;
+            setPlatformPreference(localStorage.getItem('starDodgePlatform'));
             savedLanguage = localStorage.getItem('starDodgeLanguage') || savedLanguage;
-            savedShip = localStorage.getItem('starDodgePlayerShip') || savedShip;
+            savedShip = savedShipPreference || savedShip;
             const scanlines = localStorage.getItem('starDodgeScanlines') !== 'false';
             const glow = localStorage.getItem('starDodgeGlow') !== 'false';
             document.getElementById('scanlineOption').checked = scanlines;
             document.getElementById('glowOption').checked = glow;
             arcadeScreen.style.setProperty('--scan-opacity', scanlines ? '.13' : '0');
             if (!glow) arcadeScreen.style.boxShadow = 'none';
+            localStorage.setItem(GAME_OPENED_KEY, 'true');
         } catch {}
         setLanguage(savedLanguage);
         selectPlayerShip(savedShip);
         drawCoinStation();
+        buildMenuSky();
         drawAttractScene(0);
 
         pauseExitButton.addEventListener('click', () => leaveBattle());
@@ -7755,7 +8726,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function keyHandler(e, value, fromTouch = false) {
             if (rotationBlocked || mobileEntranceRunning) return;
+            if (coinDeparture) {
+                e.preventDefault();
+                return;
+            }
             const key = e.key.toLowerCase();
+            const skipKey = key === 'p' || (document.activeElement === skipTutorial && (key === 'enter' || key === ' '));
+            if (skipKey && tutorial && !skipTutorial.hidden && !paused && battlePage.classList.contains('active')) {
+                if (value && !e.repeat) skipTutorial.click();
+                e.preventDefault();
+                return;
+            }
             if (key === 'r' && attractPage.classList.contains('active')) {
                 if (value && !e.repeat) startCoinHold(key);
                 if (!value) cancelCoinHold(key);
@@ -7781,7 +8762,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 return;
             }
             if (menu && direction) {
-                if (value && page.id !== 'attractPage') navigateMenu(menu, direction);
+                if (value && page.id !== 'attractPage') {
+                    if (page.id === 'mainMenuPage') mainMenuList.dataset.input = 'keyboard';
+                    navigateMenu(menu, direction);
+                }
                 e.preventDefault();
                 return;
             }
@@ -7946,11 +8930,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             });
         }
 
-        document.getElementById('platformPC').addEventListener('click', () => choosePlatform('pc'));
-        document.getElementById('platformMobile').addEventListener('click', () => choosePlatform('mobile'));
+        for (const option of platformChoices) {
+            option.addEventListener('click', () => {
+                const previous = platformPreference;
+                setPlatformPreference(option.dataset.platformChoice);
+                enterPreferredPlatform('optionsPage', previous);
+            });
+        }
         document.getElementById('cancelRotate').addEventListener('click', () => {
-            waitingForLandscape = false;
-            showArcadePage('platformPage', false);
+            const pending = waitingForLandscape;
+            waitingForLandscape = null;
+            if (pending?.destination === 'optionsPage') setPlatformPreference(pending.previousPreference);
+            showArcadePage(pending?.destination === 'optionsPage' ? 'optionsPage' : 'attractPage', false);
+            syncMobileOrientation();
         });
         landscape.addEventListener('change', syncMobileOrientation);
         document.addEventListener('fullscreenchange', updateFullscreenControl);
@@ -7979,7 +8971,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         document.getElementById('mobileResume').addEventListener('click', () => setPaused(false));
         document.getElementById('mobileRetry').addEventListener('click', startGame);
         mobileBack.addEventListener('click', () => {
-            if (pageTransition || rotationBlocked) return;
+            if (pageTransition || rotationBlocked || coinDeparture) return;
             const page = arcadeScreen.querySelector('.screen-page.active');
             if (page === battlePage) {
                 if (paused || gameOver) {
@@ -7987,13 +8979,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     else leaveBattle();
                 } else setPaused(true);
             } else if (page.id === 'mainMenuPage') {
-                showArcadePage('platformPage');
+                showArcadePage('attractPage');
             } else {
                 page.querySelector('#setupBack, [data-back], #menuQuit')?.click();
             }
         });
 
         window.addEventListener('pagehide', saveEndlessScore);
+        mainMenuList.addEventListener('pointermove', event => {
+            if (event.pointerType === 'touch') return;
+            const button = event.target.closest('.pixel-button');
+            if (!button) return;
+            if (mainMenuList.dataset.input !== 'pointer') mainMenuList.dataset.input = 'pointer';
+            if (document.activeElement !== button) button.focus({ preventScroll: true });
+        }, { passive: true });
+        mainMenuList.addEventListener('keydown', event => {
+            if (event.key === 'Tab') mainMenuList.dataset.input = 'keyboard';
+        });
         window.addEventListener('keydown', (e) => keyHandler(e, true));
         window.addEventListener('keyup', (e) => keyHandler(e, false));
         window.addEventListener('blur', () => {
@@ -8013,10 +9015,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let nextDrawTime = null;
         let updateAccumulator = 0;
         function loop(timestamp) {
+            const wasBlack = coinDeparture?.blackSince != null;
+            updateCoinDeparture(timestamp);
             if (attractPage.classList.contains('active')) drawAttractScene(timestamp);
             const elapsed = previousFrameTime === null ? 0 : Math.min(timestamp - previousFrameTime, 100);
             previousFrameTime = timestamp;
-            if (paused || rotationBlocked) {
+            if (paused || rotationBlocked || wasBlack || coinDeparture?.blackSince != null) {
                 updateAccumulator = 0;
             } else {
                 updateAccumulator += elapsed;
@@ -8029,7 +9033,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (timestamp + 0.25 >= nextDrawTime) {
                 const missedDraws = Math.floor(Math.max(0, timestamp - nextDrawTime) / RENDER_STEP_MS);
                 nextDrawTime += (missedDraws + 1) * RENDER_STEP_MS;
-                if (battlePage.classList.contains('active') || battlePage.classList.contains('crt-in')) {
+                if (coinBlackout.hidden && (battlePage.classList.contains('active') || battlePage.classList.contains('crt-in'))) {
                     const warningSubframe = Math.max(0, updateAccumulator / FIXED_STEP_MS);
                     const warningBlend = bossWarningActive && bossWarningTimer > 0 && !gameOver
                         ? ((bossWarningTimer - 1) % BOSS_WARNING_BATTLE_STEP + warningSubframe)
