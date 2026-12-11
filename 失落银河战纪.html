@@ -169,7 +169,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             width: min(790px, 96vw);
             max-width: 790px;
             max-height: 960px;
-            transform: scale(var(--camera-scale, 1));
+            transform: translate(var(--camera-x, 0px), var(--camera-y, 0px)) scale(var(--camera-scale, 1));
             transition: max-width .22s steps(12, end), max-height .22s steps(12, end), transform .58s cubic-bezier(.26, .02, .19, 1);
             height: min(960px, 96vh);
             display: grid;
@@ -6363,20 +6363,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             syncMobileOrientation();
         }
 
-        function fitBattleCabinet() {
+        function frameBattleScreen() {
             if (platform === 'mobile') return;
-            const {offsetWidth, offsetHeight} = cabinetBody;
-            if (!offsetWidth || !offsetHeight) return;
-            const {clientWidth, clientHeight} = arcadeCabinet;
-            const zoom = Math.min(clientWidth * .98 / offsetWidth, clientHeight * .96 / offsetHeight);
+            const screen = arcadeScreen.getBoundingClientRect();
+            const cabinet = cabinetBody.getBoundingClientRect();
+            const currentScale = cabinet.width / cabinetBody.offsetWidth;
+            if (!currentScale || !screen.width || !screen.height) return;
+            const marginX = Math.min(20, arcadeCabinet.clientWidth * 0.04);
+            const marginY = Math.min(20, arcadeCabinet.clientHeight * 0.04);
+            const zoom = Math.min((arcadeCabinet.clientWidth - marginX * 2) / screen.width,
+                (arcadeCabinet.clientHeight - marginY * 2) / screen.height) * currentScale;
+            const centerX = (screen.left + screen.width / 2 - cabinet.left - cabinet.width / 2) / currentScale;
+            const centerY = (screen.top + screen.height / 2 - cabinet.top - cabinet.height / 2) / currentScale;
             cabinetBody.style.setProperty('--camera-scale', zoom);
+            cabinetBody.style.setProperty('--camera-x', `${-centerX * zoom}px`);
+            cabinetBody.style.setProperty('--camera-y', `${-centerY * zoom}px`);
         }
 
         function refreshBattleCamera() {
-            if (arcadeScreen.querySelector('.battle-page.active:not(.crt-out)')) fitBattleCabinet();
+            if (arcadeScreen.querySelector('.battle-page.active:not(.crt-out)')) frameBattleScreen();
         }
 
-        new ResizeObserver(refreshBattleCamera).observe(cabinetBody);
+        new ResizeObserver(refreshBattleCamera).observe(arcadeScreen);
         window.addEventListener('resize', refreshBattleCamera);
 
         function showArcadePage(pageId, scan = true) {
@@ -6400,7 +6408,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 shipLayout.querySelector('.is-confirming')?.classList.remove('is-confirming');
             }
             if (current.id === 'battlePage') {
-                cabinetBody.style.removeProperty('--camera-scale');
+                for (const property of ['--camera-scale', '--camera-x', '--camera-y']) cabinetBody.style.removeProperty(property);
             }
             const finish = () => {
                 current.classList.remove('active', 'crt-out');
@@ -6417,7 +6425,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     exitMobileFullscreen();
                 }
                 updateMobileControls();
-                if (next.id === 'battlePage') fitBattleCabinet();
+                if (next.id === 'battlePage') frameBattleScreen();
                 else if (next.id === 'shipPage') shipLayout.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
                 else menuControls(next)[0]?.focus({ preventScroll: true });
             };
