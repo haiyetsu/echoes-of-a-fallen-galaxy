@@ -175,33 +175,89 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             display: grid;
             grid-template-rows: 112px minmax(0, 1fr) 112px;
             padding: 18px 34px 24px;
-            border: 8px solid #f0e9c8;
-            background: #d7d0af;
-            box-shadow: 0 0 0 8px #777354, 0 22px 0 #5d5a45, 0 36px 100px #05050c;
-            clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+            border: 8px solid #f4ead1;
+            background: linear-gradient(90deg, #a99576 0 4%, #c8b799 4% 8%, #e8dcc2 8% 92%, #c1ab88 92% 96%, #998064 96%);
+            box-shadow: inset 0 2px #fff6dd, inset 0 -5px #a38a6b;
+            clip-path: polygon(6% 0, 94% 0, 96.5% 12%, 96% 17%, 97.5% 82%, 98.5% 82%, 98.5% 85%, 100% 85%, 100% 97%, 99% 97%, 99% 99%, 98% 99%, 98% 100%, 2% 100%, 2% 99%, 1% 99%, 1% 97%, 0 97%, 0 85%, 1.5% 85%, 1.5% 82%, 2.5% 82%, 4% 17%, 3.5% 12%);
+        }
+        .arcade-cabinet:not([data-platform="mobile"]) .cabinet-body::before {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            inset: 0 0 auto;
+            height: 18%;
+            background:
+                repeating-linear-gradient(0deg, #361a1b32 0 1px, transparent 1px 4px),
+                repeating-linear-gradient(90deg, #ffe2a72f 0 1px, transparent 1px 4px),
+                linear-gradient(#e99b59 0 29%, #d48245 29% 63%, #b36136 63% 89%, #86432d 89%);
+            box-shadow: inset 0 3px #ffcd8a, inset 0 -4px #693c31;
         }
         @media (prefers-reduced-motion: reduce) {
             .cabinet-body { transition: none; }
         }
         .cabinet-marquee {
+            position: relative;
             display: grid;
             place-items: center;
             color: #d9e2ff;
             text-align: center;
-            font-size: calc(clamp(18px, 3.4vw, 34px) * var(--game-font-scale, 1)); text-transform: uppercase; text-wrap: balance; padding-inline: 12px;
+            font-size: calc(clamp(14px, min(2.65vw, 4.3dvh), 33px) * var(--game-font-scale, 1));
+            text-transform: uppercase;
+            text-wrap: balance;
+            padding: 2px 12px 7px;
+            margin-inline: clamp(7px, 1.2vw, 15px);
             font-weight: 900;
             line-height: 1;
-            text-shadow: 4px 4px 0 #131027, -2px -2px 0 #6477d3;
-            background: repeating-linear-gradient(90deg, #10152d 0 12px, #18234d 12px 24px);
-            border: 5px solid #a49d7e;
+            text-shadow: 2px 3px #080e26, -1px -2px #6c80b7;
+            background:
+                conic-gradient(at 2px 2px, transparent 75%, #a2c0eb8c 0) 5px 8px / 49px 31px,
+                conic-gradient(at 2px 2px, transparent 75%, #b3cff160 0) 22px 14px / 71px 37px,
+                linear-gradient(162deg, transparent 32%, #5076af30 32% 36%, #5076af4d 36% 47%, #b1d1f322 47% 51%, transparent 51%),
+                linear-gradient(#111b36 0 20%, #18274b 20% 41%, #233968 41% 72%, #18274b 72% 88%, #10162e 88%);
+            border: 4px solid #ddd0b2;
+            border-color: #fff3da #cfb993 #ad9472 #ebd9b8;
+            box-shadow: inset 0 0 0 2px #0a142c, inset 0 -6px #111a32, 0 3px #7b604e;
         }
-        .cabinet-marquee small { display: block; margin-top: 3px; color: #ffc857; font-size: calc(clamp(13px, 1.8vw, 16px) * var(--game-font-scale, 1)); text-shadow: 2px 2px #131027; }
+        .cabinet-marquee small {
+            display: block;
+            margin-top: 5px;
+            color: #ffce82;
+            font-size: calc(clamp(9px, min(1.5vw, 2.5dvh), 14px) * var(--game-font-scale, 1));
+            letter-spacing: .08em;
+            text-shadow: 2px 2px #131027;
+        }
         .cabinet-bezel {
             min-height: 0;
             padding: 18px;
             background: #222333;
             border: 8px solid #a7a083;
             box-shadow: inset 0 0 0 4px #55556b, inset 0 0 22px #070710;
+        }
+        .arcade-cabinet:not([data-platform="mobile"]) .cabinet-bezel {
+            position: relative;
+            padding-inline: clamp(15px, 2.4vw, 31px);
+            background: linear-gradient(#29344a 0 5%, #1c2538 5% 11%, #121a2a 11% 89%, #1c2538 89% 95%, #29334b 95%);
+            border-color: #f3e8d0 #c8b391 #a68e70 #e7d7bc;
+            box-shadow: inset 0 0 0 3px #060910, inset 0 0 0 5px #394155;
+        }
+        .arcade-cabinet:not([data-platform="mobile"]) .cabinet-bezel::before,
+        .arcade-cabinet:not([data-platform="mobile"]) .cabinet-bezel::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            top: 34%;
+            height: 34%;
+            width: clamp(7px, 1.25vw, 16px);
+            background: repeating-linear-gradient(#211d20 0 2px, #776a59 2px 3px, #d1c0a2 3px 5px);
+            border: 2px solid #b5a389;
+            border-color: #ded0b9 #9c896f #9c896f #ded0b9;
+            box-shadow: 0 0 0 1px #5e5347;
+        }
+        .cabinet-bezel::before { left: -6px; }
+        .cabinet-bezel::after { right: -6px; }
+        .arcade-cabinet:not([data-platform="mobile"]) .arcade-screen {
+            border-color: #647ea2;
+            box-shadow: 0 0 0 2px #030710, 0 0 9px #526d9c88, inset 0 0 25px #6c80c580;
         }
         .arcade-screen {
             position: relative;
@@ -223,27 +279,74 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .42) 3px 4px);
         }
         .cabinet-controls {
+            --stepped-cap: polygon(20% 0, 80% 0, 80% 12%, 92% 12%, 92% 25%, 100% 25%, 100% 75%, 92% 75%, 92% 88%, 80% 88%, 80% 100%, 20% 100%, 20% 88%, 8% 88%, 8% 75%, 0 75%, 0 25%, 8% 25%, 8% 12%, 20% 12%);
             position: relative;
-            display: flex;
-            justify-content: center;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: center;
-            gap: 14px;
-            margin: 12px auto 0;
-            width: 86%;
-            background: #172b84;
-            border: 5px solid #8592bd;
-            box-shadow: 0 5px #434d79;
+            gap: clamp(4px, 2vw, 34px);
+            margin: 7px auto 0;
+            width: 100%;
+            padding: 0 23% 6px 9%;
         }
-        .cabinet-inputs { display: flex; align-items: center; gap: clamp(3px, 1vw, 14px); }
-        .cabinet-stick { width: clamp(10px, 1.8vw, 23px); height: min(48px, 5dvh); position: relative; }
-        .cabinet-stick::before { content: ""; position: absolute; width: 54%; height: 68%; left: 23%; bottom: 0; background: #202034; }
-        .cabinet-stick::after { content: ""; position: absolute; width: 100%; aspect-ratio: 1; top: 0; background: #e94750; box-shadow: 3px 3px #912531; }
+        .cabinet-controls::before,
+        .cabinet-controls::after {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            content: "";
+            pointer-events: none;
+        }
+        .cabinet-controls::before {
+            background: linear-gradient(#fff1d6 0 10%, #daccaf 10% 80%, #fcf0d6 80% 86%, #a59176 86% 96%, #6c513f 96%);
+            clip-path: polygon(4% 0, 96% 0, 100% 82%, 100% 92%, 98% 100%, 2% 100%, 0 92%, 0 82%);
+        }
+        .cabinet-controls::after {
+            inset: 3px 3% 19%;
+            background:
+                linear-gradient(161deg, transparent 34%, #4b749441 34% 42%, #3e678830 42% 55%, #32546d28 55% 59%, transparent 59%),
+                repeating-linear-gradient(0deg, #121c30 0 4px, #162338 4px 6px);
+            border-block: 2px solid #0c1221;
+            clip-path: polygon(2.6% 0, 97.4% 0, 100% 100%, 0 100%);
+        }
+        .cabinet-inputs { display: flex; align-items: center; justify-content: center; gap: clamp(4px, 1.4vw, 20px); }
+        .cabinet-stick { position: relative; width: clamp(12px, min(2.6vw, 4dvh), 27px); height: clamp(18px, 4.5dvh, 43px); flex: none; }
+        .cabinet-stick::before {
+            content: "";
+            position: absolute;
+            inset: 30% 0 0;
+            background:
+                linear-gradient(90deg, #59637a 0 28%, #f0e2cf 28% 56%, #3c4656 56%) top center / 24% 75% no-repeat,
+                linear-gradient(#29364c 0 50%, #728094 50%) bottom 2px center / 76% 25% no-repeat,
+                linear-gradient(#0a111f 0 50%, #111d31 50%) bottom / 100% 28% no-repeat;
+        }
+        .cabinet-stick::after {
+            content: "";
+            position: absolute;
+            width: 78%;
+            aspect-ratio: 1;
+            top: 0;
+            left: 11%;
+            clip-path: var(--stepped-cap);
+            background:
+                linear-gradient(#ffcbc0 0 58%, #f28c80 58%) 23% 22% / 25% 27% no-repeat,
+                linear-gradient(#eb796e 0 24%, #d9474d 24% 72%, #a8313f 72% 87%, #702535 87%);
+            box-shadow: inset 0 0 0 1px #7e2a36;
+        }
+        .cabinet-button-bank {
+            --button-width: clamp(7px, min(2vw, 3.5dvh), 23px);
+            display: grid;
+            grid-template-columns: repeat(3, var(--button-width));
+            gap: clamp(2px, .4vw, 5px);
+        }
         .cabinet-button {
-            width: clamp(8px, 1.8vw, 24px);
-            height: clamp(8px, 2.5dvh, 18px);
-            background: #ffcf39;
-            border: 2px solid #a57814;
-            box-shadow: 2px 3px #493c29;
+            height: calc(var(--button-width) * .62);
+            clip-path: var(--stepped-cap);
+            background:
+                linear-gradient(#fff1a8 0 100%) 30% 23% / 45% 14% no-repeat,
+                linear-gradient(#f9d27a 0 23%, #ffc44c 23% 68%, #c78228 68% 86%, #794b23 86%);
+            box-shadow: inset 0 0 0 1px #83501d;
         }
         .screen-page { position: absolute; inset: 0; isolation: isolate; display: none; overflow: auto; scrollbar-width: none; padding: clamp(16px, 3vw, 32px); }
         .screen-page::-webkit-scrollbar { display: none; }
@@ -745,6 +848,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         :lang(zh-Hant) .pixel-button, :lang(zh-Hant) .pause-menu-exit { letter-spacing: .055em; }
         :lang(zh-Hant) .pixel-title, :lang(zh-Hant) .campaign-result-title { letter-spacing: .065em; }
         .menu-list { width: min(380px, 90%); display: grid; gap: 16px; margin: auto; }
+        .arcade-cabinet:not([data-platform="mobile"]) #mainMenuPage { padding-block: clamp(10px, 2dvh, 24px); }
+        .arcade-cabinet:not([data-platform="mobile"]) #mainMenuPage > .pixel-subtitle { margin-bottom: 8px; }
+        .arcade-cabinet:not([data-platform="mobile"]) .menu-list { gap: clamp(8px, 1.2dvh, 12px); }
+        .arcade-cabinet:not([data-platform="mobile"]) .menu-list .pixel-button {
+            min-height: clamp(32px, 5.8dvh, 54px);
+            padding-block: 4px;
+        }
         .menu-list .pixel-button {
             position: relative;
             isolation: isolate;
@@ -970,6 +1080,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .leaderboard-list li:first-child { color: #ffeb58; }
         .option-row { display: flex; align-items: center; justify-content: space-between; gap: clamp(8px, 2vw, 20px); padding: clamp(10px, 2vh, 18px) 8px; color: #e3eaff; border-bottom: 2px solid #3c4a8d; font-size: calc(clamp(16px, 2.6vw, 22px) * var(--game-font-scale, 1)); font-weight: 800; }
         .option-row input { width: 24px; height: 24px; accent-color: #e44e90; flex: none; }
+        .option-row input[type="range"] { width: clamp(80px, 25vw, 180px); }
         .language-option { min-height: 36px; padding: 5px 9px; font-size: calc(clamp(14px, 2vw, 18px) * var(--game-font-scale, 1)); }
         .arcade-cabinet[data-platform="mobile"] #optionsPage .option-row {
             padding-block: clamp(4px, 1.6dvh, 9px);
@@ -1263,7 +1374,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 grid-template-rows: min(48px, 10dvh) minmax(0, 1fr) 42px;
             }
             .arcade-cabinet:not([data-platform="mobile"]) .cabinet-bezel { padding: 8px; border-width: 5px; }
-            .cabinet-controls { height: 34px; margin-top: 4px; border-width: 3px; }
+            .cabinet-controls { height: 34px; margin-top: 4px; }
             #attractPage { padding-block: 2px; }
             .attract-content { gap: 3px; }
             .attract-feature { gap: 2px; padding-block: 3px; }
@@ -1341,7 +1452,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                             <strong data-text="campaignLevelTwo">LEVEL 2</strong><span data-text="campaignBossesTwo">BOSSES 4–6</span>
                         </button>
                         <button class="pixel-button campaign-level-card" type="button" data-stage="3">
-                            <strong data-text="campaignLevelThree">LEVEL 3</strong><span data-text="campaignBossesThree">BOSSES 7–9</span>
+                            <strong data-text="campaignLevelThree">LEVEL 3</strong><span data-text="campaignBossesThree">BOSSES 5–7</span>
+                        </button>
+                        <button class="pixel-button campaign-level-card" type="button" data-stage="4">
+                            <strong data-text="campaignLevelFour">LEVEL 4</strong><span data-text="campaignBossesFour">BOSSES 6–8</span>
+                        </button>
+                        <button class="pixel-button campaign-level-card" type="button" data-stage="5">
+                            <strong data-text="campaignLevelFive">LEVEL 5</strong><span data-text="campaignBossesFive">BOSSES 7–9</span>
+                        </button>
+                        <button class="pixel-button campaign-level-card" type="button" data-stage="6">
+                            <strong data-text="campaignLevelSix">LEVEL 6</strong><span data-text="campaignBossesSix">BOSSES 8–10</span>
+                        </button>
+                        <button class="pixel-button campaign-level-card" type="button" data-stage="7">
+                            <strong data-text="campaignLevelSeven">LEVEL 7</strong><span data-text="campaignBossesSeven">BOSSES 9–11</span>
                         </button>
                     </div>
                 </section>
@@ -1378,6 +1501,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         <button class="pixel-button" type="button" data-leaderboard="campaign1" aria-pressed="true" aria-controls="leaderboardList" data-text="campaignLevelOne">LEVEL 1</button>
                         <button class="pixel-button secondary" type="button" data-leaderboard="campaign2" aria-pressed="false" aria-controls="leaderboardList" data-text="campaignLevelTwo">LEVEL 2</button>
                         <button class="pixel-button secondary" type="button" data-leaderboard="campaign3" aria-pressed="false" aria-controls="leaderboardList" data-text="campaignLevelThree">LEVEL 3</button>
+                        <button class="pixel-button secondary" type="button" data-leaderboard="campaign4" aria-pressed="false" aria-controls="leaderboardList" data-text="campaignLevelFour">LEVEL 4</button>
+                        <button class="pixel-button secondary" type="button" data-leaderboard="campaign5" aria-pressed="false" aria-controls="leaderboardList" data-text="campaignLevelFive">LEVEL 5</button>
+                        <button class="pixel-button secondary" type="button" data-leaderboard="campaign6" aria-pressed="false" aria-controls="leaderboardList" data-text="campaignLevelSix">LEVEL 6</button>
+                        <button class="pixel-button secondary" type="button" data-leaderboard="campaign7" aria-pressed="false" aria-controls="leaderboardList" data-text="campaignLevelSeven">LEVEL 7</button>
                         <button class="pixel-button secondary" type="button" data-leaderboard="endless" aria-pressed="false" aria-controls="leaderboardList" data-text="endlessScores">ENDLESS SCORES</button>
                     </div>
                     <ol class="leaderboard-list" id="leaderboardList" tabindex="0"></ol>
@@ -1388,6 +1515,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <div class="setup-column" style="margin:auto;width:min(520px,100%)">
                         <label class="option-row"><span data-text="scanlines">CRT SCANLINES</span> <input id="scanlineOption" type="checkbox" checked=""></label>
                         <label class="option-row"><span data-text="screenGlow">SCREEN GLOW</span> <input id="glowOption" type="checkbox" checked=""></label>
+                        <label class="option-row"><span data-text="musicVolume">MUSIC VOLUME</span> <input id="musicVolumeOption" type="range" min="0" max="100" value="65"></label>
+                        <label class="option-row"><span data-text="musicMute">MUTE MUSIC</span> <input id="musicMuteOption" type="checkbox"></label>
                         <div class="option-row"><span id="languageLabel" data-text="language">LANGUAGE</span><button class="pixel-button language-option" id="languageOption" type="button" aria-labelledby="languageLabel languageOption">繁體中文 / EN</button></div>
                         <div class="option-row">
                             <span id="platformLabel" data-text="choosePlatform">CONTROL PLATFORM</span>
@@ -1490,7 +1619,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <div class="cabinet-controls">
             <div class="cabinet-inputs" aria-hidden="true">
-                <div class="cabinet-stick"></div><i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i><div class="cabinet-stick"></div>
+                <div class="cabinet-stick"></div>
+                <div class="cabinet-button-bank">
+                    <i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i>
+                    <i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i>
+                </div>
+            </div>
+            <div class="cabinet-inputs" aria-hidden="true">
+                <div class="cabinet-stick"></div>
+                <div class="cabinet-button-bank">
+                    <i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i>
+                    <i class="cabinet-button"></i><i class="cabinet-button"></i><i class="cabinet-button"></i>
+                </div>
             </div>
             <div class="coin-station" id="coinStation">
                 <canvas class="insert-coin" id="insertCoin" width="12" height="12" aria-hidden="true"></canvas>
@@ -1647,9 +1787,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             selectCampaignLevel: ['選擇關卡', 'SELECT LEVEL'],
             campaignLevelOne: ['關卡 1', 'LEVEL 1'], campaignLevelTwo: ['關卡 2', 'LEVEL 2'],
             campaignBossesOne: ['首領 1–3', 'BOSSES 1–3'], campaignBossesTwo: ['首領 4–6', 'BOSSES 4–6'],
-            campaignLevelThree: ['關卡 3', 'LEVEL 3'], campaignBossesThree: ['首領 7–9', 'BOSSES 7–9'],
+            campaignLevelThree: ['關卡 3', 'LEVEL 3'], campaignBossesThree: ['首領 5–7', 'BOSSES 5–7'],
+            campaignLevelFour: ['關卡 4', 'LEVEL 4'], campaignBossesFour: ['首領 6–8', 'BOSSES 6–8'],
+            campaignLevelFive: ['關卡 5', 'LEVEL 5'], campaignBossesFive: ['首領 7–9', 'BOSSES 7–9'],
+            campaignLevelSix: ['關卡 6', 'LEVEL 6'], campaignBossesSix: ['首領 8–10', 'BOSSES 8–10'],
+            campaignLevelSeven: ['關卡 7', 'LEVEL 7'], campaignBossesSeven: ['首領 9–11', 'BOSSES 9–11'],
             stageClear: ['關卡完成', 'LEVEL CLEAR'],
-            campaignCard: ['三個關卡\n擊敗九名首領\n挑戰通關時間', '3 LEVELS\nDEFEAT 9 BOSSES\nRECORD YOUR TIME'],
+            campaignCard: ['七個關卡\n擊敗二十一名首領\n挑戰通關時間', '7 LEVELS\nDEFEAT 21 BOSSES\nRECORD YOUR TIME'],
             endlessCard: ['無盡生存\n堅持下去\n挑戰最高分', 'ENDLESS SURVIVAL\nKEEP GOING\nBEAT YOUR RECORD'],
             ready: ['玩家一號，準備就緒', 'READY PLAYER ONE'], controls: ['操作說明', 'GAME CONTROLS'],
             moveShip: ['移動戰機（方向鍵亦可）', 'MOVE SHIP (ARROW KEYS ALSO WORK)'], holdFire: ['按住連射', 'HOLD TO FIRE'],
@@ -1661,6 +1805,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             leaderboardMode: ['排行榜類別', 'Leaderboard mode'], endlessScores: ['無盡模式分數', 'ENDLESS SCORES'],
             noEndlessRecords: ['尚無無盡模式紀錄', 'NO ENDLESS RECORDS'], noCampaignRecords: ['尚無戰役紀錄', 'NO CAMPAIGN RECORDS'], pilot: ['飛行員', 'PILOT'],
             scanlines: ['CRT 掃描線', 'CRT SCANLINES'], screenGlow: ['螢幕光暈', 'SCREEN GLOW'],
+            musicVolume: ['音樂音量', 'MUSIC VOLUME'], musicMute: ['音樂靜音', 'MUTE MUSIC'],
             optionsSaved: ['設定儲存在這部裝置', 'OPTIONS SAVE ON THIS DEVICE'], language: ['語言', 'LANGUAGE'],
             battle: ['戰鬥畫面', 'Battle screen'], paused: ['⏸ 暫停', '⏸ PAUSED'], pause: ['暫停', 'PAUSE'],
             resume: ['按空白鍵繼續', 'PRESS SPACE TO RESUME'], exitToMenu: ['返回主選單', 'EXIT TO MAIN MENU'],
@@ -1802,6 +1947,53 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return sprite;
         }
 
+        const pixelNoise = index => ((Math.imul(index + 1, 2654435761) >>> 0) % 1009) / 1009;
+
+        function createDistantPlanet(ringed) {
+            return createSprite(48, ctx => {
+                const colors = ringed ? ['#152039','#233453','#354468','#4d5675','#65748f','#8796ad'] :
+                    ['#1b203b','#2b304c','#3e405e','#524b68','#695a75','#847590'];
+                const paintRings = frontHalf => {
+                    for (let y = 12; y < 37; y++) {
+                        for (let x = 1; x < 47; x++) {
+                            const rx = x - 24, ry = y - 24;
+                            const across = rx * .96 - ry * .28;
+                            const depth = ry * .96 + rx * .28;
+                            if ((depth >= 0) !== frontHalf) continue;
+                            const distance = (across / 22) ** 2 + (depth / 6.8) ** 2;
+                            if (distance < .50 || distance > 1 || (distance > .66 && distance < .76)) continue;
+                            ctx.fillStyle = distance > .91 ? '#43577a' : frontHalf ? '#697e9b' : '#3e5374';
+                            ctx.fillRect(x, y, 1, 1);
+                        }
+                    }
+                };
+                if (ringed) paintRings(false);
+                for (let y = 11; y <= 37; y++) {
+                    for (let x = 11; x <= 37; x++) {
+                        const nx = (x - 24) / 13;
+                        const ny = (y - 24) / 13;
+                        const distance = nx * nx + ny * ny;
+                        if (distance > 1) continue;
+                        const eye = Math.sqrt(1 - distance);
+                        const light = .65 * eye - .56 * nx - .47 * ny;
+                        const texture = ringed ? .09 * Math.sin(y * 1.43 + x * .18 + eye * 3) :
+                            .12 * Math.cos(x * .9 - y * .72) * Math.sin(y * .83);
+                        const level = Math.floor((light + texture + pixelNoise(x + y * 48) * .11) * 6);
+                        ctx.fillStyle = colors[Math.max(0, Math.min(colors.length - 1, level))];
+                        ctx.fillRect(x, y, 1, 1);
+                    }
+                }
+                if (ringed) paintRings(true);
+            });
+        }
+
+        function softenSprite(sprite, blur) {
+            return createSprite(sprite.width, ctx => {
+                ctx.filter = 'blur(' + blur + 'px)';
+                ctx.drawImage(sprite, 0, 0);
+            });
+        }
+
         const empIcon = createSprite(18, spriteCtx => {
             const pixels = [
                 '..CC.CC..',
@@ -1830,34 +2022,240 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         backgroundSprite.width = W;
         backgroundSprite.height = H;
         const backgroundCtx = backgroundSprite.getContext('2d');
-        backgroundCtx.save();
-        backgroundCtx.strokeStyle = "#26304a";
-        backgroundCtx.lineWidth = 1.2;
-        backgroundCtx.globalAlpha = 0.5;
-        for (let x = 0; x <= W; x += BACKGROUND_GRID_SIZE) {
-            backgroundCtx.beginPath();
-            backgroundCtx.moveTo(x, 0);
-            backgroundCtx.lineTo(x, H);
-            backgroundCtx.strokeStyle = (x / BACKGROUND_GRID_SIZE) % 2 === 0 ? "#2f3a5a" : "#1a2338";
-            backgroundCtx.stroke();
-        }
-        for (let y = 0; y <= H; y += BACKGROUND_GRID_SIZE) {
-            backgroundCtx.beginPath();
-            backgroundCtx.moveTo(0, y);
-            backgroundCtx.lineTo(W, y);
-            backgroundCtx.strokeStyle = (y / BACKGROUND_GRID_SIZE) % 2 === 0 ? "#2f3a5a" : "#1a2338";
-            backgroundCtx.stroke();
-        }
-        backgroundCtx.fillStyle = "#b7c9ff";
         for (let i = 0; i < 70; i++) {
             if (i % 3 === 0) continue;
             const sx = (i * 31) % W, sy = (i * 17) % H;
-            backgroundCtx.globalAlpha = 0.3 + 0.3 * Math.sin(i);
-            backgroundCtx.beginPath();
-            backgroundCtx.arc(sx, sy, 1 + i % 3, 0, Math.PI * 2);
-            backgroundCtx.fill();
+            const intensity = 0.3 + 0.3 * Math.sin(i);
+            backgroundCtx.fillStyle = `rgb(${Math.round(11 + 172 * intensity)}, ${Math.round(14 + 187 * intensity)}, ${Math.round(26 + 229 * intensity)})`;
+            const size = i % 3 + 1;
+            backgroundCtx.fillRect(sx, sy, size, size);
         }
-        backgroundCtx.restore();
+
+        const wreckPalette = {
+            D: '#24293b', S: '#455269', M: '#697e91', L: '#a3b3bd',
+            W: '#e1dfcc', B: '#4c67a2', C: '#819ad3', R: '#ae6650', Y: '#e3b576'
+        };
+        const campaignWreckSprites = Object.values({
+            fighter: [
+                '.........L......', '........LWS.....', '.......LWWMS....', '.......LWDBS....',
+                '...M..LLWDBM....', '..SLMSLWRDSS....', '.SLYLWLWMMRL.S..', '.SSMWLWRRLRLSS..',
+                '..SSMMWLLMWSMS..', '...DSSMLLWLMMS..', '.....DSSLDMSSD..', '......SMLDS.....',
+                '......SBS.D.....', '......SD........'
+            ],
+            satellite: [
+                '...........SS...', '..........SL....', '..MCMC...SL.....', '..BDBDS..LMS....',
+                '..MCMCM.WWMM....', '..BDBDBMLYWLS...', '..MCMCMWLLWLM...', '....SDMLDMLWD...',
+                '......SLLMLRS...', '......SDMSMDBMS.', '.......SMSMCBDS.', '........SSMDBCM.',
+                '...........SBSM.', '............SS..'
+            ],
+            stationRing: [
+                '.....MLLLS......', '...SMWLLWWLS....', '..SMLMSSSLWWS...', '.SMLSS...SMLRS..',
+                '.MLLS..S..SLWS..', '.WLS..ML...SLS..', '.MLMSMMM....S...', '.SMWMSLS........',
+                '..SWLRM.....SMS.', '..SLWDSS...SLWS.', '...MLWLMS.SLMS..', '....MSWLLWWLS...',
+                '.....SSMLMSS....', '......DSS.......'
+            ],
+            plating: [
+                '................', '....SSSMMLS.....', '....SLWLWLMS....', '...SMLSSSLWLS...',
+                '...SLWSSSWLMS...', '..SMLWMMMLYMS...', '..SLWMLLLWYYS...', '.SMLLWSDSLWRS...',
+                '.SLLWLS.SMWRYS..', '.SMMLLWSSLLLMS..', '..SSYLYLLMLMMS..', '....SSRSLMSS....',
+                '.......SS.......', '................'
+            ],
+            truss: [
+                '.........S......', '........MLS.....', '......SMWLMS....', '.....SMWLSD.....',
+                '....SMWYSM......', '...SMYLS..SM....', '..SMWLS....SS...', '..MLWS....SMMS..',
+                '.SWLS...SMLLS...', '.MLMS.SMLLMS....', '..SMLMLYMS......', '...SMWLMS.......',
+                '....SMMS........', '.....SD.........'
+            ]
+        }).map(rows => createSprite(18, paint => {
+            paint.fillStyle = '#171d2a';
+            rows.forEach((row, y) => {
+                for (let x = 0; x < row.length; x++) {
+                    if (row[x] === '.') continue;
+                    paint.fillRect(x, y + 2, 3, 1);
+                    paint.fillRect(x + 1, y + 1, 1, 3);
+                }
+            });
+            rows.forEach((row, y) => {
+                for (let x = 0; x < row.length; x++) {
+                    if (row[x] === '.') continue;
+                    paint.fillStyle = wreckPalette[row[x]];
+                    paint.fillRect(x + 1, y + 2, 1, 1);
+                }
+            });
+        }));
+
+        const PLANET_NIGHT_COLOR = '#0c101e';
+
+        function createCrateredMoon(lightDepth) {
+            const shades = ['#151d2c', '#28374b', '#38495e', '#4d6076', '#63778a', '#8294a1'];
+            const craters = [[13, 18, 5.8], [23, 10, 2.8], [32, 17, 3.4], [28, 28, 7], [14, 32, 3.4], [36, 34, 2.6]];
+            return createSprite(44, paint => {
+                for (let y = 1; y < 43; y++) {
+                    for (let x = 1; x < 43; x++) {
+                        const nx = (x - 22) / 20.5;
+                        const ny = (y - 22) / 20.5;
+                        const radial = nx * nx + ny * ny;
+                        if (radial > 1) continue;
+                        const light = Math.sqrt(1 - radial) * lightDepth + nx * .92 - ny * .26;
+                        if (light <= 0) {
+                            paint.fillStyle = PLANET_NIGHT_COLOR;
+                            paint.fillRect(x, y, 1, 1);
+                            continue;
+                        }
+                        let shade = light * 6 + pixelNoise(x * 11 + y * 149) * .9;
+                        for (const [cx, cy, radius] of craters) {
+                            if (Math.abs(y - cy) > radius) continue;
+                            const distance = Math.hypot(x - cx, (y - cy) * 1.13);
+                            if (distance < radius * .76) shade -= y > cy ? .9 : 1.7;
+                            else if (distance < radius) shade += y > cy ? 1.15 : -.7;
+                        }
+                        paint.fillStyle = shades[Math.max(0, Math.min(shades.length - 1, Math.floor(shade)))];
+                        paint.fillRect(x, y, 1, 1);
+                    }
+                }
+            });
+        }
+
+        function createOrbitPlanet(colors, surfaceDetail, crescent = false) {
+            return createSprite(300, paint => {
+                const radius = 146;
+                for (let y = 4; y < 296; y++) {
+                    for (let x = 4; x < 296; x++) {
+                        const nx = (x - 150) / radius;
+                        const ny = (y - 150) / radius;
+                        const distance = nx * nx + ny * ny;
+                        if (distance >= 1) continue;
+                        const surface = Math.sqrt(1 - distance);
+                        const light = crescent ? -.62 * surface - nx * .93 - ny * .18 : surface * .69 + nx * .45 - ny * .28;
+                        if (crescent && light <= 0) {
+                            paint.fillStyle = PLANET_NIGHT_COLOR;
+                            paint.fillRect(x, y, 1, 1);
+                            continue;
+                        }
+                        const grain = pixelNoise(x * 487 + y * 251) * .55;
+                        const rim = distance > .973 && light > .2 ? 2 : distance > .94 && light > .2 ? 1 : 0;
+                        const shade = Math.floor(light * 5 + surfaceDetail(x, y) + grain + rim);
+                        paint.fillStyle = colors[Math.min(colors.length - 1, Math.max(0, shade))];
+                        paint.fillRect(x, y, 1, 1);
+                    }
+                }
+            });
+        }
+
+        const stormPlanet = createOrbitPlanet(
+            ['#141a24', '#1a222d', '#202a36', '#26313d', '#2c3844', '#35424e', '#414d58'],
+            (x, y) => {
+                const cloud = Math.sin(y * .115 + x * .044 + Math.sin(x * .094) * 1.6)
+                    + Math.sin(y * .27 - x * .092 + Math.sin(y * .077) * 1.4) * .48;
+                return cloud > .72 ? .9 : cloud < -.85 ? -.58 : 0;
+            }
+        );
+        const iceGiant = createOrbitPlanet(
+            ['#121923', '#181f2a', '#1c2631', '#232e39', '#293640', '#303d47', '#38464f'],
+            (x, y) => {
+                const latitude = y + x * .2 + 17 * Math.sin(x / 71) + 6 * Math.sin(x / 19);
+                return Math.sin(latitude / 13) + .34 * Math.cos(latitude / 3.1 + x / 31);
+            }
+        );
+        const orbitCraters = [[151, 80, 26], [194, 105, 12], [45, 132, 22], [98, 160, 41],
+            [165, 175, 16], [211, 182, 31], [62, 219, 17], [151, 233, 35], [89, 247, 7]];
+        const craterPlanet = createOrbitPlanet(
+            ['#161a22', '#20252c', '#272d36', '#303740', '#39414a', '#414a52', '#4b535b'],
+            (x, y) => {
+                let relief = Math.cos(x / 14 + Math.sin(y / 13)) * .35 + Math.sin((x + y) / 29) * .28;
+                for (const [cx, cy, radius] of orbitCraters) {
+                    if (Math.abs(x - cx) > radius || Math.abs(y - cy) > radius) continue;
+                    const distance = ((x - cx) ** 2 + ((y - cy) * 1.22) ** 2) / radius ** 2;
+                    if (distance < .71) relief -= y < cy ? 1.5 : .9;
+                    else if (distance < 1) relief += y > cy ? 1.2 : -.65;
+                }
+                return relief;
+            },
+            true
+        );
+
+        function createFoggedScenery(sprite, contrast, blur = 0) {
+            return createSprite(sprite.width, paint => {
+                paint.drawImage(sprite, 0, 0);
+                // Change the surface colors without letting objects show through its silhouette.
+                paint.globalCompositeOperation = 'source-atop';
+                if (blur) paint.drawImage(softenSprite(sprite, blur), 0, 0);
+                paint.fillStyle = `rgba(11, 14, 26, ${1 - contrast})`;
+                paint.fillRect(0, 0, sprite.width, sprite.height);
+            });
+        }
+
+        const orbitFlybys = [
+            { sprite: stormPlanet, start: 0, duration: 24, size: 1130, from: [-370, -572], to: [-170, 1172], contrast: .91 },
+            { sprite: iceGiant, start: 24, duration: 33, size: 1900, from: [500, -954], to: [300, 1554], contrast: .86 },
+            { sprite: craterPlanet, start: 58, duration: 24, size: 1270, from: [1090, -644], to: [895, 1244], contrast: .84 }
+        ].map(({ sprite, contrast, ...flyby }) => ({
+            ...flyby,
+            sprite: createFoggedScenery(sprite, contrast),
+            speed: Math.hypot(flyby.to[0] - flyby.from[0], flyby.to[1] - flyby.from[1]) / flyby.duration
+        }));
+        const ORBIT_CYCLE_SECONDS = 101;
+
+        const battleScenery = [
+            { sprite: createFoggedScenery(createCrateredMoon(.15), .29, 1.05), x: .73 * W, y: .18 * H, size: 60, speed: 2.7 },
+            { sprite: createFoggedScenery(createDistantPlanet(true), .26, 1.15), x: .92 * W, y: .47 * H, size: 216, speed: 4.5 },
+            { sprite: createFoggedScenery(createCrateredMoon(-.24), .24, .65), x: -.025 * W, y: .29 * H, size: 354, speed: 6 }
+        ];
+        const flightParticles = Array.from({ length: 56 }, (_, index) => {
+            const depth = pixelNoise(index + 73);
+            return {
+                x: Math.round(5 + pixelNoise(index * 261) * (W - 10)),
+                y: pixelNoise(index * 197 + 86) * H,
+                speed: 20 + depth * 74,
+                size: depth > .83 ? 2 : 1,
+                length: Math.round(2 + depth ** 2 * 13),
+                color: `rgb(${Math.round(20 + depth * 22)}, ${Math.round(27 + depth * 29)}, ${Math.round(40 + depth * 34)})`
+            };
+        });
+        const flightLayers = [...battleScenery, ...flightParticles].sort((a, b) => a.speed - b.speed);
+        let battleBackgroundTime = 0;
+        let firstOrbitPassFromLeft = false;
+
+        function drawOrbitFlyby(flyby, time, phase) {
+            const { sprite, start, duration, size, from, to } = flyby;
+            const progress = (phase - start) / duration;
+            const x = from[0] + (to[0] - from[0]) * progress;
+            const y = from[1] + (to[1] - from[1]) * progress;
+            const evenCycle = Math.floor(time / ORBIT_CYCLE_SECONDS) % 2 === 0;
+            const direction = evenCycle === firstOrbitPassFromLeft ? 1 : -1;
+            ctx.save();
+            ctx.globalAlpha = 1;
+            ctx.translate(Math.round(direction === 1 ? x : W - x), Math.round(y));
+            ctx.scale(direction, 1);
+            ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+            ctx.restore();
+        }
+
+        function drawBattleBackground() {
+            const time = reducedMotion.matches ? 0 : battleBackgroundTime;
+            const orbitTime = reducedMotion.matches ? 12 : time;
+            const phase = orbitTime % ORBIT_CYCLE_SECONDS;
+            let flyby = orbitFlybys.find(({ start, duration }) => phase >= start && phase < start + duration);
+            ctx.save();
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(backgroundSprite, 0, 0);
+            for (const { sprite, x, y, size, speed, color, length } of flightLayers) {
+                if (flyby && speed >= flyby.speed) {
+                    drawOrbitFlyby(flyby, orbitTime, phase);
+                    flyby = null;
+                }
+                if (!sprite) {
+                    const top = (y + time * speed) % (H + length) - length;
+                    ctx.fillStyle = color;
+                    ctx.fillRect(x, Math.round(top), size, length);
+                    continue;
+                }
+                const top = (y + size / 2 + time * speed) % (H + size) - size;
+                ctx.drawImage(sprite, Math.round(x - size / 2), Math.round(top), size, size);
+            }
+            if (flyby) drawOrbitFlyby(flyby, orbitTime, phase);
+            ctx.restore();
+        }
 
         // ----- 游戏状态 -----
         let carX = CAR_INIT_X;
@@ -1875,11 +2273,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let testSkipCooldowns = false;
         let testRebuildFrames = 0;
         const CAMPAIGN_BOSSES_PER_LEVEL = 3;
-        const CAMPAIGN_LEVEL_LABELS = ['campaignLevelOne', 'campaignLevelTwo', 'campaignLevelThree'];
+        const CAMPAIGN_STAGES = [
+            { label: 'campaignLevelOne', firstBoss: 1 },
+            { label: 'campaignLevelTwo', firstBoss: 4 },
+            { label: 'campaignLevelThree', firstBoss: 5, startingDrone: 'normal', laserBosses: [5, 6, 7] },
+            { label: 'campaignLevelFour', firstBoss: 6, laserBosses: [7] },
+            { label: 'campaignLevelFive', firstBoss: 7, startingDrone: 'laser' },
+            { label: 'campaignLevelSix', firstBoss: 8, startingDrone: 'laser' },
+            { label: 'campaignLevelSeven', firstBoss: 9, startingDrone: 'laser', purpleBoss: 10 }
+        ];
+        const CAMPAIGN_LEVEL_LABELS = CAMPAIGN_STAGES.map(stage => stage.label);
         const CAMPAIGN_LEVELS = CAMPAIGN_LEVEL_LABELS.length;
-        const CAMPAIGN_LASER_STAGE = 3;
         let campaignLevel = 1;
         let campaignBossesDefeated = 0;
+        let campaignWreckIndex = 0;
         let campaignElapsedFrames = 0;
         let levelSplashTimer = 0;
         let frameCount = 0;
@@ -2283,7 +2690,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let bossMaxHp = BOSS_INITIAL_HP;
         let bossX = 0;
         let bossY = 60;
-        const BOSS_SIZE = 150;
+        const BOSS_SIZE = 180;
         const bossSprite = new Image();
         let bossPixelSprite;
         let bossWhiteSprite;
@@ -2291,7 +2698,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let bossCrimsonSprite;
         const bossHullPoints = [];
         bossSprite.addEventListener('load', () => {
-            const height = 32;
+            const height = bossSprite.naturalHeight;
             const halfWidth = Math.round(bossSprite.naturalWidth / bossSprite.naturalHeight * height / 2);
             bossPixelSprite = document.createElement('canvas');
             bossPixelSprite.width = halfWidth * 2 + 1;
@@ -2305,14 +2712,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             paint.drawImage(bossPixelSprite, 0, 0, halfWidth, height, 0, 0, halfWidth, height);
 
             const width = bossPixelSprite.width;
-            const pixels = paint.getImageData(0, 0, width, height).data;
+            const hullImage = paint.getImageData(0, 0, width, height);
+            const pixels = hullImage.data;
             const pixelSize = BOSS_SIZE / height;
             for (let y = 0; y < height; y++) {
                 for (let x = 0; x < width; x++) {
                     if (pixels[(y * width + x) * 4 + 3] < 192) continue;
-                    bossHullPoints.push([(x + 0.5 - width / 2) * pixelSize, (y + 0.5 - height / 2) * pixelSize]);
+                    if (x % 2 === 0 && y % 2 === 0) {
+                        bossHullPoints.push([(x + 0.5 - width / 2) * pixelSize, (y + 0.5 - height / 2) * pixelSize]);
+                    }
+                    const i = (y * width + x) * 4;
+                    const across = Math.abs(x - halfWidth);
+                    const litRib = across >= 3 && across <= 13 && (y + 2 * across) % 13 < 2;
+                    const core = across <= 1 && y > 13 && y < 47 && y % 9 < 5;
+                    if (!litRib && !core) continue;
+                    const mix = core ? .76 : .36;
+                    const highlight = core ? [207, 151, 255] : [147, 91, 235];
+                    for (let c = 0; c < 3; c++) pixels[i + c] += (highlight[c] - pixels[i + c]) * mix;
                 }
             }
+            paint.putImageData(hullImage, 0, 0);
             const silhouette = color => {
                 const sprite = document.createElement('canvas');
                 sprite.width = width;
@@ -2364,7 +2783,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let meteorSlowUntil = 0;
         let bossDir = 1;
         let bossSpeed = 0.8;
-        const BOSS_PATROL_Y = 95;
+        const BOSS_PATROL_Y = Math.max(95, Math.ceil(BOSS_SIZE / 2) + 4);
         const BOSS_FIELD_LEVEL = 6;
         const BOSS_FIELD_ACTIVE_FRAMES = 8 * 60;
         const BOSS_FIELD_COOLDOWN_FRAMES = 6 * 60;
@@ -2580,7 +2999,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const size = roll < 0.08 ? 3 : roll < 0.35 ? 2 : 1;
             const radius = BULLET_RADIUS * size;
             const x = radius + 18 + Math.random() * (W - (radius + 18) * 2);
-            bullets.push({ x, y: -radius - 5, radius, hp: size, sprite: createMeteorSprite(),
+            const finalCampaignWave = gameMode === 'campaign' && campaignBossesDefeated === CAMPAIGN_BOSSES_PER_LEVEL - 1;
+            const sprite = finalCampaignWave ? campaignWreckSprites[campaignWreckIndex++ % campaignWreckSprites.length] : createMeteorSprite();
+            bullets.push({ x, y: -radius - 5, radius, hp: size, sprite,
                 angle: Math.random() * Math.PI * 2, rotationSpeed: METEOR_ROTATION_PER_FRAME * (Math.random() < 0.5 ? -1 : 1) });
         }
 
@@ -2845,7 +3266,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (!meteorImpact && bossHasField()) {
                 bossField.flashUntil = frameCount + (isBullet ? 14 : BOSS_FIELD_BLOCK_FRAMES);
                 bossField.bulletFlash = isBullet;
-                if (!isBullet) addBossFieldLaserImpact(x);
+                addBossFieldLaserImpact(x, isBullet);
                 return;
             }
             bossHp = Math.max(tutorial && tutorial.phase !== "bossDefeat" ? 1 : 0, bossHp - damage);
@@ -3134,9 +3555,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 updateScoreDisplay();
                 return;
             }
-            const laserDrop = gameMode === 'campaign' && campaignLevel === CAMPAIGN_LASER_STAGE;
-            const dropsFloatGuns = laserDrop || gameMode === 'infinite' || (gameMode === 'campaign' && campaignBossesDefeated === 1);
-            const purple = gameMode === 'infinite' && bossCount + 1 === PURPLE_DRONE_BOSS_LEVEL;
+            const stage = gameMode === 'campaign' ? CAMPAIGN_STAGES[campaignLevel - 1] : null;
+            const bossLevel = bossCount + 1;
+            const laserDrop = stage?.laserBosses?.includes(bossLevel) ?? false;
+            const purple = stage ? bossLevel === stage.purpleBoss
+                : gameMode === 'infinite' && bossLevel === PURPLE_DRONE_BOSS_LEVEL;
+            const dropsFloatGuns = laserDrop || purple || gameMode === 'infinite' || (stage && campaignBossesDefeated === 1);
             const upgrade = laserDrop || (bossDroneRewardsCollected >= BOSS_DRONE_UPGRADE_PICKUPS &&
                 floatGunSlots.some(slot => slot.normal && !slot.permanentLaser));
             bossReward = dropsFloatGuns ? { x, y, frame: frameCount, purple, upgrade, allowNewPair: laserDrop } : null;
@@ -3367,7 +3791,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if (!bossAtLowHealth() || frameCount < bossDiveNextFrame) return false;
                 bossDivePhase = 'charging';
                 bossDiveTimer = 0;
-                if (usesTrackingBossDive()) aimBossDive(Math.PI);
+                bossDiveAngle = 0;
                 bossDiveNextFrame = frameCount + BOSS_DIVE_INTERVAL;
                 bossIsCharging = false;
                 bossChargeTimer = 0;
@@ -3383,7 +3807,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 return true;
             }
             if (bossDivePhase === 'charging') {
-                if (usesTrackingBossDive()) aimBossDive(Math.PI);
                 if (++bossDiveTimer < BOSS_DIVE_CHARGE_FRAMES) return true;
                 bossDivePhase = 'rushing';
                 bossDiveTimer = 0;
@@ -5454,9 +5877,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (playerFireLockout <= 0 || gameOver || testRebuildFrames > 0) return;
 
             const width = 32;
-            const height = 3;
+            const height = 6;
             const left = Math.max(2, Math.min(W - width - 2, Math.round(playerView.x - width / 2)));
-            const top = Math.min(H - height - 2, Math.round(playerView.y + PLAYER_SPRITE_SIZE / 2 + 4));
+            const top = Math.max(2, Math.min(H - height - 2,
+                Math.round(playerView.y - PLAYER_SPRITE_SIZE / 2 - height - 6)));
             const progress = Math.max(0, Math.min(1, 1 - (playerFireLockout - subframe) / PLAYER_FIRE_LOCKOUT));
             const filled = Math.floor(width * progress);
 
@@ -5756,15 +6180,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return sprite;
         });
 
-        function addBossFieldLaserImpact(x) {
+        function addBossFieldLaserImpact(x, bullet = false) {
             bossField.impacts = bossField.impacts.filter(impact => frameCount - impact.frame < BOSS_FIELD_BLOCK_FRAMES);
-            bossField.impacts.push({ x: Math.max(-95, Math.min(95, x - bossX)), frame: frameCount });
+            bossField.impacts.push({ x: Math.max(-95, Math.min(95, x - bossX)), frame: frameCount, bullet });
             if (bossField.impacts.length > 12) bossField.impacts.shift();
         }
 
         function drawBossFieldLaserImpacts(x, y) {
             ctx.save();
             for (const impact of bossField.impacts) {
+                if (impact.bullet) {
+                    const age = (frameCount - impact.frame) / 14;
+                    if (age >= 1) continue;
+                    ctx.globalAlpha = 1 - age;
+                    for (let i = -2; i <= 2; i++) {
+                        ctx.fillStyle = i % 2 ? '#b996ff' : '#e0f7ff';
+                        ctx.fillRect(Math.round(x + impact.x + i * (2 + 9 * age)),
+                            Math.round(y + 17 + age * (8 + 3 * Math.abs(i))), 3, 3);
+                    }
+                    continue;
+                }
                 const progress = (frameCount - impact.frame) / BOSS_FIELD_BLOCK_FRAMES;
                 if (progress >= 1) continue;
                 const hitX = Math.round(x + impact.x);
@@ -6568,8 +7003,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         function drawPlayerWingTrails(pose, view) {
             if (playerTrail.length < 2) return;
             const latest = playerTrail.at(-1);
-            const previous = playerTrail.at(-2);
-            const stationary = !playerBarrelRoll && latest.x === previous.x && latest.y === previous.y;
+            let stillFrames = 0;
+            if (!playerBarrelRoll) {
+                for (let i = playerTrail.length - 2; i >= 0; i--) {
+                    if (playerTrail[i].x !== latest.x || playerTrail[i].y !== latest.y) break;
+                    stillFrames++;
+                }
+            }
+            const settle = Math.min(1, stillFrames / PLAYER_BANK_FRAMES);
+            const bend = 1 - settle * settle * (3 - 2 * settle);
             const wing = playerShip.wing;
             const opacity = ctx.globalAlpha;
             ctx.fillStyle = '#ffffff';
@@ -6581,8 +7023,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 for (let age = 2; age <= playerTrail.length; age += 2) {
                     const sample = playerTrail[playerTrail.length - age];
                     const past = playerWingPoint(sample, sample.view, wingX, wing.y);
-                    const x = stationary ? start.x : start.x + (past.x - reference.x) * .48 + side * age * .32;
-                    const y = start.y + age * 3.1 + (stationary ? 0 : (past.y - reference.y) * .38);
+                    const x = start.x + (past.x - reference.x) * .48 * bend;
+                    const y = start.y + age * 3.1 + (past.y - reference.y) * .38 * bend;
                     ctx.globalAlpha = opacity * .88 * (1 - (age - 1) / PLAYER_TRAIL_FRAMES) ** 1.5;
                     const steps = Math.max(1, Math.ceil(Math.hypot(x - point.x, y - point.y) / 2));
                     for (let step = 0; step < steps; step++) {
@@ -6596,13 +7038,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ctx.globalAlpha = opacity;
         }
 
-        function drawPlayerExhaust(view, visualFrame, paint = ctx, nozzle = playerShip.exhaust) {
+        function drawPlayerExhaust(view, visualFrame, paint = ctx, nozzle = playerShip.exhaust, boost = 0) {
             for (const side of [-1, 1]) {
                 const outlet = projectPlayerStack(view, nozzle.x * side, nozzle.y, nozzle.z);
                 const x = Math.round(outlet.x);
                 const y = Math.round(outlet.y);
                 const pulse = visualFrame === null ? 0 : Math.sin(Math.floor(visualFrame / 3) * 1.7 + side);
                 const length = 14 + 2 * Math.round(2 * pulse);
+                paint.save();
+                paint.translate(x, y);
+                paint.scale(1 + boost * .35, 1 + boost * 1.2);
+                paint.translate(-x, -y);
                 paint.fillStyle = '#244ed0';
                 paint.fillRect(x - 4, y, 8, 5);
                 paint.fillRect(x - 3, y + 5, 6, 4);
@@ -6616,7 +7062,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 paint.fillRect(x - 1, y + 9, 2, length - 8);
                 paint.fillStyle = '#e5faff';
                 paint.fillRect(x - 1, y + 3, 2, 5);
+                paint.restore();
             }
+        }
+
+        function drawPlayerEntryShockwaves(progress, entryDistance) {
+            ctx.save();
+            for (const start of [.19, .35, .51]) {
+                const age = (progress - start) / (1 - start);
+                if (age <= 0 || age >= 1) continue;
+                const radius = 9 + 48 * (1 - (1 - age) ** 2);
+                const y = carY + entryDistance * (1 - start) ** 2 + 6;
+                ctx.globalAlpha = .85 * Math.min(1, age * 12) * (1 - age) ** 1.45;
+                ctx.fillStyle = '#65aaff';
+                drawPixelEllipse(carX, y, radius, radius * .32, 4);
+                ctx.fillStyle = '#dcf7ff';
+                drawPixelEllipse(carX, y, radius - 2, (radius - 2) * .32, 2);
+            }
+            ctx.restore();
         }
 
         function drawPlayerDefeat(subframe) {
@@ -6723,12 +7186,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 playerView.y += Math.sin(tutorial.time / 33) * 2.8;
             }
             if (tutorial?.phase === "exitFlight") playerView.y = carY - (carY + PLAYER_SPRITE_SIZE) * Math.min(1, tutorial.age / 66) ** 2;
+            let entryProgress = 0;
+            const entryDistance = H + PLAYER_SPRITE_SIZE / 2 - carY;
             if (playerEntryFrames > 0) {
                 const waitingForEntry = pageTransition || levelSplashTimer > 0;
                 const duration = PLAYER_ENTRY_FRAMES;
                 const elapsed = waitingForEntry ? 0 : duration - playerEntryFrames + warningSubframe;
                 const remaining = Math.max(0, 1 - elapsed / duration);
-                playerView.y += (H + PLAYER_SPRITE_SIZE / 2 - carY) * remaining ** 2;
+                entryProgress = 1 - remaining;
+                playerView.y += entryDistance * remaining ** 2;
             }
             const visualFrame = playerDefeat ? frameCount + playerDefeat.elapsed + warningSubframe
                 : warningBlend < 1 ? frameCount - 1 + warningBlend : frameCount;
@@ -6752,18 +7218,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 ctx.scale(zoom, zoom);
                 ctx.translate(-W / 2, -H / 2);
             }
-            ctx.drawImage(backgroundSprite, 0, 0);
-            if (tutorialFlight && !reducedMotion.matches) {
-                ctx.fillStyle = '#8ecfff';
-                for (let i = 0; i < 39; i++) {
-                    const speed = 1.3 + (i % 5) * .7;
-                    const x = 12 + i * 139 % (W - 24);
-                    const y = (i * 79 + visualFrame * speed) % (H + 18) - 14;
-                    ctx.globalAlpha = .10 + (i % 5) * .042;
-                    ctx.fillRect(Math.round(x), Math.round(y), i % 5 === 4 ? 2 : 1, 4 + (i % 5) * 3);
-                }
-                ctx.globalAlpha = 1;
-            }
+            drawBattleBackground();
             if (lingeringIce) {
                 drawFreezeField(lingeringIce.x, lingeringIce.top, 1, 0.42);
                 drawFreezeCracks(lingeringIce, 1 - (lingeringIce.frames - warningSubframe) / FREEZE_CRACK_FRAMES);
@@ -7067,6 +7522,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
 
             // 玩家战机
+            if (!tutorial && !reducedMotion.matches && entryProgress > 0) {
+                drawPlayerEntryShockwaves(entryProgress, entryDistance);
+            }
             if (playerDefeat) {
                 drawPlayerDefeat(warningSubframe);
             } else if (playerShip.sprite.width && testRebuildFrames > 0) {
@@ -7086,7 +7544,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const shakeY = tremor ? Math.round(Math.cos(gravityCaptureAge * 2.7) * 3) : 0;
                 if (!frozen) drawPlayerWingTrails({ x: playerView.x + shakeX, y: playerView.y + shakeY }, view);
                 ctx.translate(playerView.x + shakeX, playerView.y + shakeY);
-                if (!frozen) drawPlayerExhaust(view, reducedMotion.matches ? null : visualFrame);
+                if (!frozen) {
+                    const boost = !tutorial && entryProgress > 0 ? (1 - entryProgress) ** .65 : 0;
+                    drawPlayerExhaust(view, reducedMotion.matches ? null : visualFrame, ctx, playerShip.exhaust, boost);
+                }
                 ctx.shadowColor = playerShip.glow;
                 ctx.shadowBlur = 14;
                 ctx.drawImage(hull, -size / 2, -size / 2, size, size);
@@ -7148,32 +7609,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ctx.fillStyle = "#b7c9f0";
             ctx.font = `${canvasTextSize(16)}px ${canvasPixelFont}`;
             const hudY = row => 38 + row * canvasTextSize(20);
-            ctx.fillText("✦ " + Math.floor(score), 24, hudY(0));
-            const level = getDensityLevel();
-            ctx.fillStyle = "#aabce0";
-            ctx.fillText(`${uiText('density')} Lv.${level}`, 24, hudY(1));
-            ctx.fillStyle = "#aa88dd";
-            ctx.fillText(`${uiText('width')} ${Math.floor(laserWidth / CAR_WIDTH * 10) / 10}×`, 24, hudY(2));
-            ctx.fillStyle = "#ffaa88";
-            ctx.fillText(`${uiText('lanes')} ${bulletChannels}/${MAX_CHANNELS}`, 24, hudY(3));
-            ctx.fillStyle = "#88ddff";
-            ctx.fillText(`${uiText('frozen')} ${frozenTimer > 0 ? (frozenTimer / 60).toFixed(1) + 's' : uiText('none')}`, 24, hudY(4));
-            ctx.fillStyle = "#ff8844";
-            ctx.fillText(`${uiText('bossInterval')} ${(bossBulletInterval / 60).toFixed(1)}s`, 24, hudY(5));
-            ctx.fillStyle = "#ffff88";
-            ctx.fillText(`${uiText('drones')} ${getFloatGunCount()}`, 24, hudY(6));
-            ctx.fillStyle = "#ffdc70";
-            ctx.fillText(`${uiText('fireRate')} ${getPlayerFireRate().toFixed(1)}×`, 24, hudY(7));
-            if (floatLaserTime > 0) {
-                ctx.fillStyle = "#8efad8";
-                ctx.fillText(`${uiText('laserDrones')} ${(floatLaserTime / 60).toFixed(1)}s`, 24, hudY(8));
-            }
-            if (floatStrikeCooldown > 0 || floatStrikeCharge > 0 || floatVolleyFrames > 0) {
-                ctx.fillStyle = floatStrikeCooldown > 0 ? '#899bb4' : '#8efad8';
-                const status = floatStrikeCharge > 0 ? uiText('droneCharging')
-                    : floatVolleyFrames > 0 ? uiText('droneStrike')
-                    : uiText('laserDrones') + ' ' + uiText('droneCooldown') + ' ' + (floatStrikeCooldown / 60).toFixed(1) + 's';
-                ctx.fillText(`U ${status}`, 24, hudY(9));
+            if (gameMode === 'test') {
+                ctx.fillText("✦ " + Math.floor(score), 24, hudY(0));
+                const level = getDensityLevel();
+                ctx.fillStyle = "#aabce0";
+                ctx.fillText(`${uiText('density')} Lv.${level}`, 24, hudY(1));
+                ctx.fillStyle = "#aa88dd";
+                ctx.fillText(`${uiText('width')} ${Math.floor(laserWidth / CAR_WIDTH * 10) / 10}×`, 24, hudY(2));
+                ctx.fillStyle = "#ffaa88";
+                ctx.fillText(`${uiText('lanes')} ${bulletChannels}/${MAX_CHANNELS}`, 24, hudY(3));
+                ctx.fillStyle = "#88ddff";
+                ctx.fillText(`${uiText('frozen')} ${frozenTimer > 0 ? (frozenTimer / 60).toFixed(1) + 's' : uiText('none')}`, 24, hudY(4));
+                ctx.fillStyle = "#ff8844";
+                ctx.fillText(`${uiText('bossInterval')} ${(bossBulletInterval / 60).toFixed(1)}s`, 24, hudY(5));
+                ctx.fillStyle = "#ffff88";
+                ctx.fillText(`${uiText('drones')} ${getFloatGunCount()}`, 24, hudY(6));
+                ctx.fillStyle = "#ffdc70";
+                ctx.fillText(`${uiText('fireRate')} ${getPlayerFireRate().toFixed(1)}×`, 24, hudY(7));
+                if (floatLaserTime > 0) {
+                    ctx.fillStyle = "#8efad8";
+                    ctx.fillText(`${uiText('laserDrones')} ${(floatLaserTime / 60).toFixed(1)}s`, 24, hudY(8));
+                }
+                if (floatStrikeCooldown > 0 || floatStrikeCharge > 0 || floatVolleyFrames > 0) {
+                    ctx.fillStyle = floatStrikeCooldown > 0 ? '#899bb4' : '#8efad8';
+                    const status = floatStrikeCharge > 0 ? uiText('droneCharging')
+                        : floatVolleyFrames > 0 ? uiText('droneStrike')
+                        : uiText('laserDrones') + ' ' + uiText('droneCooldown') + ' ' + (floatStrikeCooldown / 60).toFixed(1) + 's';
+                    ctx.fillText(`U ${status}`, 24, hudY(9));
+                }
             }
             if (platform === 'mobile') ctx.textAlign = 'right';
             const statusX = platform === 'mobile' ? W - 24 : W - 126;
@@ -7430,10 +7893,122 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             };
         }
 
+        const soundtrack = (() => {
+            const tracks = [new Audio('galaxy-theme.m4a'), new Audio('galaxy-theme.m4a')];
+            const volumeOption = document.getElementById('musicVolumeOption');
+            const muteOption = document.getElementById('musicMuteOption');
+            try {
+                const volume = localStorage.getItem('starDodgeMusicVolume');
+                if (volume !== null && /^\d{1,3}$/.test(volume)) volumeOption.value = volume;
+                muteOption.checked = localStorage.getItem('starDodgeMusicMute') === 'true';
+            } catch {}
+            let volume = volumeOption.valueAsNumber / 100;
+            function applyMute() {
+                for (const track of tracks) track.muted = muteOption.checked;
+            }
+            applyMute();
+            volumeOption.addEventListener('input', () => {
+                volume = volumeOption.valueAsNumber / 100;
+                if (fadeSeconds > 0) update();
+                else current.volume = volume;
+                try { localStorage.setItem('starDodgeMusicVolume', volumeOption.value); } catch {}
+            });
+            muteOption.addEventListener('change', () => {
+                applyMute();
+                try { localStorage.setItem('starDodgeMusicMute', String(muteOption.checked)); } catch {}
+            });
+            const starts = { attract: 0, menu: 118, battle: 155 };
+            const menuEnd = 133;
+            const overlap = .45;
+            let scene = '';
+            let current = tracks[0];
+            let fading = null;
+            let fadeStart = 0;
+            let fadeSeconds = 0;
+            let blocked = false;
+            let battleResumeTime = starts.battle;
+
+            function play(track) {
+                track.play().catch(error => {
+                    if (track === current && error.name === 'NotAllowedError') blocked = true;
+                });
+            }
+
+            function switchTo(next, offset = starts[next], duration = .35) {
+                blocked = false;
+                fading = current.paused ? null : current;
+                current = current === tracks[0] ? tracks[1] : tracks[0];
+                current.pause();
+                scene = next;
+                current.loop = scene === 'attract';
+                current.currentTime = offset;
+                current.volume = 0;
+                fadeStart = offset;
+                fadeSeconds = duration;
+                play(current);
+            }
+
+            function unlock() {
+                if (blocked || current.paused) {
+                    blocked = false;
+                    play(current);
+                }
+            }
+            for (const event of ['pointerdown', 'keydown', 'touchend']) {
+                window.addEventListener(event, unlock, { capture: true, passive: true });
+            }
+            for (const track of tracks) {
+                track.addEventListener('timeupdate', () => {
+                    if (document.hidden && track === current) update();
+                });
+                track.addEventListener('ended', () => {
+                    if (track === current) switchTo(scene);
+                });
+            }
+
+            function update() {
+                if (blocked || current.paused) return;
+                if (fadeSeconds > 0) {
+                    const progress = Math.max(0, Math.min(1, (current.currentTime - fadeStart) / fadeSeconds));
+                    current.volume = volume * Math.sin(progress * Math.PI / 2);
+                    if (fading) fading.volume = volume * Math.cos(progress * Math.PI / 2);
+                    if (progress === 1) {
+                        fading?.pause();
+                        fading = null;
+                        fadeSeconds = 0;
+                    }
+                }
+                if (scene === 'menu' && current.currentTime >= menuEnd - overlap) {
+                    // Pre-roll the incoming phrase to keep consecutive downbeats 15 seconds apart.
+                    const position = current.currentTime - menuEnd;
+                    switchTo('menu', starts.menu + Math.max(-overlap, position % 15), overlap);
+                }
+            }
+
+            switchTo('attract', starts.attract, 2);
+            return {
+                update,
+                setBattlePaused(paused) {
+                    if (paused && scene === 'battle') {
+                        battleResumeTime = current.currentTime;
+                        switchTo('menu');
+                    } else if (!paused && scene === 'menu') {
+                        switchTo('battle', battleResumeTime);
+                    }
+                },
+                enter(pageId) {
+                    const next = pageId === 'attractPage' ? 'attract' : pageId === 'battlePage' ? 'battle' : 'menu';
+                    if (next === 'battle') battleResumeTime = starts.battle;
+                    if (scene !== next) switchTo(next);
+                }
+            };
+        })();
+
         function finishCoinDeparture() {
+            const wasBlack = coinDeparture.blackSince !== null;
             coinDeparture = null;
             coinBlackout.hidden = true;
-            attractPage.classList.remove('is-charging', 'is-jumping');
+            if (wasBlack) soundtrack.enter(arcadeScreen.querySelector('.screen-page.active').id);
         }
 
         function updateCoinDeparture(timestamp) {
@@ -7670,11 +8245,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
             const finish = () => {
                 current.classList.remove('active', 'crt-out');
+                if (current === attractPage) attractPage.classList.remove('is-charging', 'is-jumping');
                 current.inert = false;
                 next.classList.add('active');
                 next.classList.remove('crt-in');
                 next.inert = false;
                 pageTransition = null;
+                if (coinBlackout.hidden) soundtrack.enter(next.id);
                 attractStart.disabled = next !== attractPage;
                 if (next === attractPage) {
                     waitingForLandscape = null;
@@ -7720,6 +8297,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function setPaused(value) {
             paused = value;
+            soundtrack.setBattlePaused(value);
             testTools.inert = value;
             if (value) floatStrikeCharge = 0;
             showBattleOverlay(pauseOverlay, value);
@@ -7770,7 +8348,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             };
             const pulse = (t, start, peak, end) =>
                 ease((t - start) / (peak - start)) * ease((end - t) / (end - peak));
-            const noise = index => ((Math.imul(index + 1, 2654435761) >>> 0) % 1009) / 1009;
+            const noise = pixelNoise;
 
             function scrollEdgeGaps(t) {
                 const stops = ['#000 0%'];
@@ -8090,52 +8668,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 }
             });
 
-            function createDistantPlanet(ringed) {
-                return createSprite(48, ctx => {
-                    const colors = ringed ? ['#152039','#233453','#354468','#4d5675','#65748f','#8796ad'] :
-                        ['#1b203b','#2b304c','#3e405e','#524b68','#695a75','#847590'];
-                    const paintRings = frontHalf => {
-                        for (let y = 12; y < 37; y++) {
-                            for (let x = 1; x < 47; x++) {
-                                const rx = x - 24, ry = y - 24;
-                                const across = rx * .96 - ry * .28;
-                                const depth = ry * .96 + rx * .28;
-                                if ((depth >= 0) !== frontHalf) continue;
-                                const distance = (across / 22) ** 2 + (depth / 6.8) ** 2;
-                                if (distance < .50 || distance > 1 || (distance > .66 && distance < .76)) continue;
-                                ctx.fillStyle = distance > .91 ? '#43577a' : frontHalf ? '#697e9b' : '#3e5374';
-                                ctx.fillRect(x, y, 1, 1);
-                            }
-                        }
-                    };
-                    if (ringed) paintRings(false);
-                    for (let y = 11; y <= 37; y++) {
-                        for (let x = 11; x <= 37; x++) {
-                            const nx = (x - 24) / 13;
-                            const ny = (y - 24) / 13;
-                            const distance = nx * nx + ny * ny;
-                            if (distance > 1) continue;
-                            const eye = Math.sqrt(1 - distance);
-                            const light = .65 * eye - .56 * nx - .47 * ny;
-                            const texture = ringed ? .09 * Math.sin(y * 1.43 + x * .18 + eye * 3) :
-                                .12 * Math.cos(x * .9 - y * .72) * Math.sin(y * .83);
-                            const level = Math.floor((light + texture + noise(x + y * 48) * .11) * 6);
-                            ctx.fillStyle = colors[Math.max(0, Math.min(colors.length - 1, level))];
-                            ctx.fillRect(x, y, 1, 1);
-                        }
-                    }
-                    if (ringed) paintRings(true);
-                });
-            }
-
             const ringedPlanet = createDistantPlanet(true);
-            function softenSprite(sprite, blur) {
-                return createSprite(sprite.width, ctx => {
-                    ctx.filter = 'blur(' + blur + 'px)';
-                    ctx.drawImage(sprite, 0, 0);
-                });
-            }
-
             const smallMoon = softenSprite(createDistantPlanet(false), 1.15);
             const hazyRockSprites = rockSprites.map(sprite => softenSprite(sprite, .9));
             const lowerStars = Array.from({length: 29}, (_, i) => ({
@@ -8467,6 +9000,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 front.clearRect(0, top, width, height);
 
                 const departure = coinDeparture?.blackSince === null ? coinDeparture : null;
+                if (!departure && attractPage.classList.contains('is-jumping')) return;
                 const t = (still || !departure ? elapsed : departure.startedAt / 1000) % duration;
                 const right = pulse(t, .62, 1.54, 2.52);
                 const roll = ease((t - 3.51) / 1.58);
@@ -8622,14 +9156,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             for (const animation of pickupFlashes.values()) animation.cancel();
             pickupFlashes.clear();
             campaignBossesDefeated = 0;
+            campaignWreckIndex = 0;
             campaignElapsedFrames = 0;
             activePlayFrames = 0;
+            battleBackgroundTime = 0;
+            firstOrbitPassFromLeft = !firstOrbitPassFromLeft;
             meteorRewardFrames.length = 0;
             gameOver = false;
             playerDefeat = null;
             testRebuildFrames = 0;
             levelSplashTimer = gameMode === 'campaign' ? 120 : 0;
-            bossCount = gameMode === 'campaign' ? (campaignLevel - 1) * CAMPAIGN_BOSSES_PER_LEVEL : 0;
+            const stage = gameMode === 'campaign' ? CAMPAIGN_STAGES[campaignLevel - 1] : null;
+            bossCount = stage ? stage.firstBoss - 1 : 0;
             testBossesDefeated = 0;
             bossSpawnTimer = 0;
             bossWarningActive = false;
@@ -8724,7 +9262,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             keys.j = false;
             bulletChannels = gameMode === 'test' ? MAX_CHANNELS : Math.min(MAX_CHANNELS, 1 + bossCount);
             resetFloatGuns();
-            if (gameMode === 'campaign' && campaignLevel === CAMPAIGN_LASER_STAGE) reinforceFloatGuns(-Infinity);
+            if (stage?.startingDrone) {
+                reinforceFloatGuns(-Infinity);
+                if (stage.startingDrone === 'laser') upgradeFloatGunPair();
+            }
             lifeRegenTimer = 0;
             spawnTimer = 0;
             bossBulletInterval = Math.max(20, BOSS_BULLET_BASE - 12 * bossCount);
@@ -9213,7 +9754,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const heldDirections = new Set();
 
         function menuControls(container) {
-            return [...container.querySelectorAll('button:not([disabled]), input[type="checkbox"]')]
+            return [...container.querySelectorAll('button:not([disabled]), input[type="checkbox"], input[type="range"]')]
                 .filter(control => !control.closest('[hidden], [inert]') && control.getClientRects().length);
         }
 
@@ -9292,6 +9833,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 return;
             }
             if (menu && direction) {
+                if (document.activeElement === document.getElementById('musicVolumeOption') &&
+                    (key === 'arrowleft' || key === 'arrowright')) return;
                 if (value && page.id !== 'attractPage') {
                     if (page.id === 'mainMenuPage') mainMenuList.dataset.input = 'keyboard';
                     navigateMenu(menu, direction);
@@ -9550,11 +10093,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let nextDrawTime = null;
         let updateAccumulator = 0;
         function loop(timestamp) {
+            soundtrack.update();
             const wasBlack = coinDeparture?.blackSince != null;
             updateCoinDeparture(timestamp);
             if (attractPage.classList.contains('active')) drawAttractScene(timestamp);
             const elapsed = previousFrameTime === null ? 0 : Math.min(timestamp - previousFrameTime, 100);
             previousFrameTime = timestamp;
+            const battleVisible = coinBlackout.hidden && (battlePage.classList.contains('active') || battlePage.classList.contains('crt-in'));
+            if (battleVisible) battleBackgroundTime += elapsed / 1000;
             if (paused || rotationBlocked || wasBlack || coinDeparture?.blackSince != null) {
                 updateAccumulator = 0;
             } else {
@@ -9568,7 +10114,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (timestamp + 0.25 >= nextDrawTime) {
                 const missedDraws = Math.floor(Math.max(0, timestamp - nextDrawTime) / RENDER_STEP_MS);
                 nextDrawTime += (missedDraws + 1) * RENDER_STEP_MS;
-                if (coinBlackout.hidden && (battlePage.classList.contains('active') || battlePage.classList.contains('crt-in'))) {
+                if (battleVisible) {
                     const warningSubframe = Math.max(0, updateAccumulator / FIXED_STEP_MS);
                     const warningBlend = bossWarningActive && bossWarningTimer > 0 && !gameOver
                         ? ((bossWarningTimer - 1) % BOSS_WARNING_BATTLE_STEP + warningSubframe)
