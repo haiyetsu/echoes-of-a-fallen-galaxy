@@ -3317,14 +3317,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
         }
 
-        function hitBossMissile(x, y, width, height) {
-            const index = bossBullets.findLastIndex(bullet => bullet.missileHp !== undefined &&
-                circleHitsRect(bullet.x, bullet.y, bullet.radius, x, y, width, height));
+        function hitBossProjectile(x, y, width, height) {
+            const index = bossBullets.findLastIndex(bullet => {
+                if (bullet.missileHp !== undefined) {
+                    return circleHitsRect(bullet.x, bullet.y, bullet.radius, x, y, width, height);
+                }
+                return bullet.straightShotHp !== undefined && bullet !== tutorial?.openingShot &&
+                    Math.abs(bullet.x - x) <= (bullet.width + width) / 2 &&
+                    Math.abs(bullet.y - y) <= (bullet.height + height) / 2;
+            });
             if (index === -1) return false;
-            const missile = bossBullets[index];
-            if (--missile.missileHp === 0) {
+            const bullet = bossBullets[index];
+            const hp = bullet.missileHp !== undefined ? --bullet.missileHp : --bullet.straightShotHp;
+            if (hp === 0) {
                 bossBullets.splice(index, 1);
-                addImpactBurst(missile.x, missile.y, BOSS_BURST_ORBS);
+                addImpactBurst(bullet.x, bullet.y, BOSS_BURST_ORBS);
             } else {
                 addImpactBurst(x, y, [[0, 0, 2], [4, -2, 1]]);
             }
@@ -3332,7 +3339,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function hitFriendlyBulletTarget(x, y, width, height) {
-            if (hitBossMissile(x, y, width, height)) return true;
+            if (hitBossProjectile(x, y, width, height)) return true;
             const meteor = bullets.findLastIndex(body => circleHitsRect(body.x, body.y, body.radius, x, y, width, height));
             if (meteor >= 0) {
                 hitMeteor(meteor);
@@ -4231,7 +4238,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function spawnBossStraightShot(offset = 0) {
-            const shot = { x: bossX + offset, y: bossY + BOSS_SIZE / 2, width: 8, height: 20, speed: 2.5 };
+            const shot = { x: bossX + offset, y: bossY + BOSS_SIZE / 2, width: 8, height: 20, speed: 2.5, straightShotHp: 2 };
             bossBullets.push(shot);
             return shot;
         }
