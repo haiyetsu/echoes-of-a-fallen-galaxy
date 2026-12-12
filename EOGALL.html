@@ -795,34 +795,107 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             margin: auto;
             padding: 8px;
         }
-        .ship-card {
-            display: grid;
-            justify-items: center;
-            gap: 8px;
-            padding: clamp(4px, 2vw, 16px) 2px;
+        .pixel-button.ship-card {
+            position: relative;
+            isolation: isolate;
+            display: block;
+            min-width: 0;
+            aspect-ratio: 4 / 5;
+            max-height: 49dvh;
+            overflow: hidden;
+            padding: 0;
+            text-align: left;
             outline-color: var(--ship-accent);
-            background: #1a2348;
+            background: linear-gradient(137deg, #2a3c62, #1a2848 48%, #101931);
             font-size: calc(clamp(11px, 2.35vw, 19px) * var(--game-font-scale, 1));
         }
-        .ship-card[aria-pressed="true"] { box-shadow: inset 0 -5px var(--ship-accent), 0 5px #111534, 5px 0 #111534; }
-        .ship-card.is-confirming canvas {
+        .ship-card:hover,
+        .ship-layout:not(:has(.ship-card:hover)) .ship-card:focus-visible {
+            --ship-poster-opacity: 1;
+            --ship-poster-filter: none;
+            --ship-poster-edge: 1;
+            --ship-engine-opacity: 1;
+            --ship-engine-animation: ship-card-exhaust .42s steps(8, end) infinite;
+            background: linear-gradient(137deg, #30436b, #1b294b 48%, #101931);
+            outline-color: var(--ship-rim);
+        }
+        .ship-card[aria-pressed="true"] { box-shadow: inset 0 -4px var(--ship-accent), 0 5px #111534, 5px 0 #111534; }
+        .ship-card-art, .ship-card-edge {
+            position: absolute;
+            right: -19%;
+            bottom: -7%;
+            width: 128%;
+            height: 110%;
+            object-fit: contain;
+            object-position: right bottom;
+            image-rendering: pixelated;
+            pointer-events: none;
+        }
+        .ship-card-art {
+            opacity: var(--ship-poster-opacity, .64);
+            filter: var(--ship-poster-filter, grayscale(1) sepia(.85) hue-rotate(174deg) saturate(1.15) brightness(.86));
+            transition: filter 300ms ease-out, opacity 300ms ease-out;
+        }
+        .ship-card-edge {
+            opacity: var(--ship-poster-edge, 0);
+            filter: drop-shadow(0 0 3px var(--ship-rim)) drop-shadow(0 0 8px var(--ship-accent));
+            transition: opacity 300ms ease-out;
+        }
+        .ship-card::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 32%;
+            pointer-events: none;
+            background: linear-gradient(0deg, #0b132be8, #1019308a 40%, transparent);
+        }
+        .ship-card-mini {
+            position: absolute;
+            z-index: 1;
+            left: 6%;
+            top: 6%;
+            width: min(39%, clamp(34px, 5.5vw, 60px));
+            aspect-ratio: 1;
+            pointer-events: none;
+        }
+        .ship-card-mini > * {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+        }
+        .ship-card-flame {
+            background-size: 800% 100%;
+            background-repeat: no-repeat;
+            opacity: var(--ship-engine-opacity, 0);
+            animation: var(--ship-engine-animation, none);
+            transition: opacity 120ms ease-out;
+        }
+        @keyframes ship-card-exhaust {
+            to { background-position-x: calc(800% / 7); }
+        }
+        .ship-card-name {
+            position: absolute;
+            z-index: 2;
+            bottom: 7%;
+            left: 7%;
+            max-width: 86%;
+            text-shadow: 2px 2px #070d20;
+        }
+        .ship-card.is-confirming .ship-card-art {
+            opacity: 1;
             animation: ship-confirm-flash calc(1s / 6) steps(1, end) 6;
         }
         @keyframes ship-confirm-flash {
             0% { filter: brightness(0) invert(1) drop-shadow(0 0 9px #fffc); }
             24%, 100% { filter: drop-shadow(0 0 8px var(--ship-accent)); }
         }
-        .ship-card canvas {
-            width: min(100%, clamp(55px, 14vw, 136px));
-            height: auto;
-            image-rendering: pixelated;
-            filter: drop-shadow(0 0 8px var(--ship-accent));
-            transition: transform 500ms ease-in-out;
-        }
-        .ship-card:is(:hover, :focus-visible) canvas { transform: scale(1.12); }
         @media (prefers-reduced-motion: reduce) {
-            .ship-card canvas { transition: none; }
-            .ship-card.is-confirming canvas { animation: none; filter: brightness(0) invert(1); }
+            .ship-card-art, .ship-card-edge, .ship-card-flame { transition: none; }
+            .ship-card-flame { animation: none; }
+            .ship-card.is-confirming .ship-card-art { animation: none; filter: brightness(0) invert(1); }
         }
         .screen-back { align-self: flex-start; margin-bottom: 12px; }
         #setupPage .screen-back { min-height: 36px; padding: 5px 12px; margin-bottom: 6px; }
@@ -1160,7 +1233,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .arcade-cabinet[data-platform="mobile"] .mode-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
         .arcade-cabinet[data-platform="mobile"] .mode-card { min-height: 0; padding: 6px; gap: 8px; }
         .arcade-cabinet[data-platform="mobile"] .mode-card .pixel-button { min-height: 30px; padding: 3px 5px; font-size: calc(clamp(11px, 3.8dvh, 17px) * var(--game-font-scale, 1)); }
-        .arcade-cabinet[data-platform="mobile"] .ship-card { min-height: 0; }
+        .arcade-cabinet[data-platform="mobile"] .ship-card { aspect-ratio: 5 / 4; max-height: 49dvh; }
         .arcade-cabinet[data-platform="mobile"] .info { padding: 3px; }
         .arcade-cabinet[data-platform="mobile"] .battle-stats { gap: 3px; }
         .arcade-cabinet[data-platform="mobile"] .battle-hud-row,
@@ -1267,6 +1340,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         <button class="pixel-button campaign-level-card" type="button" data-stage="2">
                             <strong data-text="campaignLevelTwo">LEVEL 2</strong><span data-text="campaignBossesTwo">BOSSES 4–6</span>
                         </button>
+                        <button class="pixel-button campaign-level-card" type="button" data-stage="3">
+                            <strong data-text="campaignLevelThree">LEVEL 3</strong><span data-text="campaignBossesThree">BOSSES 7–9</span>
+                        </button>
                     </div>
                 </section>
                 <section class="screen-page" id="setupPage">
@@ -1301,6 +1377,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <div class="leaderboard-modes" role="group" data-label="leaderboardMode">
                         <button class="pixel-button" type="button" data-leaderboard="campaign1" aria-pressed="true" aria-controls="leaderboardList" data-text="campaignLevelOne">LEVEL 1</button>
                         <button class="pixel-button secondary" type="button" data-leaderboard="campaign2" aria-pressed="false" aria-controls="leaderboardList" data-text="campaignLevelTwo">LEVEL 2</button>
+                        <button class="pixel-button secondary" type="button" data-leaderboard="campaign3" aria-pressed="false" aria-controls="leaderboardList" data-text="campaignLevelThree">LEVEL 3</button>
                         <button class="pixel-button secondary" type="button" data-leaderboard="endless" aria-pressed="false" aria-controls="leaderboardList" data-text="endlessScores">ENDLESS SCORES</button>
                     </div>
                     <ol class="leaderboard-list" id="leaderboardList" tabindex="0"></ol>
@@ -1570,8 +1647,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             selectCampaignLevel: ['選擇關卡', 'SELECT LEVEL'],
             campaignLevelOne: ['關卡 1', 'LEVEL 1'], campaignLevelTwo: ['關卡 2', 'LEVEL 2'],
             campaignBossesOne: ['首領 1–3', 'BOSSES 1–3'], campaignBossesTwo: ['首領 4–6', 'BOSSES 4–6'],
+            campaignLevelThree: ['關卡 3', 'LEVEL 3'], campaignBossesThree: ['首領 7–9', 'BOSSES 7–9'],
             stageClear: ['關卡完成', 'LEVEL CLEAR'],
-            campaignCard: ['兩個關卡\n擊敗六名首領\n挑戰通關時間', '2 LEVELS\nDEFEAT 6 BOSSES\nRECORD YOUR TIME'],
+            campaignCard: ['三個關卡\n擊敗九名首領\n挑戰通關時間', '3 LEVELS\nDEFEAT 9 BOSSES\nRECORD YOUR TIME'],
             endlessCard: ['無盡生存\n堅持下去\n挑戰最高分', 'ENDLESS SURVIVAL\nKEEP GOING\nBEAT YOUR RECORD'],
             ready: ['玩家一號，準備就緒', 'READY PLAYER ONE'], controls: ['操作說明', 'GAME CONTROLS'],
             moveShip: ['移動戰機（方向鍵亦可）', 'MOVE SHIP (ARROW KEYS ALSO WORK)'], holdFire: ['按住連射', 'HOLD TO FIRE'],
@@ -1797,7 +1875,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let testSkipCooldowns = false;
         let testRebuildFrames = 0;
         const CAMPAIGN_BOSSES_PER_LEVEL = 3;
-        const CAMPAIGN_LEVELS = 2;
+        const CAMPAIGN_LEVEL_LABELS = ['campaignLevelOne', 'campaignLevelTwo', 'campaignLevelThree'];
+        const CAMPAIGN_LEVELS = CAMPAIGN_LEVEL_LABELS.length;
+        const CAMPAIGN_LASER_STAGE = 3;
         let campaignLevel = 1;
         let campaignBossesDefeated = 0;
         let campaignElapsedFrames = 0;
@@ -1843,12 +1923,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let invincibleTimer = 0;
         const INVINCIBLE_DURATION = 90;
         const SHIELD_INVINCIBLE_DURATION = 60;
-        const PLAYER_BANK_POSES = 5;
+        const PLAYER_BANK_POSES = 10;
         const PLAYER_BANK_FRAMES = 18;
+        const PLAYER_ROLL_FRAMES = 32;
+        const PLAYER_ROLL_POSES = 64;
+        const PLAYER_ROLL_INPUT_GRACE = 6;
+        const PLAYER_STACK_TEXTURE_SIZE = 25;
+        const PLAYER_STACK_RASTER_SIZE = 36;
+        const PLAYER_STACK_DRAW_SIZE = PLAYER_SPRITE_SIZE * PLAYER_STACK_RASTER_SIZE / PLAYER_STACK_TEXTURE_SIZE;
+        const PLAYER_TRAIL_FRAMES = 32;
+        const playerTrail = [];
         let playerBank = 0;
         let playerBankStart = 0;
         let playerBankTarget = 0;
         let playerBankFrame = PLAYER_BANK_FRAMES;
+        let playerFullStrafe = null;
+        let playerBarrelRoll = null;
         let lifeRegenTimer = 0;
         const LIFE_REGEN_INTERVAL = 20 * 60;
         const METEOR_LIFE_REGEN_FRAMES = 0.1 * 60;
@@ -1878,7 +1968,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let bossDroneRewardsCollected = 0;
         const FLOAT_GUN_RECOVERY_FRAMES = 15 * 60;
         let bulletChannels = 1;
-        const MAX_CHANNELS = 5;
+        const MAX_CHANNELS = 3;
 
         // ----- 浮游炮 (从内侧到外侧的固定炮位) -----
         const FLOAT_GUN_SIZES = [28, 22, 16];
@@ -2003,11 +2093,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         const shipVariants = {
             blue: {
-                name: 'shipBlue', sprite: blueShipSprite, glow: '#4a8cff',
+                name: 'shipBlue', sprite: blueShipSprite, glow: '#4a8cff', rim: '#b6e3ff',
+                previewBounds: [240, 192, 850, 820],
+                wing: { x: 20, y: 7 }, exhaust: { x: 8, y: 16, z: -1 },
+                stack: { plating: [37, 50, 90], sections: [
+                    { inner: 0, outer: 2, front: -8, back: -2, bottom: -2, top: 6 },
+                    { inner: 0, outer: 3, front: -11, back: 10, bottom: -3, top: 4 },
+                    { inner: 3, outer: 6, front: -6, back: 10, bottom: -2, top: 3 }
+                ]},
                 bullet: createPlayerBulletSprite(['#49b9ff', '#43a9f9', '#8de6ff', '#d7f7ff'])
             },
             red: {
-                name: 'shipRed', glow: '#ff5268',
+                name: 'shipRed', glow: '#ff5268', rim: '#ffb9c8',
+                previewBounds: [185, 121, 945, 989],
+                wing: { x: 20, y: 10 }, exhaust: { x: 4, y: 18, z: -2 },
+                stack: { plating: [76, 29, 48], sections: [
+                    { inner: 0, outer: 2, front: -7, back: -1, bottom: -2, top: 6 },
+                    { inner: 0, outer: 4, front: -10, back: 10, bottom: -3, top: 4 },
+                    { inner: 9, outer: 13, front: -7, back: 5, bottom: -1, top: 3 },
+                    { inner: 3, outer: 7, front: 2, back: 10, bottom: -2, top: 2 }
+                ]},
                 sprite: drawMirroredShip([
                     '.......D.....',
                     '......DR.....',
@@ -2038,7 +2143,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 bullet: createPlayerBulletSprite(['#ff5268', '#e93253', '#ff7a85', '#ffd6d9'])
             },
             amber: {
-                name: 'shipAmber', glow: '#ffae3c',
+                name: 'shipAmber', glow: '#ffae3c', rim: '#fff0b6',
+                previewBounds: [195, 140, 864, 957],
+                wing: { x: 21, y: 4 }, exhaust: { x: 5, y: 16, z: -2 },
+                stack: { plating: [86, 52, 39], sections: [
+                    { inner: 0, outer: 3, front: -8, back: 2, bottom: -3, top: 6 },
+                    { inner: 0, outer: 6, front: -10, back: 9, bottom: -3, top: 4 },
+                    { inner: 6, outer: 8, front: -4, back: 9, bottom: -2, top: 2 }
+                ]},
                 sprite: drawMirroredShip([
                     '.........DDDD',
                     '........DWWWW',
@@ -2166,10 +2278,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let bossCount = 0;
         let bossHp = 0;
         const BOSS_INITIAL_HP = 300;
-        const BOSS_HP_PER_LEVEL = 150;
-        const BOSS_HIGH_HP_PER_LEVEL = 200;
-        const BOSS_HIGH_HP_THRESHOLD = 1000;
-        const BOSS_HIGH_HP_START = Math.ceil((BOSS_HIGH_HP_THRESHOLD - BOSS_INITIAL_HP) / BOSS_HP_PER_LEVEL);
+        const BOSS_HP_GROWTH = [[2, 200], [6, 250], [10, 300], [15, 350], [20, 400]];
         let testBossesDefeated = 0;
         let bossMaxHp = BOSS_INITIAL_HP;
         let bossX = 0;
@@ -2368,6 +2477,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let bossBullets = [];
         let bossBulletTimer = 0;
         const BOSS_BULLET_BASE = 84;
+        const BOSS_STRAIGHT_FIRE_FRAMES = 5 * 60;
+        const BOSS_STRAIGHT_CYCLE_FRAMES = BOSS_STRAIGHT_FIRE_FRAMES + 2 * 60;
+        let bossStraightCycleFrame = 0;
         let bossBulletInterval = BOSS_BULLET_BASE;
         let bossFanTimer = 0;
         const BOSS_FAN_INTERVAL = 480;
@@ -2393,8 +2505,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const BONUS_APPEARANCE = {
             advancedShield: { edge: "#dcbbff", fill: "#6a3899", ink: "#fff4ff", icon: "🛡" },
             shield: { edge: "#55ddff", fill: "#32a9c4", ink: "#073447", icon: "🛡" },
-            laser: { edge: "#ce9bff", fill: "#7740bb", ink: "#fff1ff", icon: "▮" },
-            laserDrone: { edge: "#8efad8", fill: "#207259", ink: "#d7fff1", icon: "◇" }
+            laser: { edge: "#ce9bff", fill: "#7740bb", ink: "#fff1ff", icon: "▮" }
         };
         const BONUS_FALL_SPEED = 0.9;
         const BONUS_MAGNET_RADIUS = SHIELD_RADIUS * 1.5;
@@ -2405,7 +2516,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const SPECIAL_BONUS_FALL_SPEED = 0.9;
 
         let bossReward = null;
-        const BOSS_REWARD_SIZE = 72;
+        const FLOAT_GUN_REWARD_SIZE = 54;
+        const FLOAT_GUN_REWARD_APPEARANCE = {
+            normal: { sprite: floatGunSprite, glow: '#ffce62', edge: '#ffe699', fill: '#2c2116d9' },
+            laser: { sprite: laserFloatGunSprite, glow: '#79efda', edge: '#a1ffed', fill: '#112f34ed' },
+            purple: { sprite: playerPurpleGunSprite, glow: '#b975ff', edge: '#ddb1ff', fill: '#321653ed' }
+        };
         const BOSS_REWARD_POP_FRAMES = 16;
         const BOSS_REWARD_DISPLAY_FRAMES = 60;
         const BOSS_REWARD_FLIGHT_FRAMES = 30;
@@ -2562,7 +2678,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if (gameMode === 'test' || tutorial) {
                     testRebuildFrames = TEST_REBUILD_DURATION;
                     if (tutorial?.phase === 'iceFail') tutorial.retryIce = true;
-                    frozenTimer = 0;
+                    if (frozenTimer > 0) {
+                        frozenTimer = 0;
+                        updateMobileControls();
+                    }
+                    playerTrail.length = 0;
+                    playerFullStrafe = playerBarrelRoll = null;
                     playerSlowTimer = 0;
                     meteorSlowUntil = 0;
                     lifeRegenTimer = 0;
@@ -2858,9 +2979,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         // ----- EMP释放 -----
         function fireEMP() {
-            if (gameOver || paused || frozenTimer > 0 || playerEntryFrames > 0 || testRebuildFrames > 0 ||
-                (!testSkipCooldowns && (empCount <= 0 || isEmpActive))) return;
+            const thawing = frozenTimer > 0;
+            if (gameOver || paused || playerEntryFrames > 0 || testRebuildFrames > 0 ||
+                (!testSkipCooldowns && (empCount <= 0 || (isEmpActive && !thawing)))) return;
             if (!testSkipCooldowns) empCount--;
+            if (thawing) {
+                frozenTimer = 0;
+                updateMobileControls();
+                if (tutorial?.phase === 'iceFail') {
+                    bossBullets = bossBullets.filter(bullet => !bullet.tutorialLethal);
+                    setTutorialPhase('iceCleared');
+                }
+            }
             if (captureReflectAttack('emp', carX, carY, REFLECT_EMP_RADIUS)) {
                 updateScoreDisplay();
                 return;
@@ -2980,6 +3110,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (finished) bossShockwave = null;
         }
 
+        function campaignCleared() {
+            return gameMode === 'campaign' && campaignBossesDefeated >= CAMPAIGN_BOSSES_PER_LEVEL;
+        }
+
+        function finishCampaignLevel() {
+            gameOver = true;
+            saveCampaignTime();
+        }
+
         function handleBossDefeated(x, y) {
             if (tutorial) {
                 bossReward = { x, y, frame: frameCount };
@@ -2995,11 +3134,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 updateScoreDisplay();
                 return;
             }
-            const dropsFloatGuns = gameMode === 'infinite' || (gameMode === 'campaign' && campaignBossesDefeated % CAMPAIGN_BOSSES_PER_LEVEL === 1);
+            const laserDrop = gameMode === 'campaign' && campaignLevel === CAMPAIGN_LASER_STAGE;
+            const dropsFloatGuns = laserDrop || gameMode === 'infinite' || (gameMode === 'campaign' && campaignBossesDefeated === 1);
             const purple = gameMode === 'infinite' && bossCount + 1 === PURPLE_DRONE_BOSS_LEVEL;
-            const upgrade = bossDroneRewardsCollected >= BOSS_DRONE_UPGRADE_PICKUPS &&
-                floatGunSlots.some(slot => slot.normal && !slot.permanentLaser);
-            bossReward = dropsFloatGuns ? { x, y, frame: frameCount, purple, upgrade } : null;
+            const upgrade = laserDrop || (bossDroneRewardsCollected >= BOSS_DRONE_UPGRADE_PICKUPS &&
+                floatGunSlots.some(slot => slot.normal && !slot.permanentLaser));
+            bossReward = dropsFloatGuns ? { x, y, frame: frameCount, purple, upgrade, allowNewPair: laserDrop } : null;
             bossCount++;
             updateBossClearGrowth(bossCount);
             if (bulletChannels < MAX_CHANNELS) bulletChannels++;
@@ -3010,10 +3150,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (gameMode === 'campaign') {
                 campaignBossesDefeated++;
                 bossSpawnTimer = 0;
-                if (campaignBossesDefeated >= CAMPAIGN_BOSSES_PER_LEVEL) {
-                    gameOver = true;
-                    saveCampaignTime();
-                }
+                if (campaignCleared() && !bossReward) finishCampaignLevel();
             }
             updateScoreDisplay();
         }
@@ -3338,13 +3475,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (!gravityBall || testRebuildFrames > 0) return;
             const ball = gravityBall;
             if (ball.capturedAt === undefined) {
-                if (Math.hypot(ball.x - carX, ball.y - carY) > GRAVITY_CAPTURE_RADIUS * ball.rangeScale) return;
+                if (frozenTimer > 0 || Math.hypot(ball.x - carX, ball.y - carY) > GRAVITY_CAPTURE_RADIUS * ball.rangeScale) return;
                 ball.x = Math.max(CAR_WIDTH / 2, Math.min(W - CAR_WIDTH / 2, ball.x));
                 ball.y = Math.max(CAR_HEIGHT / 2, Math.min(H - CAR_HEIGHT / 2, ball.y));
                 ball.capturedAt = frameCount;
                 ball.dx = ball.dy = 0;
                 playerBank = playerBankTarget = 0;
                 playerBankFrame = PLAYER_BANK_FRAMES;
+                playerFullStrafe = playerBarrelRoll = null;
             }
             carX = ball.x;
             carY = ball.y;
@@ -3369,6 +3507,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function updateBoss() {
             if (!boss) return;
+
+            if (!tutorial || tutorial.phase === 'bossPractice' || tutorial.phase === 'bossEmp') {
+                if (bossStraightCycleFrame === BOSS_STRAIGHT_CYCLE_FRAMES) {
+                    bossStraightCycleFrame = 0;
+                    bossBulletTimer = (tutorial ? TUTORIAL_BOSS_SHOT_INTERVAL : bossBulletInterval) - 1;
+                }
+                bossStraightCycleFrame++;
+            }
 
             const stunned = bossStunTimer > 0 && (tutorial || bossDiveNextFrame !== 0 || !bossAtLowHealth());
             if (reflectPortal) {
@@ -3500,11 +3646,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function freezePlayer(duration) {
             frozenTimer = duration;
+            clearFlightKeys();
+            clearTouchControls();
+            playerTrail.length = 0;
+            playerFullStrafe = null;
             floatStrikeCharge = 0;
             floatVolleyFrames = 0;
             floatLaserBeams = [];
             purpleBossChargeFrom = null;
             for (const slot of floatGunSlots) slot.purpleChargeFrom = null;
+            updateMobileControls();
 
             if (!tutorial && boss && bossCount + 1 > PURPLE_DRONE_BOSS_LEVEL) {
                 const openings = bossMeteorOpenings();
@@ -3662,6 +3813,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return shot;
         }
 
+        function updateBossStraightVolley(interval, spread) {
+            if (bossStraightCycleFrame > BOSS_STRAIGHT_FIRE_FRAMES || ++bossBulletTimer < interval) return;
+            bossBulletTimer = 0;
+            for (const offset of [-spread, 0, spread]) spawnBossStraightShot(offset);
+        }
+
         function spawnBossFan() {
             const shots = 7;
             for (let i = 0; i < shots; i++) {
@@ -3714,11 +3871,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
 
             // Boss常态弹幕
-            bossBulletTimer++;
-            if (bossBulletTimer >= bossBulletInterval) {
-                bossBulletTimer = 0;
-                for (const offset of [-20, 0, 20]) spawnBossStraightShot(offset);
-            }
+            updateBossStraightVolley(bossBulletInterval, 20);
 
             // Boss扇形弹幕
             bossFanTimer++;
@@ -3854,21 +4007,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return restored;
         }
 
-        function reinforceFloatGuns() {
+        function reinforceFloatGuns(entryStartedAt = frameCount) {
             for (const side of [-1, 1]) {
                 const slot = floatGunSlots.find(slot => slot.side === side && !slot.normal);
                 if (!slot) continue;
                 slot.normal = true;
                 if (!slot.laser) {
-                    slot.entryStartedAt = frameCount;
+                    slot.entryStartedAt = entryStartedAt;
                     positionFloatGun(slot);
                 }
             }
             floatGunCooldown = 0;
         }
 
-        function upgradeFloatGunPair() {
-            const next = floatGunSlots.find(slot => slot.side < 0 && !slot.permanentLaser && slot.normal);
+        function upgradeFloatGunPair(allowNewPair = false) {
+            const next = floatGunSlots.find(slot => slot.side < 0 && !slot.permanentLaser && slot.normal)
+                ?? (allowNewPair ? floatGunSlots.find(slot => slot.side < 0 && !slot.permanentLaser) : null);
             if (!next) return;
             for (const slot of floatGunSlots) {
                 if (slot.index !== next.index) continue;
@@ -3914,6 +4068,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 positionFloatGun(slot);
             }
             floatLaserTime = FLOAT_LASER_DURATION;
+        }
+
+        function collectBossReward() {
+            if (!bossReward || frameCount - bossReward.frame <
+                BOSS_REWARD_POP_FRAMES + BOSS_REWARD_DISPLAY_FRAMES + BOSS_REWARD_FLIGHT_FRAMES) return false;
+            shields = Math.min(MAX_SHIELDS, shields + 1);
+            flashPickupBadge(shieldSpan);
+            flashPickupBadge(floatCountSpan);
+            if (bossReward.purple) {
+                upgradePurpleFloatGunPair();
+            } else if (bossReward.upgrade) {
+                upgradeFloatGunPair(bossReward.allowNewPair);
+            } else {
+                reinforceFloatGuns();
+                if (++bossDroneRewardsCollected === BOSS_DRONE_UPGRADE_PICKUPS) upgradeFloatGunPair();
+            }
+            bossReward = null;
+            updateScoreDisplay();
+            return true;
         }
 
         function canFocusBoss() {
@@ -3966,8 +4139,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             clearFriendlyLaserPath(origin.x, origin.y, targetX, targetY, width);
         }
 
+        function floatGunMeteorAhead(meteor) {
+            return meteor.y >= 0 && meteor.y <= carY && meteor.x + meteor.radius > 0 && meteor.x - meteor.radius < W;
+        }
+
         function canPurpleDroneTargetMeteor(slot, meteor) {
-            return meteor.y >= 0 && meteor.y <= carY && (slot.side < 0 ? meteor.x <= carX : meteor.x > carX);
+            return floatGunMeteorAhead(meteor) && (slot.side < 0 ? meteor.x <= carX : meteor.x > carX);
         }
 
         function updatePurpleDrones() {
@@ -4120,9 +4297,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (restored) updateScoreDisplay();
             const droneVolleyActive = updateFloatStrike();
             updatePurpleDrones();
+            const hasEncounter = (boss && !bossIntroActive) || bullets.some(floatGunMeteorAhead);
 
             if (floatLaserCooldown > 0) floatLaserCooldown--;
-            if (floatStrikeCharge === 0 && floatStrikeCooldown === 0 && floatLaserCooldown === 0 &&
+            if (hasEncounter && floatStrikeCharge === 0 && floatStrikeCooldown === 0 && floatLaserCooldown === 0 &&
                 !gameOver && floatGunSlots.some(slot => !slot.purple && activeLaserGun(slot)) && hasFloatLaserTarget()) {
                 floatLaserCooldown = FLOAT_LASER_INTERVAL;
                 for (const slot of floatGunSlots) {
@@ -4137,7 +4315,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 floatGunCooldown = 0;
                 return;
             }
-            if (bossIntroActive || --floatGunCooldown > 0) return;
+            if (floatGunCooldown > 0) floatGunCooldown--;
+            if (!hasEncounter || bossIntroActive || floatGunCooldown > 0 || gameOver) return;
             floatGunCooldown = FLOAT_BULLET_INTERVAL;
             for (const slot of floatGunSlots) {
                 if (!activeFloatGun(slot) || slot.laser) continue;
@@ -4186,6 +4365,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             firePlayerShot();
         }
 
+        function bossHealthAtLevel(level) {
+            return BOSS_HP_GROWTH.reduce((hp, [firstLevel, increase], index) => {
+                const nextLevel = BOSS_HP_GROWTH[index + 1]?.[0] ?? Infinity;
+                const steps = Math.max(0, Math.min(level + 1, nextLevel) - firstLevel);
+                return hp + steps * increase;
+            }, BOSS_INITIAL_HP);
+        }
+
         function beginBossEncounter(instant = false) {
             purpleBossChargeFrom = null;
             bossWarningActive = false;
@@ -4224,9 +4411,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 x: bossX, y: waveY, frame: frameCount,
                 reach: Math.hypot(Math.max(bossX, W - bossX), Math.max(waveY, H - waveY)) + 24
             };
-            bossHp = BOSS_INITIAL_HP + Math.min(bossCount, BOSS_HIGH_HP_START) * BOSS_HP_PER_LEVEL
-                + Math.max(0, bossCount - BOSS_HIGH_HP_START) * BOSS_HIGH_HP_PER_LEVEL;
-            bossMaxHp = bossHp;
+            bossHp = bossMaxHp = bossHealthAtLevel(level);
             lastBossHitFrame = -Infinity;
             lastFullBossBurstFrame = -Infinity;
             bossDir = 1;
@@ -4239,6 +4424,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             bossStunTimer = 0;
             bossLaserActive = false;
             bossBulletTimer = 0;
+            bossStraightCycleFrame = 0;
             bossFanTimer = 0;
             bossMissileTimer = 0;
             enemySpawnTimer = 0;
@@ -4288,7 +4474,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 return;
             }
             if (!hasStarted || paused || (gameOver && !impactBursts.length && !bossDestruction && !bossShockwave)) return;
-            if (!gameOver && !bossDestruction?.finishesCampaign) {
+            if (!gameOver && !bossDestruction?.finishesCampaign && !campaignCleared()) {
                 activePlayFrames++;
                 if (gameMode === 'campaign') campaignElapsedFrames++;
             }
@@ -4408,7 +4594,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function startTutorialIceApproach() {
-            clearTutorialKeys();
+            clearFlightKeys();
             bossBullets = [];
             tutorial.iceFrom = { x: bossX, y: bossY };
             tutorial.iceTo = { x: carX, y: Math.min(BOSS_PATROL_Y, carY - BOSS_SIZE / 2) };
@@ -4444,7 +4630,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     const top = bossY + BOSS_SIZE / 2;
                     if (bossBeamHitsPlayer(bossX, top, BOSS_SIZE) && carY <= top + (H - top) * freezeRevealProgress()) {
                         freezePlayer(180);
-                        clearTutorialKeys();
                         playerBullets = [];
                         bossBullets = [];
                         const y = bossY + BOSS_SIZE / 2;
@@ -4454,17 +4639,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     } else if (bossLaserTimer === 0) {
                         interruptBossFreeze();
                         bossBullets = [];
-                        clearTutorialKeys();
+                        clearFlightKeys();
                         setTutorialPhase('iceCleared');
                     }
                 }
                 return;
             }
             if (tutorial.phase !== 'bossPractice' && tutorial.phase !== 'bossEmp') return;
-            if (++bossBulletTimer >= TUTORIAL_BOSS_SHOT_INTERVAL) {
-                bossBulletTimer = 0;
-                for (const offset of [-22, 0, 22]) spawnBossStraightShot(offset);
-            }
+            updateBossStraightVolley(TUTORIAL_BOSS_SHOT_INTERVAL, 22);
             if (++bossFanTimer >= BOSS_FAN_INTERVAL) {
                 bossFanTimer = 0;
                 spawnBossFan();
@@ -4540,7 +4722,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             } else if (phase === 'empCleared' && age >= TUTORIAL_PAUSE_FRAMES) {
                 setTutorialPhase('move', 'tutorialMove');
             } else if (phase === 'move' && age >= 600) {
-                clearTutorialKeys();
+                clearFlightKeys();
                 bullets = [];
                 setTutorialPhase('beforeBoss');
             } else if (phase === 'beforeBoss' && age >= TUTORIAL_PAUSE_FRAMES) {
@@ -4594,7 +4776,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 setTutorialPhase('loot', 'tutorialLoot');
             } else if (phase === 'loot' && tutorial.seen.size === Object.keys(tutorialRewardHints).length &&
                 !tutorial.itemQueue.length && tutorial.time >= tutorial.itemUntil && testRebuildFrames === 0) {
-                clearTutorialKeys();
+                clearFlightKeys();
                 setTutorialPhase('lootComplete');
             } else if (phase === 'lootComplete' && age >= TUTORIAL_PAUSE_FRAMES && !isEmpActive) {
                 empCount = Math.max(1, empCount);
@@ -4624,7 +4806,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             updateBattle();
         }
 
-        function clearTutorialKeys() {
+        function clearFlightKeys() {
             heldDirections.clear();
             for (const key of Object.keys(keys)) keys[key] = false;
         }
@@ -4657,6 +4839,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return phase === 'loot' && ['k', 'o'].includes(key);
         }
 
+        function horizontalFlightInput() {
+            if (keys.a && keys.d) {
+                let horizontal = 1;
+                for (const held of heldDirections) {
+                    if (directionKeys[held] === 'a') horizontal = -1;
+                    else if (directionKeys[held] === 'd') horizontal = 1;
+                }
+                return horizontal;
+            }
+            return Number(keys.d) - Number(keys.a);
+        }
+
+        function updatePlayerBank(dx, horizontal) {
+            if (playerBarrelRoll) {
+                if (++playerBarrelRoll.frames < PLAYER_ROLL_FRAMES) return;
+                playerBank = playerBankStart = playerBankTarget = playerBarrelRoll.direction;
+                playerBankFrame = PLAYER_BANK_FRAMES;
+                if (warningPlayerFrom) warningPlayerFrom.angle = playerBank;
+                playerBarrelRoll = null;
+            }
+            const direction = Math.sign(horizontal);
+            const fullStrafe = Math.abs(horizontal) >= .95;
+            if (fullStrafe && playerFullStrafe?.direction === -direction &&
+                frameCount - playerFullStrafe.frame <= PLAYER_ROLL_INPUT_GRACE) {
+                playerBarrelRoll = { from: playerBankPose(playerBank), direction, frames: 0 };
+                playerFullStrafe = null;
+                return;
+            }
+
+            const target = Math.sign(dx);
+            if (target !== playerBankTarget) {
+                playerBankStart = playerBank;
+                playerBankTarget = target;
+                playerBankFrame = 0;
+            }
+            if (playerBankFrame < PLAYER_BANK_FRAMES) {
+                const progress = ++playerBankFrame / PLAYER_BANK_FRAMES;
+                playerBank = playerBankStart * (1 - progress) + playerBankTarget * progress;
+            }
+            if (fullStrafe && playerBank === direction) playerFullStrafe = { direction, frame: frameCount };
+        }
+
         function updateBattle() {
             frameCount++;
             if (freezeShatter && frameCount - freezeShatter.frame >=
@@ -4666,8 +4890,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             updateImpactEffects();
             updateBossShockwave();
             if (gameOver || bossDestruction?.finishesCampaign) return;
+            if (campaignCleared()) {
+                if (collectBossReward()) finishCampaignLevel();
+                return;
+            }
             if (levelSplashTimer > 0) levelSplashTimer--;
-            if (frozenTimer > 0) frozenTimer--;
+            if (frozenTimer > 0 && --frozenTimer === 0) updateMobileControls();
             if (frozenMeteorPortal && frameCount - frozenMeteorPortal.startedAt >= BOSS_PORTAL_CHARGE_FRAMES + BOSS_PORTAL_OPEN_FRAMES) {
                 frozenMeteorPortal = null;
             }
@@ -4700,44 +4928,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const gravityDistance = gravityBall ? Math.hypot(pullX, pullY) : Infinity;
             const inGravity = gravityBall && !gravityLocked && gravityDistance <= GRAVITY_PULL_RADIUS * gravityBall.rangeScale;
             const normalSpeed = getPlayerMovementSpeed();
-            let dx = 0, dy = 0;
-            if (tutorial?.phase === 'bossCenter' || tutorial?.phase === 'iceRetrySlide') {
+            let dx = 0, dy = 0, horizontal = 0;
+            if (frozenTimer === 0 && (tutorial?.phase === 'bossCenter' || tutorial?.phase === 'iceRetrySlide')) {
                 const target = tutorialPlayerSlidePose(tutorial.age);
                 dx = target.x - carX;
                 dy = target.y - carY;
             } else if (!gravityLocked && frozenTimer <= 0 && testRebuildFrames === 0) {
                 const movementSpeed = inGravity ? normalSpeed * 0.5 : normalSpeed;
-                if (keys.a) dx = -movementSpeed;
-                if (keys.d) dx = movementSpeed;
+                horizontal = horizontalFlightInput();
                 if (keys.w) dy = -movementSpeed;
                 if (keys.s) dy = movementSpeed;
                 if (touchStick.pointer !== null) {
                     const x = touchStick.x;
                     const y = touchStick.y;
-                    const horizontal = x < 0 ? 'a' : 'd';
+                    const horizontalKey = x < 0 ? 'a' : 'd';
                     const vertical = y < 0 ? 'w' : 's';
-                    if (x && (!tutorial || tutorialHandleKey(horizontal, horizontal, true, false))) {
-                        dx = x * movementSpeed;
+                    if (x && (!tutorial || tutorialHandleKey(horizontalKey, horizontalKey, true, false))) {
+                        horizontal = x;
                     }
                     if (y && (!tutorial || tutorialHandleKey(vertical, vertical, true, false))) {
                         dy = y * movementSpeed;
                     }
                 }
+                dx = horizontal * movementSpeed;
             }
             if (playerSlowTimer > 0) playerSlowTimer--;
-            const bankTarget = Math.sign(dx);
-            if (bankTarget !== playerBankTarget) {
-                playerBankStart = playerBank;
-                playerBankTarget = bankTarget;
-                playerBankFrame = 0;
-            }
-            if (playerBankFrame < PLAYER_BANK_FRAMES) {
-                const progress = ++playerBankFrame / PLAYER_BANK_FRAMES;
-                playerBank = playerBankStart * (1 - progress) + playerBankTarget * progress;
-            }
+            if (frozenTimer === 0) updatePlayerBank(dx, horizontal);
             const previousX = carX;
             const previousY = carY;
-            if (inGravity && gravityDistance > 0 && testRebuildFrames === 0) {
+            if (inGravity && gravityDistance > 0 && frozenTimer === 0 && testRebuildFrames === 0) {
                 const pull = Math.min(normalSpeed * GRAVITY_PULL_RATIO, gravityDistance) / gravityDistance;
                 dx += pullX * pull;
                 dy += pullY * pull;
@@ -4747,7 +4966,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             updateGravityCapture();
             updateReflectedAttacks();
             if (playerDefeat) return;
-            playerPositionHistory[frameCount % playerPositionHistory.length] = { x: carX, y: carY };
+            const position = { x: carX, y: carY, view: playerFlightView(playerBank) };
+            playerPositionHistory[frameCount % playerPositionHistory.length] = position;
+            if (frozenTimer === 0 && !testRebuildFrames) {
+                playerTrail.push(position);
+                if (playerTrail.length > PLAYER_TRAIL_FRAMES) playerTrail.shift();
+            }
             if (lingeringIce && --lingeringIce.frames <= FREEZE_CRACK_FRAMES) {
                 lingeringIce.fracture ??= createFreezeFracture(lingeringIce);
                 if (lingeringIce.frames === 0) {
@@ -4914,21 +5138,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
             if (playerDefeat) return;
 
-            if (bossReward && frameCount - bossReward.frame >= BOSS_REWARD_POP_FRAMES + BOSS_REWARD_DISPLAY_FRAMES + BOSS_REWARD_FLIGHT_FRAMES) {
-                shields = Math.min(MAX_SHIELDS, shields + 1);
-                flashPickupBadge(shieldSpan);
-                flashPickupBadge(floatCountSpan);
-                if (bossReward.purple) {
-                    upgradePurpleFloatGunPair();
-                } else if (bossReward.upgrade) {
-                    upgradeFloatGunPair();
-                } else {
-                    reinforceFloatGuns();
-                    if (++bossDroneRewardsCollected === BOSS_DRONE_UPGRADE_PICKUPS) upgradeFloatGunPair();
-                }
-                bossReward = null;
-                updateScoreDisplay();
-            }
+            collectBossReward();
 
             // 场景弹幕
             if (!tutorial && !boss && !bossDestruction && !bossShockwave && empWaveTimer === 0) {
@@ -5080,7 +5290,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ctx.restore();
         }
 
-        function drawPlayerFloatGuns(warningBlend) {
+        function drawPlayerFloatGuns(warningBlend, entryOffset = 0) {
             ctx.save();
             const laserLock = boss && floatStrikeCharge > 0;
             for (const slot of floatGunSlots) {
@@ -5102,7 +5312,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 else if (!slot.laser && boss && floatVolleyFrames > 0) rotation = getFloatGunAim(slot).rotation;
                 const position = warningPose(slot, warningBlend);
                 drawFloatGunArt(slot.purple ? playerPurpleGunSprite : slot.laser ? laserFloatGunSprite : floatGunSprite,
-                    position.x + (aim?.offsetX ?? 0), position.y + (aim?.offsetY ?? 0), slot.size,
+                    position.x + (aim?.offsetX ?? 0), position.y + (aim?.offsetY ?? 0) + entryOffset, slot.size,
                     slot.purple ? "#d9adff" : slot.laser ? "#79efda" : "#ffbf40", rotation, warningBlend < 1);
                 if (aim) {
                     drawFloatGunCharge(aim, FLOAT_STRIKE_CHARGE_FRAMES - floatStrikeCharge, FLOAT_STRIKE_CHARGE_FRAMES, slot.purple);
@@ -5894,13 +6104,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ctx.restore();
         }
 
+        function drawRewardMarquee(left, top, size, color, age) {
+            const perSide = Math.max(2, Math.round(size / 6));
+            const spacing = size / perSide;
+            const pixel = Math.max(1, Math.round(size / 18));
+            const step = reducedMotion.matches ? 0 : Math.floor(age / 3);
+            const sides = [[left, top, 1, 0], [left + size, top, 0, 1],
+                [left + size, top + size, -1, 0], [left, top + size, 0, -1]];
+            ctx.save();
+            ctx.shadowBlur = 0;
+            for (let side = 0; side < sides.length; side++) {
+                const [x, y, dx, dy] = sides[side];
+                for (let i = 0; i < perSide; i++) {
+                    const cycle = perSide * 2;
+                    const tail = ((step - (side * perSide + i)) % cycle + cycle) % cycle;
+                    ctx.globalAlpha = tail < 3 ? 1 - tail * .23 : .3;
+                    ctx.fillStyle = tail === 0 ? '#f8ffff' : color;
+                    ctx.fillRect(Math.round(x + dx * i * spacing - pixel / 2),
+                        Math.round(y + dy * i * spacing - pixel / 2), pixel, pixel);
+                }
+            }
+            ctx.restore();
+        }
+
         function drawBossReward(playerView, visualFrame) {
             if (!bossReward) return;
             const age = Math.max(0, visualFrame - bossReward.frame);
             const pop = Math.min(1, age / BOSS_REWARD_POP_FRAMES);
             const flight = Math.max(0, (age - BOSS_REWARD_POP_FRAMES - BOSS_REWARD_DISPLAY_FRAMES) / BOSS_REWARD_FLIGHT_FRAMES);
             const pull = flight * flight * (3 - 2 * flight);
-            const displaySize = BOSS_REWARD_SIZE * REWARD_ICON_SCALE;
+            const displaySize = FLOAT_GUN_REWARD_SIZE;
             const margin = Math.ceil(displaySize * 0.54) + 4;
             const readyX = Math.max(margin, Math.min(W - margin, bossReward.x));
             const readyY = Math.max(margin, Math.min(H - margin, bossReward.y + 38));
@@ -5909,11 +6142,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const x = displayX + (playerView.x - displayX) * pull;
             const y = displayY + (playerView.y - displayY) * pull;
             const size = displaySize * (1 - 0.66 * (1 - pop) ** 2) * (1 - flight * 0.8);
+            const type = bossReward.purple ? 'purple' : bossReward.upgrade ? 'laser' : 'normal';
+            const glowStrength = (0.8 + 0.2 * Math.sin(age / 6)) * (1 - flight * 0.9);
+            drawFloatGunPickup(x, y, size, type, age, glowStrength, 1 + (1 - flight) * pop * .5);
+        }
+
+        function drawFloatGunPickup(x, y, size, type, age, glowStrength, lineWidth = 1.5) {
+            const { sprite, glow, edge, fill } = FLOAT_GUN_REWARD_APPEARANCE[type];
             const border = Math.round(size * 0.54);
             const left = Math.round(x) - border;
             const top = Math.round(y) - border;
-            const glow = bossReward.purple ? '#b975ff' : bossReward.upgrade ? '#79efda' : '#ffce62';
-            const glowStrength = (0.8 + 0.2 * Math.sin(age / 6)) * (1 - flight * 0.9);
             const haloRadius = size * 0.92;
             ctx.save();
             const halo = ctx.createRadialGradient(x, y, size * 0.24, x, y, haloRadius);
@@ -5924,16 +6162,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ctx.fillStyle = halo;
             ctx.fillRect(x - haloRadius, y - haloRadius, haloRadius * 2, haloRadius * 2);
             ctx.globalAlpha = 1;
-            ctx.fillStyle = bossReward.purple ? '#321653ed' : bossReward.upgrade ? '#112f34ed' : '#2c2116d9';
+            ctx.fillStyle = fill;
             ctx.fillRect(left, top, border * 2, border * 2);
-            ctx.strokeStyle = bossReward.purple ? '#ddb1ff' : bossReward.upgrade ? '#a1ffed' : '#ffe699';
-            ctx.lineWidth = 2 + (1 - flight) * pop;
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = lineWidth;
             ctx.shadowColor = glow;
-            ctx.shadowBlur = 22 * glowStrength;
+            ctx.shadowBlur = 11 * glowStrength;
             ctx.strokeRect(left, top, border * 2, border * 2);
+            drawRewardMarquee(left, top, border * 2, glow, age);
             ctx.restore();
-            drawFloatGunArt(bossReward.purple ? playerPurpleGunSprite : bossReward.upgrade ? laserFloatGunSprite : floatGunSprite, x, y, size,
-                glow, 0, true, 20 * glowStrength);
+            drawFloatGunArt(sprite, x, y, size, glow, 0, true, 10 * glowStrength);
         }
 
         function freezeWarningActive() {
@@ -5967,7 +6205,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const columns = BOSS_SIZE / FREEZE_SHARD_PIXEL;
             const rows = Math.ceil(height / FREEZE_SHARD_PIXEL);
             const rowHeight = height / rows;
-            const bands = Math.max(1, Math.round(rows / 8));
+            const bands = Math.max(1, Math.round(rows / 10));
             const texture = document.createElement('canvas');
             texture.width = columns;
             texture.height = rows;
@@ -5986,79 +6224,84 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             cracks.height = rows;
             const lines = cracks.getContext('2d');
             const seed = Math.round(ice.x);
-            const noise = index => (Math.imul(index + seed, 2654435761) >>> 0) / 4294967296;
-            const jaggedPath = (from, to, index) => {
-                const dx = to.x - from.x;
-                const dy = to.y - from.y;
-                const length = Math.hypot(dx, dy);
-                const steps = Math.max(1, Math.ceil(length / 2.8));
-                const points = [from];
-                for (let step = 1; step < steps; step++) {
-                    const sway = 3.2 * (noise(index + step * 17) - .5);
-                    points.push({
-                        x: Math.round(from.x + dx * step / steps - dy / length * sway),
-                        y: Math.round(from.y + dy * step / steps + dx / length * sway)
+            const noise = index => {
+                let value = Math.imul(index ^ seed, 0x45d9f3b);
+                value = Math.imul(value ^ (value >>> 16), 0x45d9f3b);
+                return ((value ^ (value >>> 16)) >>> 0) / 4294967296;
+            };
+            const sites = [];
+            for (let row = 0; row < bands; row++) {
+                const lanes = row % 3 === 1 ? 2 : 3;
+                for (let lane = 0; lane < lanes; lane++) {
+                    const index = row * 131 + lane * 29;
+                    sites.push({
+                        x: (lane + .5 + .76 * (noise(index + 7) - .5)) * columns / lanes,
+                        y: (row + .5 + .9 * (noise(index + 25) - .5)) * rows / bands,
+                        weight: (noise(index + 51) - .5) * 19
                     });
                 }
-                points.push(to);
-                return points;
-            };
-
-            // A winding central fracture sends uneven branches toward either edge.
-            const joints = Array.from({ length: bands + 1 }, (_, row) => ({
-                x: Math.round(columns * (.26 + .48 * noise(row * 47 + 32))),
-                y: Math.round(row * rows / bands) + (row > 0 && row < bands ? Math.round(4 * noise(row * 83) - 2) : 0)
-            }));
-            const spine = joints.slice(1).map((point, index) => jaggedPath(joints[index], point, index * 103));
-            const seams = [...spine];
-            const veins = [];
-            const shapes = [];
-            for (const side of [-1, 1]) {
-                const edge = side < 0 ? 0 : columns;
-                let previous = { row: 0, path: [{ x: edge, y: 0 }, joints[0]] };
-                for (let row = 1; row <= bands; row++) {
-                    const joint = joints[row];
-                    const offset = Math.round(7 * noise(row * 89 + side * 31) - 3);
-                    if (row < bands && (row + side + 5) % 5 === 0) continue;
-                    const y = row === bands ? rows : Math.min(rows - 1, Math.max(previous.path[0].y + 1, joint.y + offset));
-                    const path = row === bands ? [{ x: edge, y }, joint] : jaggedPath({ x: edge, y }, joint, row * 113 + side * 13);
-                    if (row < bands) {
-                        seams.push(path);
-                        const fork = path[Math.floor(path.length * .57)];
-                        const tip = {
-                            x: Math.max(1, Math.min(columns - 1, fork.x + side * (3 + Math.round(noise(row * 17) * 4)))),
-                            y: fork.y + (offset < 0 ? 4 : -5)
-                        };
-                        veins.push(jaggedPath(fork, tip, row * 119));
+            }
+            // Bisectors between the irregularly spaced sites make the cracks and shard perimeters share the same edges.
+            const boundary = [{ x: 0, y: 0 }, { x: columns, y: 0 }, { x: columns, y: rows }, { x: 0, y: rows }];
+            const shapes = sites.map(site => {
+                let corners = boundary;
+                for (const other of sites) {
+                    if (site === other || corners.length < 3) continue;
+                    const nx = other.x - site.x;
+                    const ny = other.y - site.y;
+                    const cut = (nx * (other.x + site.x) + ny * (other.y + site.y) + site.weight - other.weight) / 2;
+                    const clipped = [];
+                    for (let i = 0; i < corners.length; i++) {
+                        const a = corners[i];
+                        const b = corners[(i + 1) % corners.length];
+                        const from = nx * a.x + ny * a.y - cut;
+                        const to = nx * b.x + ny * b.y - cut;
+                        if (from <= 0) clipped.push(a);
+                        if ((from < 0 && to > 0) || (from > 0 && to < 0)) {
+                            const ratio = from / (from - to);
+                            clipped.push({ x: a.x + (b.x - a.x) * ratio, y: a.y + (b.y - a.y) * ratio });
+                        }
                     }
-                    shapes.push([...previous.path, ...spine.slice(previous.row, row).flat(), ...path.slice().reverse()]);
-                    previous = { row, path };
+                    corners = clipped;
+                }
+                return corners;
+            }).filter(points => points.length >= 3);
+            lines.beginPath();
+            for (const points of shapes) {
+                for (let i = 0; i < points.length; i++) {
+                    const a = points[i];
+                    const b = points[(i + 1) % points.length];
+                    if ((a.x === b.x && (a.x === 0 || a.x === columns)) ||
+                        (a.y === b.y && (a.y === 0 || a.y === rows))) continue;
+                    lines.moveTo(a.x, a.y);
+                    lines.lineTo(b.x, b.y);
                 }
             }
-            const trace = paths => {
-                lines.beginPath();
-                for (const path of paths) {
-                    lines.moveTo(path[0].x, path[0].y);
-                    for (const point of path.slice(1)) lines.lineTo(point.x, point.y);
-                }
-            };
-            trace(seams);
-            lines.strokeStyle = '#102844';
-            lines.lineWidth = 1.6;
+            lines.strokeStyle = '#68bfff';
+            lines.lineWidth = 1.5;
             lines.stroke();
-            lines.strokeStyle = '#5b8eb1';
-            lines.lineWidth = .55;
+            lines.strokeStyle = '#d9f8ff';
+            lines.lineWidth = .76;
             lines.stroke();
-            trace(veins);
-            lines.strokeStyle = '#234665';
-            lines.lineWidth = .72;
+            lines.beginPath();
+            for (let index = 1; index < shapes.length; index += 3) {
+                const points = shapes[index];
+                const a = points[0], b = points[1], c = points[2];
+                const x = (a.x + b.x) / 2;
+                const y = (a.y + b.y) / 2;
+                lines.moveTo(x, y);
+                lines.lineTo(x + (c.x - x) * .23, y + (c.y - y) * .38);
+                lines.lineTo(x + (c.x - x) * .53, y + (c.y - y) * .56);
+            }
+            lines.strokeStyle = '#aee2ff';
+            lines.lineWidth = .56;
             lines.stroke();
 
             const pieces = shapes.map(points => {
-                const left = Math.min(...points.map(point => point.x));
-                const top = Math.min(...points.map(point => point.y));
-                const right = Math.max(...points.map(point => point.x));
-                const bottom = Math.max(...points.map(point => point.y));
+                const left = Math.floor(Math.min(...points.map(point => point.x)));
+                const top = Math.floor(Math.min(...points.map(point => point.y)));
+                const right = Math.ceil(Math.max(...points.map(point => point.x)));
+                const bottom = Math.ceil(Math.max(...points.map(point => point.y)));
                 const sprite = document.createElement('canvas');
                 sprite.width = right - left;
                 sprite.height = bottom - top;
@@ -6070,9 +6313,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 shard.clip();
                 shard.globalAlpha = .42;
                 shard.drawImage(texture, -left, -top);
-                shard.globalAlpha = .95;
-                shard.drawImage(cracks, -left, -top);
-                return { sprite, left, top, centerX: (left + right) / 2, centerY: (top + bottom) / 2 };
+                shard.globalAlpha = .9;
+                shard.strokeStyle = '#8ed9ff';
+                shard.lineWidth = 1.8;
+                shard.stroke();
+                shard.strokeStyle = '#e1faff';
+                shard.lineWidth = .85;
+                shard.stroke();
+                const centerX = points.reduce((sum, point) => sum + point.x, 0) / points.length;
+                const centerY = points.reduce((sum, point) => sum + point.y, 0) / points.length;
+                return { sprite, left, top, centerX, centerY };
             });
             const firstY = Math.min(...pieces.map(piece => piece.centerY));
             for (const piece of pieces) piece.delay = (piece.centerY - firstY) / rows * FREEZE_SHARD_STAGGER_FRAMES;
@@ -6148,6 +6398,225 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     sprite.width * unit * scale, sprite.height * rowHeight * scale);
             }
             ctx.restore();
+        }
+
+        function makePlayerView(roll, pitch) {
+            return { roll, pitch, flat: roll === 0 && pitch === 0,
+                rollCos: Math.cos(roll), rollSin: Math.sin(roll),
+                pitchCos: Math.cos(pitch), pitchSin: Math.sin(pitch) };
+        }
+
+        const playerBankViews = Array.from({ length: 2 * PLAYER_BANK_POSES + 1 }, (_, index) => {
+            const bank = (index - PLAYER_BANK_POSES) / PLAYER_BANK_POSES;
+            return { bank, ...makePlayerView(bank * Math.PI * .32, Math.abs(bank) * Math.PI * .14) };
+        });
+        const playerShipStacks = new WeakMap();
+        const playerRollViews = new WeakMap();
+
+        function playerBankPose(bank) {
+            return playerBankViews[PLAYER_BANK_POSES + Math.round(bank * PLAYER_BANK_POSES)];
+        }
+
+        function playerFlightView(bank, subframe = 0) {
+            if (!playerBarrelRoll) return playerBankPose(bank);
+            const { from, direction, frames } = playerBarrelRoll;
+            const progress = Math.min(1, (frames + subframe) / PLAYER_ROLL_FRAMES);
+            const eased = progress * progress * (3 - 2 * progress);
+            const step = Math.round(eased * PLAYER_ROLL_POSES);
+            if (!step) return from;
+            const to = playerBankPose(direction);
+            if (step === PLAYER_ROLL_POSES) return to;
+            const key = direction * step;
+            let views = playerRollViews.get(from);
+            if (!views) {
+                views = new Map();
+                playerRollViews.set(from, views);
+            }
+            if (!views.has(key)) {
+                const blend = step / PLAYER_ROLL_POSES;
+                const roll = from.roll + (direction * 2 * Math.PI + to.roll - from.roll) * blend;
+                views.set(key, makePlayerView(roll, from.pitch + (to.pitch - from.pitch) * blend));
+            }
+            return views.get(key);
+        }
+
+        function projectPlayerStack(view, x, y, z) {
+            const height = z * view.rollCos - x * view.rollSin;
+            return {
+                x: x * view.rollCos + z * view.rollSin,
+                y: y * view.pitchCos - height * view.pitchSin,
+                depth: height * view.pitchCos + y * view.pitchSin
+            };
+        }
+
+        function buildPlayerShipStack(ship) {
+            const size = PLAYER_STACK_TEXTURE_SIZE;
+            const texture = createSprite(size, paint => {
+                paint.imageSmoothingEnabled = false;
+                paint.drawImage(ship.sprite, 0, 0, size, size);
+            });
+            const { data } = texture.getContext('2d').getImageData(0, 0, size, size);
+            const { plating, sections } = ship.stack;
+            const columns = Array.from({ length: size }, (_, row) => Array.from({ length: size }, (_, column) => {
+                const index = 4 * (row * size + column);
+                if (data[index + 3] < 128) return null;
+                const color = [data[index], data[index + 1], data[index + 2]];
+                const x = Math.abs(column + .5 - size / 2);
+                const y = row + .5 - size / 2;
+                const section = sections.find(part => x >= part.inner && x < part.outer && y >= part.front && y < part.back);
+                const top = section?.top ?? 1;
+                const bevel = Math.max(...color) < 100 && top > 1 ? 1 : 0;
+                return { bottom: section?.bottom ?? -1, top: top - bevel, color };
+            }));
+
+            // Only exposed faces of the stacked pixels need to be baked into each bank frame.
+            const faces = [];
+            const down = [0, 0, 1];
+            const sides = [
+                { dx: -1, dy: 0, x: 0, y: 0, across: [0, 1, 0], light: 1.18 },
+                { dx: 1, dy: 0, x: 1, y: 0, across: [0, 1, 0], light: .90 },
+                { dx: 0, dy: -1, x: 0, y: 0, across: [1, 0, 0], light: .82 },
+                { dx: 0, dy: 1, x: 0, y: 1, across: [1, 0, 0], light: 1.05 }
+            ];
+            columns.forEach((row, rowIndex) => row.forEach((column, columnIndex) => {
+                if (!column) return;
+                const { color, bottom, top } = column;
+                const x = columnIndex - size / 2;
+                const y = rowIndex - size / 2;
+                faces.push({ origin: [x, y, top], u: [1, 0, 0], v: [0, 1, 0], color });
+                const keel = bottom < -1 && Math.abs(x + .5) <= 1.5;
+                const belly = plating.map((channel, i) => Math.round(channel * (keel ? 1.25 : .78) + color[i] * .17));
+                faces.push({ origin: [x, y, bottom], u: [1, 0, 0], v: [0, 1, 0], color: belly });
+                for (const side of sides) {
+                    const neighbor = columns[rowIndex + side.dy]?.[columnIndex + side.dx];
+                    for (let z = bottom; z < top; z++) {
+                        if (neighbor && z >= neighbor.bottom && z < neighbor.top) continue;
+                        const rim = z === top - 1 ? .64 : .31 + .18 * (z - bottom) / (top - bottom);
+                        const shade = color.map((channel, i) => Math.min(255,
+                            Math.round((plating[i] * (1 - rim) + channel * rim) * side.light)));
+                        faces.push({ origin: [x + side.x, y + side.y, z], u: side.across, v: down, color: shade });
+                    }
+                }
+            }));
+            return { faces, poses: new Map() };
+        }
+
+        function paintPlayerStackFace(face, view, pixels, depths, size) {
+            const [x, y, z] = face.origin;
+            const point = projectPlayerStack(view, x, y, z);
+            const u = projectPlayerStack(view, ...face.u);
+            const v = projectPlayerStack(view, ...face.v);
+            const determinant = u.x * v.y - u.y * v.x;
+            if (Math.abs(determinant) < 1e-5) return;
+            const left = point.x + size / 2;
+            const top = point.y + size / 2;
+            const xMin = Math.max(0, Math.floor(left + Math.min(0, u.x) + Math.min(0, v.x)));
+            const xMax = Math.min(size, Math.ceil(left + Math.max(0, u.x) + Math.max(0, v.x)));
+            const yMin = Math.max(0, Math.floor(top + Math.min(0, u.y) + Math.min(0, v.y)));
+            const yMax = Math.min(size, Math.ceil(top + Math.max(0, u.y) + Math.max(0, v.y)));
+            for (let py = yMin; py < yMax; py++) {
+                for (let px = xMin; px < xMax; px++) {
+                    const dx = px + .5 - left;
+                    const dy = py + .5 - top;
+                    const along = (dx * v.y - dy * v.x) / determinant;
+                    const across = (u.x * dy - u.y * dx) / determinant;
+                    if (along < 0 || along > 1 || across < 0 || across > 1) continue;
+                    const index = py * size + px;
+                    const depth = point.depth + u.depth * along + v.depth * across;
+                    if (depth <= depths[index]) continue;
+                    depths[index] = depth;
+                    pixels.set(face.color, index * 4);
+                    pixels[index * 4 + 3] = 255;
+                }
+            }
+        }
+
+        function playerBankSprite(ship, view) {
+            if (view.flat) return ship.sprite;
+            let stack = playerShipStacks.get(ship.sprite);
+            if (!stack) {
+                stack = buildPlayerShipStack(ship);
+                playerShipStacks.set(ship.sprite, stack);
+            }
+            if (!stack.poses.has(view)) {
+                const size = PLAYER_STACK_RASTER_SIZE;
+                const sprite = createSprite(size, paint => {
+                    const bitmap = paint.createImageData(size, size);
+                    const depths = new Float32Array(size * size).fill(-Infinity);
+                    for (const face of stack.faces) paintPlayerStackFace(face, view, bitmap.data, depths, size);
+                    for (let y = 1; y < size - 1; y++) {
+                        for (let x = 1; x < size - 1; x++) {
+                            const index = y * size + x;
+                            if (depths[index] > -Infinity) continue;
+                            if (Math.max(depths[index - 1], depths[index + 1], depths[index - size], depths[index + size]) > -Infinity) {
+                                bitmap.data.set([6, 10, 23, 255], index * 4);
+                            }
+                        }
+                    }
+                    paint.putImageData(bitmap, 0, 0);
+                });
+                stack.poses.set(view, sprite);
+            }
+            return stack.poses.get(view);
+        }
+
+        function playerWingPoint(pose, view, x, y) {
+            const wing = projectPlayerStack(view, x, y, 0);
+            return { x: pose.x + wing.x, y: pose.y + wing.y };
+        }
+
+        function drawPlayerWingTrails(pose, view) {
+            if (playerTrail.length < 2) return;
+            const latest = playerTrail.at(-1);
+            const previous = playerTrail.at(-2);
+            const stationary = !playerBarrelRoll && latest.x === previous.x && latest.y === previous.y;
+            const wing = playerShip.wing;
+            const opacity = ctx.globalAlpha;
+            ctx.fillStyle = '#ffffff';
+            for (const side of [-1, 1]) {
+                const wingX = side * wing.x;
+                const start = playerWingPoint(pose, view, wingX, wing.y);
+                const reference = playerWingPoint(latest, latest.view, wingX, wing.y);
+                let point = start;
+                for (let age = 2; age <= playerTrail.length; age += 2) {
+                    const sample = playerTrail[playerTrail.length - age];
+                    const past = playerWingPoint(sample, sample.view, wingX, wing.y);
+                    const x = stationary ? start.x : start.x + (past.x - reference.x) * .48 + side * age * .32;
+                    const y = start.y + age * 3.1 + (stationary ? 0 : (past.y - reference.y) * .38);
+                    ctx.globalAlpha = opacity * .88 * (1 - (age - 1) / PLAYER_TRAIL_FRAMES) ** 1.5;
+                    const steps = Math.max(1, Math.ceil(Math.hypot(x - point.x, y - point.y) / 2));
+                    for (let step = 0; step < steps; step++) {
+                        const px = Math.round((point.x + (x - point.x) * step / steps) / 2) * 2;
+                        const py = Math.round((point.y + (y - point.y) * step / steps) / 2) * 2;
+                        ctx.fillRect(px - 1, py, age <= 2 ? 3 : 2, 2);
+                    }
+                    point = { x, y };
+                }
+            }
+            ctx.globalAlpha = opacity;
+        }
+
+        function drawPlayerExhaust(view, visualFrame, paint = ctx, nozzle = playerShip.exhaust) {
+            for (const side of [-1, 1]) {
+                const outlet = projectPlayerStack(view, nozzle.x * side, nozzle.y, nozzle.z);
+                const x = Math.round(outlet.x);
+                const y = Math.round(outlet.y);
+                const pulse = visualFrame === null ? 0 : Math.sin(Math.floor(visualFrame / 3) * 1.7 + side);
+                const length = 14 + 2 * Math.round(2 * pulse);
+                paint.fillStyle = '#244ed0';
+                paint.fillRect(x - 4, y, 8, 5);
+                paint.fillRect(x - 3, y + 5, 6, 4);
+                paint.fillRect(x - 2, y + 9, 4, length - 7);
+                paint.fillRect(x - 1, y + length + 2, 2, 2);
+                paint.fillStyle = '#2997ff';
+                paint.fillRect(x - 3, y + 1, 6, 4);
+                paint.fillRect(x - 2, y + 5, 4, length - 4);
+                paint.fillStyle = '#7bdcff';
+                paint.fillRect(x - 2, y + 2, 4, 7);
+                paint.fillRect(x - 1, y + 9, 2, length - 8);
+                paint.fillStyle = '#e5faff';
+                paint.fillRect(x - 1, y + 3, 2, 5);
+            }
         }
 
         function drawPlayerDefeat(subframe) {
@@ -6243,12 +6712,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         function draw(warningBlend = 1, warningSubframe = 0) {
-            const playerView = warningPose({ x: carX, y: carY, angle: playerBank }, warningBlend, warningPlayerFrom);
-            if (tutorial?.phase === 'bossCenter' || tutorial?.phase === 'iceRetrySlide') {
+            const frozen = frozenTimer > 0;
+            const playerView = warningPose({ x: carX, y: carY, angle: playerBank }, frozen ? 1 : warningBlend, warningPlayerFrom);
+            if (!frozen && (tutorial?.phase === 'bossCenter' || tutorial?.phase === 'iceRetrySlide')) {
                 Object.assign(playerView, tutorialPlayerSlidePose(tutorial.age + warningSubframe));
             }
             const tutorialFlight = tutorial && ['arrival', 'meteorWarning', 'approach'].includes(tutorial.phase);
-            if (tutorialFlight && !reducedMotion.matches) {
+            if (tutorialFlight && !frozen && !reducedMotion.matches) {
                 playerView.x += Math.sin(tutorial.time / 44) * 2.4;
                 playerView.y += Math.sin(tutorial.time / 33) * 2.8;
             }
@@ -6314,7 +6784,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 ctx.fillStyle = "#88ddff";
                 ctx.font = `${canvasTextSize(24)}px ${canvasPixelFont}`;
                 ctx.textAlign = "center";
-                ctx.fillText(`❄️ ${uiText('frozen')}`, W/2, 60);
+                const thawHint = empCount > 0 || testSkipCooldowns ? `  ·  [${platform === 'mobile' ? 'B' : 'O'}] EMP` : '';
+                ctx.fillText(`❄️ ${uiText('frozen')}${thawHint}`, W/2, 60);
                 ctx.restore();
             }
 
@@ -6541,11 +7012,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
             drawGravityBall(visualFrame, warningSubframe);
             drawBossDestruction();
-            drawPlayerFloatGuns(warningBlend);
+            drawPlayerFloatGuns(warningBlend, playerEntryFrames > 0 ? playerView.y - carY : 0);
 
             // 奖励盒
             for (const body of bonuses) {
                 const b = warningPose(body, warningBlend);
+                if (b.type === 'laserDrone') {
+                    drawFloatGunPickup(b.x, b.y, FLOAT_GUN_REWARD_SIZE, 'laser', visualFrame, .8);
+                    continue;
+                }
                 ctx.save();
                 const appearance = BONUS_APPEARANCE[b.type];
                 ctx.shadowColor = appearance.edge;
@@ -6602,48 +7077,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     ctx.globalAlpha = 0.32;
                 }
                 ctx.imageSmoothingEnabled = false;
-                ctx.shadowColor = playerShip.glow;
-                ctx.shadowBlur = 14;
-                // Five stepped poses compress the wings and lower the near wing as the ship banks.
-                const bank = warningBlend < 1 ? playerView.angle : Math.abs(playerBank) < 1 / 40 ? 0 : Math.sign(playerBank) *
-                    Math.ceil(Math.abs(playerBank) * PLAYER_BANK_POSES) / PLAYER_BANK_POSES;
-                const tremor = gravityCaptureAge >= 0 && gravityCaptureAge < GRAVITY_TREMOR_FRAMES && !reducedMotion.matches;
+                const rollSubframe = frozen || paused ? 0 : warningBlend < 1 ? warningBlend : warningSubframe;
+                const view = playerFlightView(playerView.angle, rollSubframe);
+                const hull = playerBankSprite(playerShip, view);
+                const size = view.flat ? PLAYER_SPRITE_SIZE : PLAYER_STACK_DRAW_SIZE;
+                const tremor = !frozen && gravityCaptureAge >= 0 && gravityCaptureAge < GRAVITY_TREMOR_FRAMES && !reducedMotion.matches;
                 const shakeX = tremor ? Math.round(Math.sin(gravityCaptureAge * 2.1) * 4) : 0;
                 const shakeY = tremor ? Math.round(Math.cos(gravityCaptureAge * 2.7) * 3) : 0;
+                if (!frozen) drawPlayerWingTrails({ x: playerView.x + shakeX, y: playerView.y + shakeY }, view);
                 ctx.translate(playerView.x + shakeX, playerView.y + shakeY);
-                ctx.transform(1 - Math.abs(bank) * 0.22, bank * 0.26, -bank * 0.09, 1, 0, 0);
-                ctx.drawImage(
-                    playerShip.sprite,
-                    -PLAYER_SPRITE_SIZE / 2,
-                    -PLAYER_SPRITE_SIZE / 2,
-                    PLAYER_SPRITE_SIZE,
-                    PLAYER_SPRITE_SIZE
-                );
+                if (!frozen) drawPlayerExhaust(view, reducedMotion.matches ? null : visualFrame);
+                ctx.shadowColor = playerShip.glow;
+                ctx.shadowBlur = 14;
+                ctx.drawImage(hull, -size / 2, -size / 2, size, size);
                 const electrified = gravityCaptureAge >= GRAVITY_TREMOR_FRAMES;
                 if (electrified) {
                     ctx.shadowBlur = 0;
                     ctx.globalAlpha = 0.68;
-                    ctx.drawImage(getGravityShipTint(playerShip.sprite),
-                        -PLAYER_SPRITE_SIZE / 2, -PLAYER_SPRITE_SIZE / 2, PLAYER_SPRITE_SIZE, PLAYER_SPRITE_SIZE);
+                    ctx.drawImage(getGravityShipTint(hull), -size / 2, -size / 2, size, size);
                 }
                 ctx.restore();
                 if (electrified) drawGravityElectricity(playerView.x, playerView.y, gravityCaptureAge);
             }
 
-            if (tutorialFlight) {
-                ctx.save();
-                ctx.translate(Math.round(playerView.x), Math.round(playerView.y));
-                const exhaust = reducedMotion.matches ? 13 : 14 + Math.sin(visualFrame * .39) * 4;
-                for (const x of [-7, 7]) {
-                    ctx.fillStyle = '#2475cf';
-                    ctx.fillRect(x - 3, 16, 6, exhaust);
-                    ctx.fillStyle = '#74e6fa';
-                    ctx.fillRect(x - 2, 17, 4, Math.max(3, exhaust - 4));
-                    ctx.fillStyle = '#e9ffff';
-                    ctx.fillRect(x - 1, 19, 2, 5);
-                }
-                ctx.restore();
-            }
             drawPlayerShield(playerView, visualFrame);
             drawBossShockwave();
             drawPortalCollisionWave(portalProgress);
@@ -7066,8 +7522,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         function updateMobileControls() {
             const active = platform === 'mobile' && battlePage.classList.contains('active');
-            mobileJoystick.hidden = !active || paused || gameOver;
+            mobileJoystick.hidden = !active || paused || gameOver || frozenTimer > 0;
             mobileActions.hidden = !active || paused || gameOver;
+            for (const button of mobileButtons) button.disabled = frozenTimer > 0 && button.dataset.action !== 'o';
             updateFullscreenControl();
         }
 
@@ -8087,7 +8544,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const title = document.getElementById('campaignResultTitle');
             title.textContent = finalStage ? 'YOU WIN' : uiText('stageClear');
             title.lang = finalStage ? 'en' : uiLanguage;
-            setUiText(campaignResult.querySelector('.campaign-result-message'), finalStage ? 'victory' : 'campaignLevelOne');
+            setUiText(campaignResult.querySelector('.campaign-result-message'), finalStage ? 'victory' : CAMPAIGN_LEVEL_LABELS[campaignLevel - 1]);
             campaignTimeSpan.textContent = `${uiText('clearTime')}  ${formatCampaignTime(campaignElapsedFrames)}`;
             showBattleOverlay(campaignResult, true);
         }
@@ -8111,13 +8568,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         function renderLeaderboard(category) {
             leaderboardCategory = category;
             const endless = category === 'endless';
-            const records = readLeaderboard(endless ? ENDLESS_SCORES_KEY : CAMPAIGN_TIMES_KEY + category.at(-1));
+            const stage = Number(category.slice('campaign'.length));
+            const records = readLeaderboard(endless ? ENDLESS_SCORES_KEY : CAMPAIGN_TIMES_KEY + stage);
             for (const button of leaderboardButtons) {
                 const selected = button.dataset.leaderboard === category;
                 button.setAttribute('aria-pressed', String(selected));
                 button.classList.toggle('secondary', !selected);
             }
-            leaderboardList.setAttribute('aria-label', uiText(endless ? 'endlessScores' : category === 'campaign2' ? 'campaignLevelTwo' : 'campaignLevelOne'));
+            leaderboardList.setAttribute('aria-label', uiText(endless ? 'endlessScores' : CAMPAIGN_LEVEL_LABELS[stage - 1]));
             leaderboardList.replaceChildren();
             leaderboardList.scrollTop = 0;
             if (!records.length) {
@@ -8142,7 +8600,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         function prepareMode(mode, stage = 1) {
             gameMode = mode;
             campaignLevel = stage;
-            setUiText(document.getElementById('setupTitle'), mode === 'campaign' ? (stage === 1 ? 'campaignLevelOne' : 'campaignLevelTwo') : 'endlessBriefing');
+            setUiText(document.getElementById('setupTitle'), mode === 'campaign' ? CAMPAIGN_LEVEL_LABELS[stage - 1] : 'endlessBriefing');
             const instructions = document.getElementById('modeInstructions');
             instructions.hidden = false;
             setUiText(instructions, mode === 'campaign' ? 'campaignInstructions' : 'endlessInstructions');
@@ -8213,6 +8671,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             bossDiveAngle = 0;
             bossDiveAftershocks.length = 0;
             bossBulletTimer = 0;
+            bossStraightCycleFrame = 0;
             bossFanTimer = 0;
             enemySpawnTimer = 0;
             bullets = [];
@@ -8240,6 +8699,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             playerBankStart = 0;
             playerBankTarget = 0;
             playerBankFrame = PLAYER_BANK_FRAMES;
+            playerFullStrafe = playerBarrelRoll = null;
+            playerTrail.length = 0;
             frozenTimer = 0;
             laserCount = 0;
             laserWidth = LASER_BASE_WIDTH;
@@ -8263,6 +8724,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             keys.j = false;
             bulletChannels = gameMode === 'test' ? MAX_CHANNELS : Math.min(MAX_CHANNELS, 1 + bossCount);
             resetFloatGuns();
+            if (gameMode === 'campaign' && campaignLevel === CAMPAIGN_LASER_STAGE) reinforceFloatGuns(-Infinity);
             lifeRegenTimer = 0;
             spawnTimer = 0;
             bossBulletInterval = Math.max(20, BOSS_BULLET_BASE - 12 * bossCount);
@@ -8330,25 +8792,86 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             try { localStorage.setItem('starDodgePlayerShip', ship); } catch {}
         }
 
-        function drawShipPreview(button, ship) {
-            if (!ship.sprite.width) return;
-            const preview = button.firstElementChild.getContext('2d');
+        function drawShipPreview(canvas, sprite, bounds, edge, color) {
+            if (!sprite.width) return;
+            const [left, top, width, height] = bounds ?? [0, 0, sprite.width, sprite.height];
+            const scale = (canvas.width - 12) / Math.max(width, height);
+            const displayWidth = Math.round(width * scale);
+            const displayHeight = Math.round(height * scale);
+            const preview = canvas.getContext('2d');
+            const outline = edge.getContext('2d');
+            preview.clearRect(0, 0, canvas.width, canvas.height);
+            outline.clearRect(0, 0, edge.width, edge.height);
             preview.imageSmoothingEnabled = false;
-            preview.drawImage(ship.sprite, 0, 0, 50, 50);
+            outline.imageSmoothingEnabled = false;
+            const x = Math.round((canvas.width - displayWidth) / 2);
+            const y = Math.round((canvas.height - displayHeight) / 2);
+            const stamp = (paint, dx, dy) => paint.drawImage(sprite, left, top, width, height, x + dx, y + dy, displayWidth, displayHeight);
+            stamp(preview, 0, 0);
+            outline.save();
+            for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3], [0, 3], [-2, -2], [2, -2], [-2, 2], [2, 2]]) {
+                stamp(outline, dx, dy);
+            }
+            outline.globalCompositeOperation = 'source-in';
+            outline.fillStyle = color;
+            outline.fillRect(0, 0, edge.width, edge.height);
+            outline.restore();
+        }
+
+        const SHIP_CARD_MINI_SIZE = 64;
+        const SHIP_CARD_MINI_SCALE = .75;
+        const SHIP_CARD_ENGINE_FRAMES = 8;
+
+        function drawShipCardMiniature(canvas, ship) {
+            if (!ship.sprite.width) return;
+            const paint = canvas.getContext('2d');
+            const size = PLAYER_SPRITE_SIZE * SHIP_CARD_MINI_SCALE;
+            paint.imageSmoothingEnabled = false;
+            paint.drawImage(ship.sprite, (canvas.width - size) / 2, 25 - size / 2, size, size);
+        }
+
+        function shipCardExhaustImage(nozzle) {
+            const sheet = document.createElement('canvas');
+            sheet.width = SHIP_CARD_MINI_SIZE * SHIP_CARD_ENGINE_FRAMES;
+            sheet.height = SHIP_CARD_MINI_SIZE;
+            const paint = sheet.getContext('2d');
+            const view = playerBankPose(0);
+            for (let frame = 0; frame < SHIP_CARD_ENGINE_FRAMES; frame++) {
+                paint.setTransform(SHIP_CARD_MINI_SCALE, 0, 0, SHIP_CARD_MINI_SCALE,
+                    (frame + .5) * SHIP_CARD_MINI_SIZE, 25);
+                drawPlayerExhaust(view, frame * 3, paint, nozzle);
+            }
+            return sheet.toDataURL();
         }
 
         for (const [key, ship] of Object.entries(shipVariants)) {
             const button = document.createElement('button');
             const preview = document.createElement('canvas');
+            const edge = document.createElement('canvas');
+            const mini = document.createElement('span');
+            const miniArt = document.createElement('canvas');
+            const flame = document.createElement('span');
             const label = document.createElement('span');
             button.type = 'button';
             button.className = 'pixel-button ship-card';
             button.dataset.ship = key;
             button.style.setProperty('--ship-accent', ship.glow);
-            preview.width = preview.height = 50;
+            button.style.setProperty('--ship-rim', ship.rim);
+            preview.width = preview.height = 144;
+            edge.width = edge.height = 144;
+            preview.className = 'ship-card-art';
+            edge.className = 'ship-card-edge';
             preview.setAttribute('aria-hidden', 'true');
+            edge.setAttribute('aria-hidden', 'true');
+            mini.className = 'ship-card-mini';
+            mini.setAttribute('aria-hidden', 'true');
+            miniArt.width = miniArt.height = SHIP_CARD_MINI_SIZE;
+            flame.className = 'ship-card-flame';
+            flame.style.backgroundImage = `url(${shipCardExhaustImage(ship.exhaust)})`;
+            mini.append(flame, miniArt);
+            label.className = 'ship-card-name';
             setUiText(label, ship.name);
-            button.append(preview, label);
+            button.append(edge, preview, mini, label);
             button.addEventListener('click', () => {
                 if (shipConfirmTimer || pageTransition || !shipLayout.closest('.screen-page.active')) return;
                 selectPlayerShip(key);
@@ -8356,10 +8879,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 shipConfirmTimer = setTimeout(() => startGame(), SHIP_CONFIRM_MS);
             });
             shipLayout.append(button);
-            drawShipPreview(button, ship);
+            const artwork = new Image();
+            artwork.addEventListener('load', () => drawShipPreview(preview, artwork, ship.previewBounds, edge, ship.rim), { once: true });
+            drawShipCardMiniature(miniArt, ship);
+            drawShipPreview(preview, ship.sprite, null, edge, ship.rim);
             if (ship.sprite === blueShipSprite && !blueShipSprite.complete) {
-                blueShipSprite.addEventListener('load', () => drawShipPreview(button, ship), {once: true});
+                blueShipSprite.addEventListener('load', () => {
+                    drawShipCardMiniature(miniArt, ship);
+                    if (!artwork.naturalWidth) drawShipPreview(preview, ship.sprite, null, edge, ship.rim);
+                }, { once: true });
             }
+            artwork.src = `./ship-art/${key}-standard.png`;
         }
         document.getElementById('menuTest').addEventListener('click', () => {
             gameMode = 'test';
@@ -8398,7 +8928,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         });
         startGameButton.addEventListener('click', () => showArcadePage('shipPage'));
         function canUseTestTools() {
-            return gameMode === 'test' && hasStarted && !paused && !gameOver && !pageTransition && !rotationBlocked;
+            return gameMode === 'test' && hasStarted && !paused && !gameOver && !pageTransition && !rotationBlocked && frozenTimer === 0;
         }
 
         function giveTestDrone(type) {
@@ -8783,6 +9313,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 e.preventDefault();
                 return;
             }
+            if (frozenTimer > 0 && !menu && key !== 'escape') {
+                if (key === 'o' && value && !e.repeat) fireEMP();
+                e.preventDefault();
+                return;
+            }
             if (tutorial && (e.code === 'KeyU' || key === 'u')) {
                 if (value && !e.repeat && tutorial.phase === 'focus' && canFocusBoss()) {
                     focusRecharge = 0;
@@ -8883,7 +9418,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         mobileJoystick.addEventListener('pointerdown', event => {
-            if (!canUseMobileControls() || touchStick.pointer !== null || event.button !== 0) return;
+            if (!canUseMobileControls() || frozenTimer > 0 || touchStick.pointer !== null || event.button !== 0) return;
             event.preventDefault();
             touchStick.pointer = event.pointerId;
             mobileJoystick.setPointerCapture(event.pointerId);
@@ -8907,7 +9442,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         for (const button of mobileButtons) {
             const key = button.dataset.action;
             button.addEventListener('pointerdown', event => {
-                if (!canUseMobileControls() || event.button !== 0 || actionPointers.has(key)) return;
+                if (!canUseMobileControls() || button.disabled || event.button !== 0 || actionPointers.has(key)) return;
                 event.preventDefault();
                 actionPointers.set(key, event.pointerId);
                 button.setPointerCapture(event.pointerId);
@@ -8924,7 +9459,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 });
             }
             button.addEventListener('click', event => {
-                if (event.detail !== 0 || !canUseMobileControls()) return;
+                if (event.detail !== 0 || button.disabled || !canUseMobileControls()) return;
                 mobileKey(key, true);
                 mobileKey(key, false);
             });
